@@ -1,0 +1,48 @@
+# Entorno virtual y restos de Python.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Lo que se genera al compilar.
+build/
+dist/
+
+# Proyectos de otras personas, solo para consultar. Se recuperan con docs/fuentes.md.
+/ajustes/
+
+# Máquinas virtuales e imágenes: pesan mucho y pueden llevar una copia de NVDA o contraseñas.
+/maquinas/
+*.iso
+*.wim
+*.esd
+*.swm
+*.vhd
+*.vhdx
+*.vmdk
+
+# Recetas propias: pueden llevar una clave de producto.
+*.alquimia
+*.amedida
+
+# Datos personales que se generan al usar la aplicación.
+# De data/ SÍ se suben: bin/, catalogo/, docs/ e icons/.
+data/config/
+data/logs/
+data/db/
+data/cache/
+data/temp/
+data/sessions/
+data/backups/
+data/downloads/
+
+# Ajustes locales de las herramientas.
+.claude/
+.vscode/
+.idea/
+*.key
+*.pem
+.env

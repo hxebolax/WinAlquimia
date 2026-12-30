@@ -1,0 +1,222 @@
+[
+	{
+		"id": "App.StepsRecorder",
+		"nombre": "Grabación de acciones de usuario",
+		"que": "Documenta con capturas lo que haces. Microsoft la va a retirar.",
+		"patrones": [
+			"App.StepsRecorder"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Browser.InternetExplorer",
+		"nombre": "Restos de Internet Explorer",
+		"que": "El modo Internet Explorer que usa Edge para webs antiguas.",
+		"patrones": [
+			"Browser.InternetExplorer"
+		],
+		"ojo": "Alguna web de la administración antigua puede necesitarlo.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Media.WindowsMediaPlayer",
+		"nombre": "Reproductor de Windows Media clásico",
+		"que": "El reproductor de siempre.",
+		"patrones": [
+			"Media.WindowsMediaPlayer"
+		],
+		"ojo": "Hay programas antiguos que reproducen sonido con él.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "MathRecognizer",
+		"nombre": "Panel de entrada matemática",
+		"que": "Reconoce fórmulas escritas a mano.",
+		"patrones": [
+			"MathRecognizer"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Wallpapers.Extended",
+		"nombre": "Fondos de escritorio adicionales",
+		"que": "Imágenes para el escritorio.",
+		"patrones": [
+			"Microsoft.Wallpapers.Extended"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Windows.PowerShell.ISE",
+		"nombre": "PowerShell ISE",
+		"que": "Editor antiguo de scripts. PowerShell sigue funcionando.",
+		"patrones": [
+			"Microsoft.Windows.PowerShell.ISE"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Windows.Notepad.System",
+		"nombre": "Bloc de notas clásico",
+		"que": "El Bloc de notas de siempre.",
+		"patrones": [
+			"Microsoft.Windows.Notepad.System"
+		],
+		"ojo": "Si quitas también el moderno te quedas sin ninguno.",
+		"perfiles": []
+	},
+	{
+		"id": "OpenSSH.Client",
+		"nombre": "Cliente SSH",
+		"que": "Conexión a otros equipos con ssh y scp.",
+		"patrones": [
+			"OpenSSH.Client"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Print.Management.Console",
+		"nombre": "Administración de impresión",
+		"que": "Consola para gestionar impresoras de una red.",
+		"patrones": [
+			"Print.Management.Console"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Hello.Face",
+		"nombre": "Windows Hello con la cara",
+		"que": "Iniciar sesión con la cámara.",
+		"patrones": [
+			"Hello.Face"
+		],
+		"ojo": "Si inicias sesión con la cara, déjalo.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Language.Handwriting",
+		"nombre": "Escritura a mano",
+		"que": "Reconoce lo que se escribe con un lápiz.",
+		"patrones": [
+			"Language.Handwriting"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Language.OCR",
+		"nombre": "Reconocimiento de texto en imágenes",
+		"que": "El OCR de Windows.",
+		"patrones": [
+			"Language.OCR"
+		],
+		"ojo": "NVDA lo usa para leer imágenes con NVDA y R. Si utilizas lector de pantalla, no lo quites.",
+		"perfiles": []
+	},
+	{
+		"id": "Language.Speech",
+		"nombre": "Reconocimiento de voz",
+		"que": "Dictado y control por voz.",
+		"patrones": [
+			"Language.Speech"
+		],
+		"ojo": "Hace falta para manejar el equipo hablando.",
+		"perfiles": []
+	},
+	{
+		"id": "Language.TextToSpeech",
+		"nombre": "Voces de Windows",
+		"que": "Las voces que hablan en tu idioma.",
+		"patrones": [
+			"Language.TextToSpeech"
+		],
+		"ojo": "El Narrador se queda sin voz en tu idioma, y NVDA pierde las voces OneCore. No lo quites si utilizas lector de pantalla.",
+		"perfiles": []
+	},
+	{
+		"id": "Windows.WinOcr",
+		"nombre": "Motor de OCR",
+		"que": "El motor que comparten todas las lenguas del OCR.",
+		"patrones": [
+			"Windows.WinOcr"
+		],
+		"ojo": "NVDA lo necesita para leer imágenes.",
+		"perfiles": []
+	},
+	{
+		"id": "VBSCRIPT",
+		"nombre": "VBScript",
+		"que": "Lenguaje de scripts antiguo.",
+		"patrones": [
+			"VBSCRIPT"
+		],
+		"ojo": "Algunos instaladores antiguos dejan de funcionar.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "WMIC",
+		"nombre": "Orden WMIC",
+		"que": "Consulta datos del equipo desde la consola. Ya está anticuada.",
+		"patrones": [
+			"WMIC"
+		],
+		"ojo": "Algún programa antiguo la usa.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "OneCoreUAP.OneSync",
+		"nombre": "Sincronización de correo y calendario",
+		"que": "Sincroniza cuentas en aplicaciones de Microsoft.",
+		"patrones": [
+			"OneCoreUAP.OneSync"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Windows.SmbDirect",
+		"nombre": "SMB directo",
+		"que": "Redes de servidores de muy alta velocidad.",
+		"patrones": [
+			"Windows.SmbDirect"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	}
+]

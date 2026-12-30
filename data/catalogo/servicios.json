@@ -1,0 +1,251 @@
+[
+	{
+		"id": "DiagTrack",
+		"nombre": "Telemetría de Windows",
+		"que": "Envía a Microsoft datos de uso y de diagnóstico.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "dmwappushservice",
+		"nombre": "Mensajes de administración de dispositivos",
+		"que": "Lo usan las empresas para configurar equipos y acompaña a la telemetría.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "InventorySvc",
+		"nombre": "Inventario de compatibilidad",
+		"que": "Hace una lista de tus programas y controladores para comprobar si admiten versiones nuevas.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "whesvc",
+		"nombre": "Mejoras del estado de Windows",
+		"que": "Recopila datos del estado del equipo.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "WSAIFabricSvc",
+		"nombre": "Servicio de inteligencia artificial de Windows",
+		"que": "Prepara los modelos de las funciones de IA.",
+		"valor": 4,
+		"ojo": "Las descripciones de imágenes del Narrador en equipos con chip de IA dependen de él.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MapsBroker",
+		"nombre": "Descarga de mapas",
+		"que": "Actualiza mapas sin conexión.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "RetailDemo",
+		"nombre": "Modo de demostración de tienda",
+		"que": "El que usan los comercios para enseñar equipos.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "wisvc",
+		"nombre": "Programa Windows Insider",
+		"que": "Permite recibir versiones de prueba.",
+		"valor": 4,
+		"ojo": "Si usas versiones de prueba de Windows, déjalo.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "WpcMonSvc",
+		"nombre": "Control parental",
+		"que": "Vigila el uso de cuentas infantiles.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "WalletService",
+		"nombre": "Cartera",
+		"que": "Restos de la antigua cartera de Microsoft.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "WMPNetworkSvc",
+		"nombre": "Compartir la música en red",
+		"que": "Comparte la biblioteca del reproductor clásico.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "XblAuthManager",
+		"nombre": "Autenticación de Xbox",
+		"que": "Inicio de sesión de juegos de Xbox.",
+		"valor": 4,
+		"ojo": "Algunos juegos de la Tienda lo necesitan.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "XblGameSave",
+		"nombre": "Partidas guardadas de Xbox",
+		"que": "Sube las partidas a la nube.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "XboxNetApiSvc",
+		"nombre": "Red de Xbox",
+		"que": "Partidas en línea de Xbox.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "WSearch",
+		"nombre": "Búsqueda de Windows",
+		"que": "Lleva un índice de tus archivos para encontrarlos deprisa.",
+		"valor": 4,
+		"ojo": "Buscar en el menú Inicio y en el Explorador será más lento, y Outlook no buscará bien.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "SysMain",
+		"nombre": "Precarga de programas",
+		"que": "Carga antes lo que más usas. En discos SSD se nota poco.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "lfsvc",
+		"nombre": "Ubicación",
+		"que": "Dice a los programas dónde estás.",
+		"valor": 4,
+		"ojo": "No funcionará Encontrar mi dispositivo.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "PhoneSvc",
+		"nombre": "Telefonía",
+		"que": "Llamadas desde el equipo.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "icssvc",
+		"nombre": "Zona wifi",
+		"que": "Comparte tu conexión con otros aparatos.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "TrkWks",
+		"nombre": "Seguimiento de accesos directos",
+		"que": "Arregla los accesos directos cuando mueves archivos entre discos en red.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Spooler",
+		"nombre": "Cola de impresión",
+		"que": "Todo lo que se imprime pasa por aquí.",
+		"valor": 4,
+		"ojo": "Sin él no puedes imprimir, ni siquiera a PDF.",
+		"perfiles": []
+	},
+	{
+		"id": "WbioSrvc",
+		"nombre": "Biometría",
+		"que": "Huella y cara para iniciar sesión.",
+		"valor": 4,
+		"ojo": "Déjalo si inicias sesión con la huella o la cara.",
+		"perfiles": []
+	},
+	{
+		"id": "WerSvc",
+		"nombre": "Informes de errores",
+		"que": "Envía a Microsoft los fallos de los programas.",
+		"valor": 4,
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edgeupdate",
+		"nombre": "Actualizador de Edge",
+		"que": "Mantiene al día Edge y el componente web que usan muchos programas.",
+		"valor": 3,
+		"ojo": "Se pone en manual: las actualizaciones tardarán más en llegar.",
+		"perfiles": [
+			"minimo"
+		]
+	}
+]

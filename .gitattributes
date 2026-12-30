@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Los .bat y .cmd necesitan CRLF: con LF, goto y las etiquetas fallan.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.exe binary
+*.dll binary
+*.ico binary
+*.wav binary
+# wimlib se reparte tal cual, sin tocar ni sus licencias.
+data/bin/** -text

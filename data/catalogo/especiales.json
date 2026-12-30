@@ -1,0 +1,19 @@
+[
+	{
+		"id": "onedrive",
+		"nombre": "OneDrive",
+		"que": "La nube de archivos de Microsoft. Se puede volver a instalar desde su web.",
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edge",
+		"nombre": "Navegador Edge",
+		"que": "Quita el navegador, pero deja el componente web que usan otros programas.",
+		"ojo": "Te quedas sin navegador: añade el instalador de otro en Programas. Una actualización de Windows puede traerlo de vuelta.",
+		"perfiles": []
+	}
+]

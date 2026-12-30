@@ -1,0 +1,17 @@
+[
+	{
+		"id": "limpio",
+		"nombre": "Limpio",
+		"que": "Windows completo, pero sin propaganda, sin programas de regalo y con la telemetría al mínimo. Lo más prudente."
+	},
+	{
+		"id": "ligero",
+		"nombre": "Ligero",
+		"que": "Lo anterior, y además fuera lo que casi nadie usa. Conserva Fotos, Reproductor, Tienda y todo lo que necesita un lector de pantalla."
+	},
+	{
+		"id": "minimo",
+		"nombre": "Mínimo",
+		"que": "Quita todo lo que se puede quitar sin romper Windows. Para equipos justos o para quien pone sus propios programas."
+	}
+]

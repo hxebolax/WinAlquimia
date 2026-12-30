@@ -1,0 +1,4420 @@
+[
+	{
+		"id": "telemetria",
+		"grupo": "Privacidad",
+		"nombre": "Reducir la telemetría al mínimo",
+		"que": "Pide a Windows que envíe solo los datos imprescindibles. En Home y Pro no se puede anular del todo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\DataCollection",
+				"valor": "AllowTelemetry",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\DataCollection",
+				"valor": "DoNotShowFeedbackNotifications",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "publicidad",
+		"grupo": "Privacidad",
+		"nombre": "Quitar el identificador de publicidad",
+		"que": "Los programas dejan de compartir un número con el que reconocerte.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AdvertisingInfo",
+				"valor": "DisabledByGroupPolicy",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sugerencias",
+		"grupo": "Privacidad",
+		"nombre": "Quitar anuncios, sugerencias y programas de regalo",
+		"que": "Sin juegos ni aplicaciones que se instalan solos, sin consejos ni ofertas en Inicio y Configuración.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableWindowsConsumerFeatures",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableSoftLanding",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableConsumerAccountStateContent",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "ContentDeliveryAllowed",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "OemPreInstalledAppsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "PreInstalledAppsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "PreInstalledAppsEverEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SilentInstalledAppsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SoftLandingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SystemPaneSuggestionsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-310093Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-338388Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-338389Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-338393Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-353694Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-353696Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+				"valor": "ScoobeSystemSettingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "actividad",
+		"grupo": "Privacidad",
+		"nombre": "No guardar el historial de actividad",
+		"que": "Windows no anota ni envía qué archivos y programas abres.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\System",
+				"valor": "EnableActivityFeed",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\System",
+				"valor": "PublishUserActivities",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\System",
+				"valor": "UploadUserActivities",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "experiencias",
+		"grupo": "Privacidad",
+		"nombre": "No personalizar con tus datos de diagnóstico",
+		"que": "Quita los consejos y anuncios basados en lo que haces.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+				"valor": "TailoredExperiencesWithDiagnosticDataEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "opiniones",
+		"grupo": "Privacidad",
+		"nombre": "No pedir opiniones",
+		"que": "Windows no te pregunta qué te parece.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Siuf\\Rules",
+				"valor": "NumberOfSIUFInPeriod",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "errores",
+		"grupo": "Privacidad",
+		"nombre": "No enviar informes de errores",
+		"que": "Los fallos de los programas no se mandan a Microsoft.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Windows Error Reporting",
+				"valor": "Disabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "p2p",
+		"grupo": "Privacidad",
+		"nombre": "No repartir actualizaciones a otros equipos",
+		"que": "Tu conexión no se usa para enviar actualizaciones a desconocidos.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\DeliveryOptimization",
+				"valor": "DODownloadMode",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "copilot",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Desactivar Copilot",
+		"que": "Quita Copilot de Windows.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+				"valor": "TurnOffWindowsCopilot",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsCopilot",
+				"valor": "TurnOffWindowsCopilot",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "recall",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Impedir Recall",
+		"que": "No se guardan capturas de lo que haces y la función no se puede activar.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsAI",
+				"valor": "DisableAIDataAnalysis",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsAI",
+				"valor": "AllowRecallEnablement",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "hacerclic",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Desactivar «Hacer clic para»",
+		"que": "La función que analiza lo que hay en pantalla.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsAI",
+				"valor": "DisableClickToDo",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_programas",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Quitar la IA del Bloc de notas y de Paint",
+		"que": "Desaparecen los botones de reescribir y de crear imágenes.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\WindowsNotepad",
+				"valor": "DisableAIFeatures",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+				"valor": "DisableImageCreator",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+				"valor": "DisableCocreator",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+				"valor": "DisableGenerativeFill",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "bing_inicio",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Buscar solo en el equipo",
+		"que": "El menú Inicio deja de mezclar resultados de Internet. La búsqueda queda más limpia con lector de pantalla.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+				"valor": "DisableSearchBoxSuggestions",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "widgets",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar los widgets",
+		"que": "Sin tablero de noticias ni avisos del tiempo en la barra.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Dsh",
+				"valor": "AllowNewsAndInterests",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Algunas versiones de Windows protegen este ajuste y no dejan cambiarlo: si pasa, sale en el informe. Quitar la aplicación Widgets, en Aplicaciones, consigue lo mismo.",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "recomendados",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar las recomendaciones del menú Inicio",
+		"que": "Sin aplicaciones promocionadas ni avisos de la cuenta.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Start_IrisRecommendations",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Start_AccountNotifications",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "barra_izquierda",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Iconos de la barra a la izquierda",
+		"que": "El botón Inicio vuelve a la esquina.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarAl",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "vista_tareas",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Ocultar el botón Vista de tareas",
+		"que": "Windows y Tabulador sigue funcionando.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowTaskViewButton",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "caja_busqueda",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Ocultar el cuadro de búsqueda",
+		"que": "Se busca igual: abre Inicio y escribe.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+				"valor": "SearchboxTaskbarMode",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "finalizar_tarea",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Finalizar tarea desde la barra",
+		"que": "Añade «Finalizar tarea» al menú contextual de cada programa abierto.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+				"valor": "TaskbarEndTask",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "extensiones",
+		"grupo": "Explorador de archivos",
+		"nombre": "Mostrar las extensiones de los archivos",
+		"que": "Verás «factura.pdf» y no solo «factura». Ayuda a reconocer archivos peligrosos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "HideFileExt",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ocultos",
+		"grupo": "Explorador de archivos",
+		"nombre": "Mostrar los archivos ocultos",
+		"que": "Aparecen las carpetas y los archivos ocultos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Hidden",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "este_equipo",
+		"grupo": "Explorador de archivos",
+		"nombre": "Abrir el Explorador en Este equipo",
+		"que": "En vez de la página Inicio, con archivos recientes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "LaunchTo",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "menu_clasico",
+		"grupo": "Explorador de archivos",
+		"nombre": "Menú contextual completo",
+		"que": "El menú de siempre, sin tener que entrar en «Mostrar más opciones».",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"reg add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /ve /t REG_SZ /d \"\" /f"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "rutas_largas",
+		"grupo": "Explorador de archivos",
+		"nombre": "Permitir rutas largas",
+		"que": "Los programas que lo admiten pasan del límite de 260 letras.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\FileSystem",
+				"valor": "LongPathsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sonido_inicio",
+		"grupo": "Sistema",
+		"nombre": "Sonido al arrancar",
+		"que": "Suena la melodía de Windows al encender: se sabe de oído que ya está listo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+				"valor": "DisableStartupSound",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\EditionOverrides",
+				"valor": "UserSetting_DisableStartupSound",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_rapido",
+		"grupo": "Sistema",
+		"nombre": "Desactivar el inicio rápido",
+		"que": "Apagar apaga de verdad. Evita problemas con otros sistemas en el mismo equipo y con algunos controladores.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Session Manager\\Power",
+				"valor": "HiberbootEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "cifrado",
+		"grupo": "Sistema",
+		"nombre": "No cifrar el disco automáticamente",
+		"que": "Windows no activa BitLocker por su cuenta al instalar.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\BitLocker",
+				"valor": "PreventDeviceEncryption",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si te roban el equipo, podrán leer el disco. Puedes activar el cifrado más tarde.",
+		"perfiles": []
+	},
+	{
+		"id": "sin_bloqueo",
+		"grupo": "Sistema",
+		"nombre": "Quitar la pantalla de bloqueo",
+		"que": "Pasas directamente a la pantalla de inicio de sesión.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Personalization",
+				"valor": "NoLockScreen",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "animacion",
+		"grupo": "Sistema",
+		"nombre": "Quitar la animación del primer inicio",
+		"que": "Sin los mensajes de «Estamos preparando todo».",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+				"valor": "EnableFirstLogonAnimation",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "juegos",
+		"grupo": "Sistema",
+		"nombre": "Desactivar la grabación de juegos",
+		"que": "Windows deja de grabar en segundo plano mientras juegas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "System\\GameConfigStore",
+				"valor": "GameDVR_Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\GameDVR",
+				"valor": "AllowGameDVR",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "reservado",
+		"grupo": "Sistema",
+		"nombre": "No reservar espacio para actualizaciones",
+		"que": "Recupera unos 7 GB de disco.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\ReserveManager",
+				"valor": "ShippedWithReserves",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Con poco disco libre, una actualización puede fallar.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "bloq_num",
+		"grupo": "Sistema",
+		"nombre": "Bloqueo numérico activado al arrancar",
+		"que": "El teclado numérico escribe números desde el principio.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Keyboard",
+				"valor": "InitialKeyboardIndicators",
+				"tipo": "REG_SZ",
+				"dato": "2"
+			},
+			{
+				"colmena": "DEFAULT",
+				"clave": "Control Panel\\Keyboard",
+				"valor": "InitialKeyboardIndicators",
+				"tipo": "REG_SZ",
+				"dato": "2"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Con NVDA en modo de sobremesa se suele querer desactivado.",
+		"perfiles": []
+	},
+	{
+		"id": "teclas_especiales",
+		"grupo": "Sistema",
+		"nombre": "No preguntar al pulsar Mayúsculas cinco veces",
+		"que": "Evita el aviso de las teclas especiales.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility\\StickyKeys",
+				"valor": "Flags",
+				"tipo": "REG_SZ",
+				"dato": "506"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si utilizas las teclas especiales, no lo marques.",
+		"perfiles": []
+	},
+	{
+		"id": "oscuro",
+		"grupo": "Sistema",
+		"nombre": "Tema oscuro",
+		"que": "Fondo oscuro en Windows y en las aplicaciones.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+				"valor": "AppsUseLightTheme",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+				"valor": "SystemUsesLightTheme",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_reinicio",
+		"grupo": "Actualizaciones",
+		"nombre": "No reiniciar con la sesión abierta",
+		"que": "Windows no reinicia solo mientras estás dentro.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+				"valor": "NoAutoRebootWithLoggedOnUsers",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+				"valor": "AUOptions",
+				"tipo": "REG_DWORD",
+				"dato": 4
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "avisar_descarga",
+		"grupo": "Actualizaciones",
+		"nombre": "Avisar antes de descargar actualizaciones",
+		"que": "Tú decides cuándo se descargan y se instalan.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+				"valor": "AUOptions",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Acuérdate de instalarlas: corrigen fallos de seguridad.",
+		"perfiles": []
+	},
+	{
+		"id": "sin_controladores",
+		"grupo": "Actualizaciones",
+		"nombre": "No recibir controladores por Windows Update",
+		"que": "Evita que cambie el controlador de sonido o de vídeo que ya te funciona.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate",
+				"valor": "ExcludeWUDriversInQualityUpdate",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "En un equipo nuevo, instala tú los controladores.",
+		"perfiles": []
+	},
+	{
+		"id": "sin_regalos_wu",
+		"grupo": "Actualizaciones",
+		"nombre": "No instalar Outlook nuevo, Teams ni Dev Home por su cuenta",
+		"que": "Windows Update los añade tras instalar, aunque los hayas quitado.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Communications",
+				"valor": "ConfigureChatAutoInstall",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\Orchestrator\\UScheduler_Oobe\\OutlookUpdate"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\Orchestrator\\UScheduler_Oobe\\DevHomeUpdate"
+			}
+		],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_servicio",
+		"grupo": "Inteligencia artificial",
+		"nombre": "El servicio de inteligencia artificial no arranca solo",
+		"que": "Solo se pone en marcha si algún programa lo pide.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Services\\WSAIFabricSvc",
+				"valor": "Start",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio"
+		]
+	},
+	{
+		"id": "ia_edge",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Quitar Copilot y la inteligencia artificial de Edge",
+		"que": "Sin barra lateral, sin Copilot en la página nueva ni en la barra de direcciones, y sin que lea las páginas que abres.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "CopilotCDPPageContext",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "CopilotPageContext",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "HubsSidebarEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "Microsoft365CopilotChatIconEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "EdgeEntraCopilotPageContext",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "EdgeHistoryAISearchEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "ComposeInlineEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "GenAILocalFoundationalModelSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "NewTabPageBingChatEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "BuiltInAIAPIsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "AIGenThemesEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "ShareBrowsingHistoryWithCopilotSearchAllowed",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "CopilotAddressBarSuggestionsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "CopilotNewTabPageEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_chrome",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Quitar Gemini y la inteligencia artificial de Chrome",
+		"que": "También evita que descargue un modelo de varios gigas. Solo se nota si instalas Chrome.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "AIModeSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "CreateThemesSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "DevToolsGenAiSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "GeminiSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "GenAILocalFoundationalModelSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "HelpMeWriteSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "HistorySearchSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "TabCompareSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Chrome dirá en su configuración que lo gestiona una organización.",
+		"perfiles": []
+	},
+	{
+		"id": "ia_office",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Quitar Copilot de Word, Excel, PowerPoint y OneNote",
+		"que": "Solo se nota si usas Microsoft Office.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\Word\\Options",
+				"valor": "EnableCopilot",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\Excel\\Options",
+				"valor": "EnableCopilot",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\OneNote\\Options\\Copilot",
+				"valor": "CopilotEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\OneNote\\Options\\Copilot",
+				"valor": "CopilotNotebooksEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\PowerPoint\\Options",
+				"valor": "Enable Copilot in Settings",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_configuracion",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Quitar el agente de Configuración",
+		"que": "El buscador de Configuración vuelve a ser un buscador normal.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsAI",
+				"valor": "DisableSettingsAgent",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ubicacion",
+		"grupo": "Privacidad",
+		"nombre": "Desactivar la ubicación",
+		"que": "Ningún programa puede saber dónde estás.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\LocationAndSensors",
+				"valor": "DisableLocation",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "El tiempo, los mapas, la zona horaria automática y Buscar mi dispositivo dejan de saber dónde estás.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "buscar_equipo",
+		"grupo": "Privacidad",
+		"nombre": "Desactivar Buscar mi dispositivo",
+		"que": "Windows deja de guardar la última posición del equipo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\FindMyDevice",
+				"valor": "AllowFindMyDevice",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si pierdes un portátil no lo podrás localizar.",
+		"perfiles": []
+	},
+	{
+		"id": "voz_en_linea",
+		"grupo": "Privacidad",
+		"nombre": "No enviar la voz a Microsoft",
+		"que": "El reconocimiento de voz trabaja solo en tu equipo. El dictado con Windows y H necesita enviarla, así que dejará de funcionar.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+				"valor": "HasAccepted",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "El dictado con Windows y H deja de funcionar.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "escritura",
+		"grupo": "Privacidad",
+		"nombre": "No aprender de lo que escribes",
+		"que": "Windows deja de guardar palabras, contactos y trazos para personalizar la escritura.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\InputPersonalization",
+				"valor": "RestrictImplicitInkCollection",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\InputPersonalization",
+				"valor": "RestrictImplicitTextCollection",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+				"valor": "HarvestContacts",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Personalization\\Settings",
+				"valor": "AcceptedPrivacyPolicy",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Input\\TIPC",
+				"valor": "Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "idiomas_web",
+		"grupo": "Privacidad",
+		"nombre": "No decir a las webs qué idiomas usas",
+		"que": "Las páginas no reciben de Windows tu lista de idiomas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\International\\User Profile",
+				"valor": "HttpAcceptLanguageOptOut",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "programas_usados",
+		"grupo": "Privacidad",
+		"nombre": "No llevar la cuenta de los programas que abres",
+		"que": "Windows deja de apuntar qué programas usas para ordenarlos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Start_TrackProgs",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Se pierden los programas más usados del menú Inicio y el historial de Ejecutar.",
+		"perfiles": []
+	},
+	{
+		"id": "muestras_antivirus",
+		"grupo": "Privacidad",
+		"nombre": "El antivirus no envía archivos tuyos",
+		"que": "Defender sigue protegiendo, pero no manda muestras a Microsoft.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows Defender\\Spynet",
+				"valor": "SubmitSamplesConsent",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Tarda algo más en reconocer amenazas muy nuevas.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "busqueda_nube",
+		"grupo": "Privacidad",
+		"nombre": "La búsqueda no mira en la nube",
+		"que": "Buscar en Inicio enseña solo lo de tu equipo, no lo de OneDrive ni Outlook.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Windows Search",
+				"valor": "AllowCloudSearch",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Windows Search",
+				"valor": "AllowCortana",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "historial_busqueda",
+		"grupo": "Privacidad",
+		"nombre": "No guardar lo que buscas",
+		"que": "El buscador de Windows no recuerda tus búsquedas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+				"valor": "IsDeviceSearchHistoryEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "compatibilidad",
+		"grupo": "Privacidad",
+		"nombre": "No enviar datos de los programas instalados",
+		"que": "Desactiva el inventario y las pruebas de compatibilidad que se mandan a Microsoft.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppCompat",
+				"valor": "AITEnable",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppCompat",
+				"valor": "DisableInventory",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "portapapeles_nube",
+		"grupo": "Privacidad",
+		"nombre": "El portapapeles no se sincroniza entre equipos",
+		"que": "El historial del portapapeles sigue funcionando en este equipo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\System",
+				"valor": "AllowCrossDeviceClipboard",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sincronizar",
+		"grupo": "Privacidad",
+		"nombre": "No sincronizar la configuración con tu cuenta",
+		"que": "Los ajustes, contraseñas y temas se quedan en este equipo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\SettingSync",
+				"valor": "DisableSettingSync",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\SettingSync",
+				"valor": "DisableSettingSyncUserOverride",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Al entrar con tu cuenta en otro equipo no tendrás tus ajustes.",
+		"perfiles": []
+	},
+	{
+		"id": "wifi_sense",
+		"grupo": "Privacidad",
+		"nombre": "No conectarse solo a redes abiertas",
+		"que": "Windows no entra en redes sin contraseña que otros recomiendan.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+				"valor": "AutoConnectAllowedOEM",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ceip",
+		"grupo": "Privacidad",
+		"nombre": "Fuera del programa de mejora de la experiencia",
+		"que": "No manda estadísticas de uso.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\SQMClient\\Windows",
+				"valor": "CEIPEnable",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "pasos",
+		"grupo": "Privacidad",
+		"nombre": "Desactivar la grabación de acciones",
+		"que": "Ningún programa puede usar el grabador de pasos de Windows.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppCompat",
+				"valor": "DisableUAR",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "camara_bloqueo",
+		"grupo": "Privacidad",
+		"nombre": "Sin cámara en la pantalla de bloqueo",
+		"que": "Nadie puede hacer fotos sin entrar en tu cuenta.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Personalization",
+				"valor": "NoLockScreenCamera",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "nube_optimizada",
+		"grupo": "Privacidad",
+		"nombre": "Quitar el contenido que Windows baja de la nube",
+		"que": "Sin consejos, fondos ni promociones descargados.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableCloudOptimizedContent",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableGetStarted",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableCopilotPinScreen",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "avisos_cuenta",
+		"grupo": "Privacidad",
+		"nombre": "Sin avisos para que uses tu cuenta o hagas copia",
+		"que": "Quita los avisos de iniciar sesión, copia en OneDrive y terminar de configurar el equipo.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\SystemSettings\\AccountNotifications",
+				"valor": "EnableAccountNotifications",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.BackupReminder",
+				"valor": "Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested",
+				"valor": "Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "chat_barra",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar Chat y Reunirse ahora",
+		"que": "Sin iconos de Teams ni de reuniones en la barra de tareas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarMn",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+				"valor": "HideSCAMeetNow",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "telefono_inicio",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar el panel del móvil del menú Inicio",
+		"que": "Sin la columna de Enlace Móvil junto al menú.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+				"valor": "IsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "tienda_busqueda",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "La búsqueda no propone programas de la Tienda",
+		"que": "Al buscar en Inicio salen solo los tuyos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+				"valor": "IsStoreSuggestionsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "inicio_lista",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Todas las aplicaciones, en forma de lista",
+		"que": "El menú Inicio nuevo las enseña en una lista alfabética, que se recorre mejor con el teclado que la cuadrícula o las categorías.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "AllAppsViewMode",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_mas_anclados",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Más sitio para los programas anclados",
+		"que": "El menú Inicio enseña más anclados y menos recomendaciones.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Start_Layout",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "inicio_recientes",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "No enseñar archivos abiertos hace poco",
+		"que": "Ni en Inicio, ni en las listas de la barra de tareas, ni en el Explorador.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "Start_TrackDocs",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+				"valor": "ShowRecent",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+				"valor": "ShowFrequent",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Se pierden las listas de documentos recientes, que a algunas personas les ahorran mucho tiempo.",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_webs",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar las webs recomendadas de Inicio",
+		"que": "El menú deja de proponer páginas según tu historial.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Explorer",
+				"valor": "HideRecommendedPersonalizedSites",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "no_agrupar",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "No agrupar las ventanas en la barra de tareas",
+		"que": "Cada ventana tiene su botón, con su título. Con el teclado se llega antes a la que buscas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarGlomLevel",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "MMTaskbarGlomLevel",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "ultima_ventana",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Un clic en un programa va a su última ventana",
+		"que": "En vez de enseñar primero las miniaturas de todas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "LastActiveClick",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "barra_monitor",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Cada ventana, en la barra de su monitor",
+		"que": "Con varios monitores, el botón sale solo en la pantalla donde está la ventana.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "MMTaskbarMode",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "segundos",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "El reloj enseña los segundos",
+		"que": "En el reloj de la barra de tareas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowSecondsInSystemClock",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Gasta un poco más de batería.",
+		"perfiles": []
+	},
+	{
+		"id": "iconos_avisos",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Enseñar todos los iconos del área de notificación",
+		"que": "Sin tener que abrir los ocultos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+				"valor": "EnableAutoTray",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "bateria_numero",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "El porcentaje de batería, siempre a la vista",
+		"que": "Junto al icono de la batería.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "IsBatteryPercentageEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "escritorio_mostrar",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Quitar la esquina de mostrar el escritorio",
+		"que": "Evita minimizarlo todo con un clic sin querer al final de la barra.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarSd",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "barra_oculta",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Ocultar la barra de tareas cuando no se usa",
+		"que": "Deja más sitio en pantallas pequeñas.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StuckRects3';$v=(Get-ItemProperty $k).Settings;$v[8]=3;Set-ItemProperty $k Settings $v;Stop-Process -Name explorer -Force\""
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "explorador_inicio",
+		"grupo": "Explorador de archivos",
+		"nombre": "Quitar Inicio del Explorador",
+		"que": "El panel de la izquierda empieza por tus carpetas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+				"valor": "System.IsPinnedToNameSpaceTree",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "explorador_galeria",
+		"grupo": "Explorador de archivos",
+		"nombre": "Quitar Galería del Explorador",
+		"que": "La carpeta que junta todas las fotos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+				"valor": "System.IsPinnedToNameSpaceTree",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "explorador_onedrive",
+		"grupo": "Explorador de archivos",
+		"nombre": "Quitar OneDrive del panel del Explorador",
+		"que": "Solo lo quita de la vista. OneDrive sigue funcionando.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Classes\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}",
+				"valor": "System.IsPinnedToNameSpaceTree",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "explorador_duplicadas",
+		"grupo": "Explorador de archivos",
+		"nombre": "No repetir los USB en el panel del Explorador",
+		"que": "Salen solo dentro de Este equipo y no dos veces.",
+		"registro": [],
+		"borrar_claves": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\DelegateFolders\\{F5FB2C77-0E2F-4A16-A381-3E560C68BC83}"
+			}
+		],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "explorador_descargas",
+		"grupo": "Explorador de archivos",
+		"nombre": "El Explorador se abre en Descargas",
+		"que": "En vez de Inicio. No lo marques junto con «El Explorador se abre en Este equipo».",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "LaunchTo",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "explorador_precarga",
+		"grupo": "Explorador de archivos",
+		"nombre": "No dejar el Explorador cargado de antemano",
+		"que": "Libera algo de memoria. La primera ventana tarda un poco más.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShouldPrelaunchFileExplorer",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "letras_primero",
+		"grupo": "Explorador de archivos",
+		"nombre": "La letra de la unidad, delante del nombre",
+		"que": "«C: Disco» en vez de «Disco C:»: se oye antes lo que importa.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+				"valor": "ShowDriveLettersFirst",
+				"tipo": "REG_DWORD",
+				"dato": 4
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "ruta_entera",
+		"grupo": "Explorador de archivos",
+		"nombre": "La ruta entera en el título de la ventana",
+		"que": "Con un lector de pantalla, la orden de leer el título dice en qué carpeta estás.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState",
+				"valor": "FullPath",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "extension_ocultos_sistema",
+		"grupo": "Explorador de archivos",
+		"nombre": "Enseñar también los archivos protegidos del sistema",
+		"que": "Los que Windows esconde incluso con los ocultos a la vista.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowSuperHidden",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Es fácil borrar por error algo que Windows necesita.",
+		"perfiles": []
+	},
+	{
+		"id": "casillas_no",
+		"grupo": "Explorador de archivos",
+		"nombre": "Sin casillas para seleccionar archivos",
+		"que": "La selección es solo con Control y Mayúsculas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "AutoCheckSelect",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "vista_compacta",
+		"grupo": "Explorador de archivos",
+		"nombre": "Vista compacta",
+		"que": "Las líneas del Explorador más juntas, como en Windows 10.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "UseCompactMode",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "proceso_aparte",
+		"grupo": "Explorador de archivos",
+		"nombre": "Cada ventana del Explorador, por separado",
+		"que": "Si una se cuelga, no se cierran las demás ni la barra de tareas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "SeparateProcess",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Gasta algo más de memoria.",
+		"perfiles": []
+	},
+	{
+		"id": "miniaturas_red",
+		"grupo": "Explorador de archivos",
+		"nombre": "No crear archivos Thumbs.db en carpetas de red",
+		"que": "Evita que no se puedan borrar carpetas compartidas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+				"valor": "DisableThumbsDBOnNetworkFolders",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "tipo_carpeta",
+		"grupo": "Explorador de archivos",
+		"nombre": "Todas las carpetas con la misma vista",
+		"que": "Windows deja de adivinar si una carpeta es de música o de fotos, que hace que tarde en abrir.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+				"valor": "FolderType",
+				"tipo": "REG_SZ",
+				"dato": "NotSpecified"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sin_acceso_directo",
+		"grupo": "Explorador de archivos",
+		"nombre": "Los accesos directos, sin « - Acceso directo»",
+		"que": "Al crear uno se queda con el nombre del original.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+				"valor": "link",
+				"tipo": "REG_BINARY",
+				"dato": "00000000"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "compartir_menu",
+		"grupo": "Explorador de archivos",
+		"nombre": "Quitar Conceder acceso a y Compartir del menú contextual",
+		"que": "Menos cosas que recorrer con las flechas.",
+		"registro": [],
+		"borrar_claves": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\*\\shellex\\ContextMenuHandlers\\Sharing"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\shellex\\ContextMenuHandlers\\Sharing"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\Sharing"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Drive\\shellex\\ContextMenuHandlers\\Sharing"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\*\\shellex\\ContextMenuHandlers\\ModernSharing"
+			}
+		],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "biblioteca_menu",
+		"grupo": "Explorador de archivos",
+		"nombre": "Quitar Incluir en biblioteca del menú contextual",
+		"que": "Menos cosas que recorrer con las flechas.",
+		"registro": [],
+		"borrar_claves": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Folder\\ShellEx\\ContextMenuHandlers\\Library Location"
+			}
+		],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "copiar_ruta_abrir_consola",
+		"grupo": "Explorador de archivos",
+		"nombre": "Símbolo del sistema aquí, en el menú contextual",
+		"que": "Al pulsar la tecla Menú en una carpeta puedes abrir ahí una consola.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\Background\\shell\\WinAlquimiaConsola",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "Abrir el símbolo del sistema aquí"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\Background\\shell\\WinAlquimiaConsola\\command",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "cmd.exe /s /k pushd \"%V\""
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "tomar_posesion",
+		"grupo": "Explorador de archivos",
+		"nombre": "Tomar posesión, en el menú contextual",
+		"que": "Para poder abrir o borrar archivos que Windows dice que no son tuyos.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\*\\shell\\WinAlquimiaPosesion",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "Tomar posesión"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\*\\shell\\WinAlquimiaPosesion",
+				"valor": "HasLUAShield",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\*\\shell\\WinAlquimiaPosesion\\command",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "powershell -WindowStyle Hidden -Command \"Start-Process cmd -Verb RunAs -WindowStyle Hidden -ArgumentList '/c takeown /f \\\"%1\\\" && icacls \\\"%1\\\" /grant *S-1-5-32-544:F'\""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\shell\\WinAlquimiaPosesion",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "Tomar posesión"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\shell\\WinAlquimiaPosesion",
+				"valor": "HasLUAShield",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Directory\\shell\\WinAlquimiaPosesion\\command",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "powershell -WindowStyle Hidden -Command \"Start-Process cmd -Verb RunAs -WindowStyle Hidden -ArgumentList '/c takeown /f \\\"%1\\\" /r /d s && icacls \\\"%1\\\" /grant *S-1-5-32-544:F /t'\""
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "No lo uses con carpetas de Windows: puede dejar de funcionar.",
+		"perfiles": []
+	},
+	{
+		"id": "transparencia",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Sin transparencias",
+		"que": "Los menús y la barra de tareas, de un color liso. Se leen mejor.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+				"valor": "EnableTransparency",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "animaciones",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Sin animaciones en las ventanas",
+		"que": "Todo aparece de golpe y el foco llega antes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop\\WindowMetrics",
+				"valor": "MinAnimate",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarAnimations",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ListviewAlphaSelect",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ListviewShadow",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "menus_rapidos",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Los menús se abren sin espera",
+		"que": "Windows espera casi medio segundo antes de abrir un submenú.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "MenuShowDelay",
+				"tipo": "REG_SZ",
+				"dato": "50"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "acoplar_sugerencias",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Al acoplar una ventana, no proponer otra",
+		"que": "Con Windows y las flechas, la ventana se coloca y ya está.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "SnapAssist",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "acoplar_disenos",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Sin el panel de diseños al arrastrar o en maximizar",
+		"que": "El panel que sale al acercar una ventana al borde o pasar por el botón de maximizar.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "EnableSnapBar",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "EnableSnapAssistFlyout",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "acoplar_nunca",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "No acoplar ventanas",
+		"que": "Las ventanas no se pegan a los bordes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "WindowArrangementActive",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Windows y las flechas dejan de colocar ventanas.",
+		"perfiles": []
+	},
+	{
+		"id": "agitar",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "No minimizar todo al agitar una ventana",
+		"que": "Evita perder las ventanas por un movimiento del ratón.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "DisallowShaking",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "alt_tab",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Alt y Tabulador, solo ventanas",
+		"que": "Las pestañas de Edge dejan de salir como si fueran ventanas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "MultiTaskingAltTabFilter",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "fondo_destacado",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Sin fondos ni consejos de Contenido destacado",
+		"que": "Ni en el escritorio ni en la pantalla de bloqueo.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableSpotlightCollectionOnDesktop",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+				"valor": "DisableWindowsSpotlightFeatures",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "RotatingLockScreenOverlayEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+				"valor": "SubscribedContent-338387Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "fondo_calidad",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "El fondo de escritorio, sin perder calidad",
+		"que": "Windows comprime las fotos que pones de fondo; así no.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "JPEGImportQuality",
+				"tipo": "REG_DWORD",
+				"dato": 100
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "numeros_version",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "La versión de Windows, escrita en el escritorio",
+		"que": "En la esquina de abajo.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "PaintDesktopVersion",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "barras_visibles",
+		"grupo": "Accesibilidad",
+		"nombre": "Barras de desplazamiento siempre visibles",
+		"que": "No se esconden ni se hacen finas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility",
+				"valor": "DynamicScrollbars",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "subrayar",
+		"grupo": "Accesibilidad",
+		"nombre": "Subrayar siempre las letras de acceso",
+		"que": "En los menús y diálogos se ve con qué letra se llega a cada cosa, sin pulsar Alt.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility\\Keyboard Preference",
+				"valor": "On",
+				"tipo": "REG_SZ",
+				"dato": "1"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "UserPreferencesMask",
+				"tipo": "REG_BINARY",
+				"dato": "BE1E078012000000"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "bloq_sonido",
+		"grupo": "Accesibilidad",
+		"nombre": "Pitido al pulsar Bloq Mayús, Bloq Num y Bloq Despl",
+		"que": "Uno agudo al activar y otro grave al desactivar.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility\\ToggleKeys",
+				"valor": "Flags",
+				"tipo": "REG_SZ",
+				"dato": "63"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "notificaciones_duran",
+		"grupo": "Accesibilidad",
+		"nombre": "Las notificaciones duran más",
+		"que": "30 segundos en pantalla en vez de 5: da tiempo a llegar y leerlas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility",
+				"valor": "MessageDuration",
+				"tipo": "REG_DWORD",
+				"dato": 30
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "mono",
+		"grupo": "Accesibilidad",
+		"nombre": "Sonido en mono",
+		"que": "Lo de los dos lados suena en ambos auriculares.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Multimedia\\Audio",
+				"valor": "AccessibilityMonoMixState",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Se pierde el sonido en estéreo, también en los juegos.",
+		"perfiles": []
+	},
+	{
+		"id": "narrador_atajo",
+		"grupo": "Accesibilidad",
+		"nombre": "Control, Windows e Intro no abre el Narrador",
+		"que": "Evita que se abra sin querer si usas otro lector de pantalla.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Narrator\\NoRoam",
+				"valor": "WinEnterLaunchEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si te quedas sin tu lector, no podrás abrir el Narrador con el teclado.",
+		"perfiles": []
+	},
+	{
+		"id": "raton_teclado",
+		"grupo": "Accesibilidad",
+		"nombre": "El teclado numérico mueve el ratón",
+		"que": "Las teclas de ratón, activadas desde el principio.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility\\MouseKeys",
+				"valor": "Flags",
+				"tipo": "REG_SZ",
+				"dato": "63"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Con Bloq Num activado, el teclado numérico deja de escribir números.",
+		"perfiles": []
+	},
+	{
+		"id": "puntero_grueso",
+		"grupo": "Accesibilidad",
+		"nombre": "El cursor de texto, más ancho",
+		"que": "Se encuentra mejor si ves poco.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "CaretWidth",
+				"tipo": "REG_DWORD",
+				"dato": 5
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "segundo_plano",
+		"grupo": "Sistema",
+		"nombre": "Los programas de la Tienda no trabajan en segundo plano",
+		"que": "Ahorra batería y memoria.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+				"valor": "GlobalUserDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+				"valor": "BackgroundAppGlobalToggle",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Las alarmas y los avisos de programas de la Tienda pueden no llegar.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "retardo_arranque",
+		"grupo": "Sistema",
+		"nombre": "Los programas del inicio, sin espera",
+		"que": "Windows espera unos segundos antes de abrirlos. Tu lector de pantalla y tus programas arrancan antes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+				"valor": "Startupdelayinmsec",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+				"valor": "WaitForIdleState",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "notificaciones",
+		"grupo": "Sistema",
+		"nombre": "Sin notificaciones",
+		"que": "Ningún programa enseña avisos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+				"valor": "ToastEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "También se pierden los importantes, como los de batería o seguridad.",
+		"perfiles": []
+	},
+	{
+		"id": "arranque_detallado",
+		"grupo": "Sistema",
+		"nombre": "Al arrancar y apagar, decir qué está haciendo",
+		"que": "Mensajes como «Aplicando la configuración» en vez de solo «Espera».",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+				"valor": "VerboseStatus",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "pantallazo",
+		"grupo": "Sistema",
+		"nombre": "Pantallazos azules con datos",
+		"que": "Enseña los códigos del error en vez de la cara triste.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\CrashControl",
+				"valor": "DisplayParameters",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\CrashControl",
+				"valor": "DisableEmoticon",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_reinicio_error",
+		"grupo": "Sistema",
+		"nombre": "No reiniciar solo después de un error grave",
+		"que": "Da tiempo a leer o fotografiar el error.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\CrashControl",
+				"valor": "AutoReboot",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "El equipo se queda parado hasta que lo reinicies tú: sin ver la pantalla puede parecer apagado.",
+		"perfiles": []
+	},
+	{
+		"id": "compania_dispositivos",
+		"grupo": "Sistema",
+		"nombre": "Los aparatos no instalan sus programas",
+		"que": "Al enchufar un ratón o una impresora no se baja el programa del fabricante.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Device Metadata",
+				"valor": "PreventDeviceMetadataFromNetwork",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Device Installer",
+				"valor": "DisableCoInstallers",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "wpbt",
+		"grupo": "Sistema",
+		"nombre": "La placa base no instala programas",
+		"que": "Algunas marcas meten un programa en Windows desde la BIOS, aunque formatees. Así no pueden.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Session Manager",
+				"valor": "DisableWpbtExecution",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "inicio_configuracion",
+		"grupo": "Sistema",
+		"nombre": "Quitar la página Inicio de Configuración",
+		"que": "La que mezcla consejos y anuncios. Configuración se abre en Sistema.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+				"valor": "SettingsPageVisibility",
+				"tipo": "REG_SZ",
+				"dato": "hide:home"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sensor_almacenamiento",
+		"grupo": "Sistema",
+		"nombre": "El sensor de almacenamiento no borra nada solo",
+		"que": "Tus descargas y la papelera se quedan hasta que tú las vacíes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+				"valor": "01",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "cierre_rapido",
+		"grupo": "Sistema",
+		"nombre": "Apagar sin esperar a programas colgados",
+		"que": "Cierra a los 2 segundos los que no contestan.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "WaitToKillAppTimeout",
+				"tipo": "REG_SZ",
+				"dato": "2000"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "HungAppTimeout",
+				"tipo": "REG_SZ",
+				"dato": "2000"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "AutoEndTasks",
+				"tipo": "REG_SZ",
+				"dato": "1"
+			},
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control",
+				"valor": "WaitToKillServiceTimeout",
+				"tipo": "REG_SZ",
+				"dato": "2000"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si apagas con algo sin guardar, no te preguntará.",
+		"perfiles": []
+	},
+	{
+		"id": "utc",
+		"grupo": "Sistema",
+		"nombre": "El reloj del equipo, en hora universal",
+		"que": "Para equipos que también arrancan Linux: evita que la hora baile entre los dos.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\TimeZoneInformation",
+				"valor": "RealTimeIsUniversal",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Márcalo solo si tienes también Linux.",
+		"perfiles": []
+	},
+	{
+		"id": "raton_precision",
+		"grupo": "Sistema",
+		"nombre": "El ratón, sin aceleración",
+		"que": "El puntero se mueve siempre lo mismo. Lo piden los juegos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Mouse",
+				"valor": "MouseSpeed",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Mouse",
+				"valor": "MouseThreshold1",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Mouse",
+				"valor": "MouseThreshold2",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "teclado_rapido",
+		"grupo": "Sistema",
+		"nombre": "El teclado repite antes",
+		"que": "Al dejar una tecla pulsada empieza a repetir sin apenas espera.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Keyboard",
+				"valor": "KeyboardDelay",
+				"tipo": "REG_SZ",
+				"dato": "0"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Keyboard",
+				"valor": "KeyboardSpeed",
+				"tipo": "REG_SZ",
+				"dato": "31"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "juegos_prioridad",
+		"grupo": "Sistema",
+		"nombre": "Más prioridad para los juegos",
+		"que": "El programa que estás usando recibe más procesador y gráfica.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+				"valor": "GPU Priority",
+				"tipo": "REG_DWORD",
+				"dato": 8
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+				"valor": "Priority",
+				"tipo": "REG_DWORD",
+				"dato": 6
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+				"valor": "Scheduling Category",
+				"tipo": "REG_SZ",
+				"dato": "High"
+			},
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\GraphicsDrivers",
+				"valor": "HwSchMode",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "seguridad_nucleo",
+		"grupo": "Sistema",
+		"nombre": "Desactivar el aislamiento del núcleo",
+		"que": "Algunos equipos ganan velocidad en juegos y algún programa de sonido antiguo vuelve a funcionar.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+				"valor": "Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Quita una protección importante contra virus que atacan al sistema.",
+		"perfiles": []
+	},
+	{
+		"id": "smartscreen",
+		"grupo": "Sistema",
+		"nombre": "No avisar de programas descargados poco conocidos",
+		"que": "Desactiva SmartScreen en el Explorador.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\System",
+				"valor": "EnableSmartScreen",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Quita una protección: Windows dejará de avisarte de programas peligrosos bajados de Internet.",
+		"perfiles": []
+	},
+	{
+		"id": "uac_sin_oscurecer",
+		"grupo": "Sistema",
+		"nombre": "Los avisos de permisos, sin oscurecer la pantalla",
+		"que": "El aviso sale como una ventana más y tu lector de pantalla no tiene que cambiar de escritorio.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+				"valor": "PromptOnSecureDesktop",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Un programa malicioso podría pulsar el botón por ti.",
+		"perfiles": []
+	},
+	{
+		"id": "guiones_ps",
+		"grupo": "Sistema",
+		"nombre": "Permitir guiones de PowerShell propios",
+		"que": "Los tuyos se ejecutan; los bajados de Internet tienen que ir firmados.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\PowerShell\\1\\ShellIds\\Microsoft.PowerShell",
+				"valor": "ExecutionPolicy",
+				"tipo": "REG_SZ",
+				"dato": "RemoteSigned"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "desarrollador",
+		"grupo": "Sistema",
+		"nombre": "Modo de desarrollador",
+		"que": "Permite instalar aplicaciones sin firmar y crear enlaces simbólicos sin ser administrador.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+				"valor": "AllowDevelopmentWithoutDevLicense",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\AppModelUnlock",
+				"valor": "AllowAllTrustedApps",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Actívalo solo si programas.",
+		"perfiles": []
+	},
+	{
+		"id": "sudo",
+		"grupo": "Sistema",
+		"nombre": "Activar la orden sudo",
+		"que": "Para dar permisos de administrador a una sola orden desde la consola.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Sudo",
+				"valor": "Enabled",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "registro_copia",
+		"grupo": "Sistema",
+		"nombre": "Copia automática del registro",
+		"que": "Windows vuelve a guardar una copia del registro cada diez días, como hacía antes.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Session Manager\\Configuration Manager",
+				"valor": "EnablePeriodicBackup",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "restaurar_sistema",
+		"grupo": "Sistema",
+		"nombre": "Activar la protección del sistema",
+		"que": "Con puntos de restauración desde el primer día.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Enable-ComputerRestore -Drive C:\\; Checkpoint-Computer -Description Recien_instalado -RestorePointType MODIFY_SETTINGS\""
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "ntfs_acceso",
+		"grupo": "Sistema",
+		"nombre": "No apuntar cuándo se leyó cada archivo",
+		"que": "Menos escrituras en el disco.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\FileSystem",
+				"valor": "NtfsDisableLastAccessUpdate",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "nombres_cortos",
+		"grupo": "Sistema",
+		"nombre": "No crear nombres cortos de ocho letras",
+		"que": "Las carpetas con muchos archivos van más rápidas.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\FileSystem",
+				"valor": "NtfsDisable8dot3NameCreation",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Algún programa muy antiguo puede fallar.",
+		"perfiles": []
+	},
+	{
+		"id": "office_outlook",
+		"grupo": "Sistema",
+		"nombre": "No cambiar al Outlook nuevo",
+		"que": "Si usas el Outlook clásico de Office, no te pasa solo al nuevo ni enseña el interruptor.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+				"valor": "HideNewOutlookToggle",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+				"valor": "DoNewOutlookAutoMigration",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sin_hibernar",
+		"grupo": "Energía",
+		"nombre": "Desactivar la hibernación",
+		"que": "Libera varios gigas en el disco: los que ocupa hiberfil.sys.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Power",
+				"valor": "HibernateEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /hibernate off"
+		],
+		"ojo": "En un portátil, si se acaba la batería suspendido se pierde lo que tengas abierto.",
+		"perfiles": []
+	},
+	{
+		"id": "alto_rendimiento",
+		"grupo": "Energía",
+		"nombre": "Plan de alto rendimiento",
+		"que": "El equipo no baja de velocidad para ahorrar.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+		],
+		"ojo": "Gasta más y en un portátil dura menos la batería.",
+		"perfiles": []
+	},
+	{
+		"id": "maximo_rendimiento",
+		"grupo": "Energía",
+		"nombre": "Plan de máximo rendimiento",
+		"que": "El que Windows esconde, pensado para estaciones de trabajo.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 4d454449-4441-4d41-8849-4d4f00000001",
+			"powercfg /setactive 4d454449-4441-4d41-8849-4d4f00000001"
+		],
+		"ojo": "Gasta bastante más. No lo uses en portátiles.",
+		"perfiles": []
+	},
+	{
+		"id": "nunca_suspender",
+		"grupo": "Energía",
+		"nombre": "No suspender el equipo ni apagar la pantalla, enchufado",
+		"que": "Los trabajos largos no se cortan.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /change standby-timeout-ac 0",
+			"powercfg /change hibernate-timeout-ac 0",
+			"powercfg /change monitor-timeout-ac 0"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "red_suspendido",
+		"grupo": "Energía",
+		"nombre": "Sin red mientras está suspendido",
+		"que": "El portátil no se calienta ni gasta batería dentro de la mochila.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+				"valor": "ACSettingIndex",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+				"valor": "DCSettingIndex",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Lo que se esté descargando se para al cerrar la tapa.",
+		"perfiles": []
+	},
+	{
+		"id": "usb_activo",
+		"grupo": "Energía",
+		"nombre": "No apagar los USB para ahorrar",
+		"que": "Evita que se corten tarjetas de sonido, líneas braille y discos externos.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Services\\USB",
+				"valor": "DisableSelectiveSuspend",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "estrangular",
+		"grupo": "Energía",
+		"nombre": "No frenar programas en segundo plano",
+		"que": "Windows deja de quitarles velocidad para ahorrar.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Power\\PowerThrottling",
+				"valor": "PowerThrottlingOff",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Menos batería en los portátiles.",
+		"perfiles": []
+	},
+	{
+		"id": "ipv4_primero",
+		"grupo": "Red",
+		"nombre": "Preferir IPv4 sin quitar IPv6",
+		"que": "Arregla conexiones lentas en algunas redes. Es la forma que recomienda Microsoft.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Services\\Tcpip6\\Parameters",
+				"valor": "DisabledComponents",
+				"tipo": "REG_DWORD",
+				"dato": 32
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "dns_cloudflare",
+		"grupo": "Red",
+		"nombre": "DNS de Cloudflare, 1.1.1.1",
+		"que": "Rápido y sin guardar lo que visitas.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 1.1.1.1,1.0.0.1,2606:4700:4700::1111,2606:4700:4700::1001\""
+		],
+		"ojo": "Elige solo un DNS. En redes de empresa pueden dejar de verse sus equipos.",
+		"perfiles": []
+	},
+	{
+		"id": "dns_familia",
+		"grupo": "Red",
+		"nombre": "DNS familiar de Cloudflare",
+		"que": "Bloquea páginas para adultos y con virus en todo el equipo.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 1.1.1.3,1.0.0.3,2606:4700:4700::1113,2606:4700:4700::1003\""
+		],
+		"ojo": "Elige solo un DNS.",
+		"perfiles": []
+	},
+	{
+		"id": "dns_quad9",
+		"grupo": "Red",
+		"nombre": "DNS de Quad9, 9.9.9.9",
+		"que": "Bloquea direcciones peligrosas conocidas.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 9.9.9.9,149.112.112.112,2620:fe::fe,2620:fe::9\""
+		],
+		"ojo": "Elige solo un DNS.",
+		"perfiles": []
+	},
+	{
+		"id": "dns_adguard",
+		"grupo": "Red",
+		"nombre": "DNS de AdGuard, sin anuncios",
+		"que": "Corta muchos anuncios y rastreadores en todos los programas.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 94.140.14.14,94.140.15.15,2a10:50c0::ad1:ff,2a10:50c0::ad2:ff\""
+		],
+		"ojo": "Elige solo un DNS. Alguna página puede fallar.",
+		"perfiles": []
+	},
+	{
+		"id": "red_privada",
+		"grupo": "Red",
+		"nombre": "Redes nuevas, como privadas y sin preguntar",
+		"que": "No sale el panel que pregunta si quieres que otros equipos te vean.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Network\\NewNetworkWindowOff\" /f"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "compartir_invitado",
+		"grupo": "Red",
+		"nombre": "Entrar en carpetas compartidas sin contraseña",
+		"que": "Para discos de red y equipos antiguos que Windows 11 ya no deja abrir.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Services\\LanmanWorkstation\\Parameters",
+				"valor": "AllowInsecureGuestAuth",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SYSTEM",
+				"clave": "Services\\LanmanWorkstation\\Parameters",
+				"valor": "RequireSecuritySignature",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Menos seguro: hazlo solo en la red de casa.",
+		"perfiles": []
+	},
+	{
+		"id": "escritorio_remoto",
+		"grupo": "Red",
+		"nombre": "Activar el Escritorio remoto",
+		"que": "Para entrar en este equipo desde otro. Solo en ediciones Pro, Enterprise y Education.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Terminal Server",
+				"valor": "fDenyTSConnections",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"netsh advfirewall firewall set rule group=\"@FirewallAPI.dll,-28752\" new enable=Yes"
+		],
+		"ojo": "Pon una contraseña larga en la cuenta.",
+		"perfiles": []
+	},
+	{
+		"id": "rdp_aviso",
+		"grupo": "Red",
+		"nombre": "Sin avisos al abrir conexiones de Escritorio remoto sin firmar",
+		"que": "Quita los que Microsoft añadió en 2026.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
+				"valor": "RedirectionWarningDialogVersion",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Terminal Server Client",
+				"valor": "RdpLaunchConsentAccepted",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "No abras archivos rdp que te manden por correo.",
+		"perfiles": []
+	},
+	{
+		"id": "asistencia",
+		"grupo": "Red",
+		"nombre": "Desactivar la Asistencia remota",
+		"que": "Nadie puede pedir entrar en tu equipo con la herramienta antigua de Windows.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Remote Assistance",
+				"valor": "fAllowToGetHelp",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "limite_red",
+		"grupo": "Red",
+		"nombre": "Sin freno de red mientras suena algo",
+		"que": "Windows reduce la velocidad de la red al reproducir sonido o vídeo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+				"valor": "NetworkThrottlingIndex",
+				"tipo": "REG_DWORD",
+				"dato": 4294967295
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_adelantos",
+		"grupo": "Actualizaciones",
+		"nombre": "No recibir las novedades antes que los demás",
+		"que": "Las funciones nuevas llegan cuando ya están probadas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "IsContinuousInnovationOptedIn",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "retrasar_calidad",
+		"grupo": "Actualizaciones",
+		"nombre": "Esperar 7 días para las actualizaciones mensuales",
+		"que": "Si una sale mal, da tiempo a que Microsoft la retire.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate",
+				"valor": "DeferQualityUpdates",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate",
+				"valor": "DeferQualityUpdatesPeriodInDays",
+				"tipo": "REG_DWORD",
+				"dato": 7
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Los fallos de seguridad se arreglan una semana más tarde.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "retrasar_version",
+		"grupo": "Actualizaciones",
+		"nombre": "Esperar un año para cambiar de versión de Windows",
+		"que": "Sigues recibiendo los parches de seguridad.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate",
+				"valor": "DeferFeatureUpdates",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate",
+				"valor": "DeferFeatureUpdatesPeriodInDays",
+				"tipo": "REG_DWORD",
+				"dato": 365
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "actualizar_otros",
+		"grupo": "Actualizaciones",
+		"nombre": "Actualizar también Office y los demás programas de Microsoft",
+		"que": "Junto con las actualizaciones de Windows.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "AllowMUUpdateService",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "tienda_actualiza",
+		"grupo": "Actualizaciones",
+		"nombre": "La Tienda no actualiza sus programas sola",
+		"que": "Los actualizas tú cuando quieras.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\WindowsStore",
+				"valor": "AutoDownload",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Los programas se quedan viejos si te olvidas.",
+		"perfiles": []
+	},
+	{
+		"id": "sin_actualizaciones",
+		"grupo": "Actualizaciones",
+		"nombre": "Desactivar las actualizaciones automáticas",
+		"que": "Windows no busca ni instala nada hasta que se lo pidas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+				"valor": "NoAutoUpdate",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Sin actualizaciones el equipo queda expuesto. Úsalo solo en equipos sin Internet o si las pones a mano.",
+		"perfiles": []
+	},
+	{
+		"id": "horas_activas",
+		"grupo": "Actualizaciones",
+		"nombre": "No reiniciar entre las 7 de la mañana y la 1 de la noche",
+		"que": "El horario más amplio que permite Windows.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "ActiveHoursStart",
+				"tipo": "REG_DWORD",
+				"dato": 7
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "ActiveHoursEnd",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "SmartActiveHoursState",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edge_anuncios",
+		"grupo": "Navegadores",
+		"nombre": "Quitar anuncios, compras y noticias de Edge",
+		"que": "La página nueva sale limpia y no pide que lo uses para todo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "NewTabPageContentEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "NewTabPageHideDefaultTopSites",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "EdgeShoppingAssistantEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "AlternateErrorPagesEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "UserFeedbackAllowed",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "ShowRecommendationsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "WalletDonationEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "HideFirstRunExperience",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "ShowMicrosoftRewards",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "DefaultBrowserSettingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "DefaultBrowserSettingsCampaignEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "SpotlightExperiencesAndRecommendationsEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "AddressBarTrendingSuggestEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "PersonalizationReportingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "DiagnosticData",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Edge dirá en su configuración que lo gestiona una organización.",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edge_arranque",
+		"grupo": "Navegadores",
+		"nombre": "Edge no se queda abierto por detrás",
+		"que": "Ni arranca con Windows ni sigue en marcha al cerrarlo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "StartupBoostEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "BackgroundModeEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edge_acceso",
+		"grupo": "Navegadores",
+		"nombre": "Edge no crea accesos directos en el escritorio",
+		"que": "Tampoco cuando se actualiza.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\EdgeUpdate",
+				"valor": "CreateDesktopShortcutDefault",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\EdgeUpdate",
+				"valor": "RemoveDesktopShortcutDefault",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "edge_restos",
+		"grupo": "Navegadores",
+		"nombre": "Edge, sin importar datos de otros navegadores",
+		"que": "No copia tus favoritos ni tus contraseñas de Chrome o Firefox.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "AutoImportAtFirstRun",
+				"tipo": "REG_DWORD",
+				"dato": 4
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "ImportOnEachLaunch",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "chrome_segundo",
+		"grupo": "Navegadores",
+		"nombre": "Chrome no se queda abierto por detrás",
+		"que": "Solo se nota si instalas Chrome.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "BackgroundModeEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "MetricsReportingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Chrome dirá en su configuración que lo gestiona una organización.",
+		"perfiles": []
+	},
+	{
+		"id": "brave",
+		"grupo": "Navegadores",
+		"nombre": "Brave, sin criptomonedas, noticias ni inteligencia artificial",
+		"que": "Solo se nota si instalas Brave.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveVPNDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveWalletDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveAIChatEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveRewardsDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveTalkDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "BraveNewsDisabled",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Brave dirá en su configuración que lo gestiona una organización.",
+		"perfiles": []
+	},
+	{
+		"id": "firefox",
+		"grupo": "Navegadores",
+		"nombre": "Firefox, sin telemetría ni recomendaciones",
+		"que": "Solo se nota si instalas Firefox.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Mozilla\\Firefox",
+				"valor": "DisableTelemetry",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Mozilla\\Firefox",
+				"valor": "DisablePocket",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Mozilla\\Firefox",
+				"valor": "DisableFirefoxStudies",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Mozilla\\Firefox",
+				"valor": "DontCheckDefaultBrowser",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Firefox dirá en su configuración que lo gestiona una organización.",
+		"perfiles": []
+	}
+]

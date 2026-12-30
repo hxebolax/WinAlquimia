@@ -1,0 +1,95 @@
+[
+	{
+		"id": "NetFx3",
+		"accion": "activar",
+		"nombre": "Incluir .NET Framework 3.5",
+		"que": "Lo piden muchos programas y juegos antiguos. Se toma de la propia ISO, así que luego no hace falta Internet.",
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "DirectPlay",
+		"accion": "activar",
+		"nombre": "Incluir DirectPlay",
+		"que": "Red y sonido de juegos antiguos.",
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft-Windows-Subsystem-Linux",
+		"accion": "activar",
+		"nombre": "Activar el subsistema de Linux",
+		"que": "Deja listo Windows para usar WSL.",
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "VirtualMachinePlatform",
+		"accion": "activar",
+		"nombre": "Activar la plataforma de máquina virtual",
+		"que": "La necesitan WSL 2 y algunos emuladores de Android.",
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Containers-DisposableClientVM",
+		"accion": "activar",
+		"nombre": "Activar el Espacio aislado de Windows",
+		"que": "Un Windows de usar y tirar para probar programas. No existe en la edición Home.",
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft-Hyper-V-All",
+		"accion": "activar",
+		"nombre": "Activar Hyper-V",
+		"que": "Máquinas virtuales de Microsoft. No existe en la edición Home.",
+		"ojo": "VMware y VirtualBox van más lentos con Hyper-V activado.",
+		"perfiles": []
+	},
+	{
+		"id": "Recall",
+		"accion": "desactivar",
+		"nombre": "Quitar Recall",
+		"que": "La función que guarda capturas continuas de tu pantalla en equipos con chip de inteligencia artificial.",
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Printing-XPSServices-Features",
+		"accion": "desactivar",
+		"nombre": "Quitar la impresora XPS",
+		"que": "Un formato de documento que casi nadie usa.",
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "WorkFolders-Client",
+		"accion": "desactivar",
+		"nombre": "Quitar Carpetas de trabajo",
+		"que": "Sincronización con servidores de empresa.",
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MSRDC-Infrastructure",
+		"accion": "desactivar",
+		"nombre": "Quitar la compresión diferencial remota",
+		"que": "Copia de archivos entre servidores de empresa.",
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	}
+]

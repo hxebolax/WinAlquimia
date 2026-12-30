@@ -1,0 +1,476 @@
+[
+	{
+		"id": "Clipchamp.Clipchamp",
+		"nombre": "Clipchamp, editor de vídeo",
+		"que": "Editor de vídeo de Microsoft, con funciones de pago.",
+		"patrones": [
+			"Clipchamp.Clipchamp"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.BingNews",
+		"nombre": "Noticias",
+		"que": "Titulares de MSN con publicidad.",
+		"patrones": [
+			"Microsoft.BingNews"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.BingWeather",
+		"nombre": "El tiempo",
+		"que": "Pronóstico de MSN.",
+		"patrones": [
+			"Microsoft.BingWeather"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.BingSearch",
+		"nombre": "Búsqueda web de Bing",
+		"que": "Los resultados de Internet que salen al buscar en el menú Inicio.",
+		"patrones": [
+			"Microsoft.BingSearch"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Copilot",
+		"nombre": "Copilot",
+		"que": "El asistente de inteligencia artificial de Microsoft.",
+		"patrones": [
+			"Microsoft.Copilot"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MicrosoftOfficeHub",
+		"nombre": "Microsoft 365",
+		"que": "La aplicación que anuncia Office y abre sus documentos en la web. No es Office.",
+		"patrones": [
+			"Microsoft.MicrosoftOfficeHub"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MicrosoftSolitaireCollection",
+		"nombre": "Solitarios",
+		"que": "Juegos de cartas con anuncios.",
+		"patrones": [
+			"Microsoft.MicrosoftSolitaireCollection"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.PowerAutomateDesktop",
+		"nombre": "Power Automate",
+		"que": "Automatización de tareas repetitivas.",
+		"patrones": [
+			"Microsoft.PowerAutomateDesktop"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Todos",
+		"nombre": "To Do, listas de tareas",
+		"que": "Listas de tareas con cuenta de Microsoft.",
+		"patrones": [
+			"Microsoft.Todos"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MicrosoftStickyNotes",
+		"nombre": "Notas rápidas",
+		"que": "Notas adhesivas en el escritorio.",
+		"patrones": [
+			"Microsoft.MicrosoftStickyNotes"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsFeedbackHub",
+		"nombre": "Centro de opiniones",
+		"que": "Para enviar comentarios a Microsoft.",
+		"patrones": [
+			"Microsoft.WindowsFeedbackHub"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.GetHelp",
+		"nombre": "Obtener ayuda",
+		"que": "Ayuda en línea de Microsoft. También la abren los solucionadores de problemas.",
+		"patrones": [
+			"Microsoft.GetHelp"
+		],
+		"ojo": "Sin ella, algunos solucionadores de problemas de Configuración no se abren.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.YourPhone",
+		"nombre": "Enlace Móvil",
+		"que": "Conecta un teléfono para ver sus mensajes, llamadas y fotos.",
+		"patrones": [
+			"Microsoft.YourPhone"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftWindows.CrossDevice",
+		"nombre": "Experiencias entre dispositivos",
+		"que": "El servicio que usa Enlace Móvil y el móvil dentro del Explorador.",
+		"patrones": [
+			"MicrosoftWindows.CrossDevice"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Windows.DevHome",
+		"nombre": "Dev Home",
+		"que": "Panel para programadores, ya abandonado por Microsoft.",
+		"patrones": [
+			"Microsoft.Windows.DevHome"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.OutlookForWindows",
+		"nombre": "Outlook nuevo",
+		"que": "El programa de correo que viene de fábrica. No es el Outlook de Office.",
+		"patrones": [
+			"Microsoft.OutlookForWindows"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MSTeams",
+		"nombre": "Teams",
+		"que": "Videollamadas y chat de Microsoft. Se puede volver a instalar desde la Tienda.",
+		"patrones": [
+			"MSTeams"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftCorporationII.QuickAssist",
+		"nombre": "Asistencia rápida",
+		"que": "Deja que otra persona controle tu equipo para ayudarte.",
+		"patrones": [
+			"MicrosoftCorporationII.QuickAssist"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftCorporationII.MicrosoftFamily",
+		"nombre": "Control parental de Microsoft",
+		"que": "Gestión de cuentas infantiles.",
+		"patrones": [
+			"MicrosoftCorporationII.MicrosoftFamily"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftWindows.Client.WebExperience",
+		"nombre": "Widgets",
+		"que": "El tablero de noticias y tiempo de la barra de tareas.",
+		"patrones": [
+			"MicrosoftWindows.Client.WebExperience"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.GamingApp",
+		"nombre": "Xbox",
+		"que": "La tienda y biblioteca de juegos de Xbox.",
+		"patrones": [
+			"Microsoft.GamingApp"
+		],
+		"ojo": "Hace falta para los juegos de Game Pass.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.XboxGamingOverlay",
+		"nombre": "Barra de juegos",
+		"que": "Graba y mide juegos con Windows y G.",
+		"patrones": [
+			"Microsoft.XboxGamingOverlay",
+			"Microsoft.XboxSpeechToTextOverlay",
+			"Microsoft.Xbox.TCUI"
+		],
+		"ojo": "Si la quitas y dejas la grabación de juegos activada, algunos juegos muestran un aviso. El ajuste «Desactivar la grabación de juegos» lo evita.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.XboxIdentityProvider",
+		"nombre": "Inicio de sesión de Xbox",
+		"que": "Identifica tu cuenta en juegos de Microsoft.",
+		"patrones": [
+			"Microsoft.XboxIdentityProvider"
+		],
+		"ojo": "Algunos juegos de la Tienda no arrancan sin él.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.ZuneMusic",
+		"nombre": "Reproductor multimedia",
+		"que": "El reproductor moderno de música y vídeo.",
+		"patrones": [
+			"Microsoft.ZuneMusic"
+		],
+		"ojo": "Quita también el modo sencillo de abrir un MP3 con Intro. Instala antes otro reproductor.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Windows.Photos",
+		"nombre": "Fotos",
+		"que": "Visor y editor de imágenes.",
+		"patrones": [
+			"Microsoft.Windows.Photos"
+		],
+		"ojo": "Sin otro visor, las imágenes no se abren con Intro.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Paint",
+		"nombre": "Paint",
+		"que": "Dibujo sencillo.",
+		"patrones": [
+			"Microsoft.Paint"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.ScreenSketch",
+		"nombre": "Recortes",
+		"que": "Capturas de pantalla y grabación.",
+		"patrones": [
+			"Microsoft.ScreenSketch"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsAlarms",
+		"nombre": "Reloj",
+		"que": "Alarmas, temporizadores y cronómetro.",
+		"patrones": [
+			"Microsoft.WindowsAlarms"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsCalculator",
+		"nombre": "Calculadora",
+		"que": "La calculadora de Windows.",
+		"patrones": [
+			"Microsoft.WindowsCalculator"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft.WindowsCamera",
+		"nombre": "Cámara",
+		"que": "Hacer fotos y vídeos con la cámara.",
+		"patrones": [
+			"Microsoft.WindowsCamera"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsSoundRecorder",
+		"nombre": "Grabadora de sonidos",
+		"que": "Grabar con el micrófono.",
+		"patrones": [
+			"Microsoft.WindowsSoundRecorder"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsNotepad",
+		"nombre": "Bloc de notas moderno",
+		"que": "El Bloc de notas con pestañas. Si lo quitas queda el clásico.",
+		"patrones": [
+			"Microsoft.WindowsNotepad"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft.WindowsTerminal",
+		"nombre": "Terminal",
+		"que": "La consola moderna con pestañas. Si la quitas, queda la consola clásica.",
+		"patrones": [
+			"Microsoft.WindowsTerminal"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft.ApplicationCompatibilityEnhancements",
+		"nombre": "Mejoras de compatibilidad",
+		"que": "Ajustes que Windows aplica a programas concretos.",
+		"patrones": [
+			"Microsoft.ApplicationCompatibilityEnhancements"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "codecs",
+		"nombre": "Códecs de imagen y vídeo",
+		"que": "AV1, AVC, HEVC, HEIF, MPEG-2, RAW, VP9, WebP y formatos web.",
+		"patrones": [
+			"Microsoft.AV1VideoExtension",
+			"Microsoft.AVCEncoderVideoExtension",
+			"Microsoft.HEIFImageExtension",
+			"Microsoft.HEVCVideoExtension",
+			"Microsoft.MPEG2VideoExtension",
+			"Microsoft.RawImageExtension",
+			"Microsoft.VP9VideoExtensions",
+			"Microsoft.WebMediaExtensions",
+			"Microsoft.WebpImageExtension"
+		],
+		"ojo": "Dejarás de poder abrir algunas fotos del móvil y vídeos.",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft.WindowsStore",
+		"nombre": "Tienda de Microsoft",
+		"que": "La Tienda y sus compras.",
+		"patrones": [
+			"Microsoft.WindowsStore",
+			"Microsoft.StorePurchaseApp"
+		],
+		"ojo": "Sin la Tienda no se actualizan las aplicaciones incluidas, y volver a ponerla es difícil.",
+		"perfiles": []
+	},
+	{
+		"id": "Microsoft.DesktopAppInstaller",
+		"nombre": "Instalador de aplicaciones y winget",
+		"que": "Instala programas desde la consola con winget.",
+		"patrones": [
+			"Microsoft.DesktopAppInstaller"
+		],
+		"ojo": "Si lo quitas, no funcionará la lista de programas de winget de esta aplicación.",
+		"perfiles": []
+	}
+]
