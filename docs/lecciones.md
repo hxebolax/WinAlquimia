@@ -16,7 +16,6 @@ Lo que costó averiguar al hacerlo y al probarlo, los días 29 y 30-12-2026.
 - Sin clave en el autounattend, el instalador la pregunta. La genérica de la edición lo evita y no activa nada.
 - En un .cmd, si un programa se queda con el archivo de salida abierto, cmd se salta las órdenes siguientes. Cada orden escribe en su archivo.
 - La espera de winget va justo antes del primer programa de winget, no al principio.
-
 - El menú contextual clásico necesita desde 26H2 dos claves en `HKCU\Software\Classes\CLSID`: `{86ca1aa0-…}` y `{51668040-…}`.
 - Para saber si un ajuste existe de verdad, se busca el nombre del valor, en UTF-16, en los .dll de System32 y SystemApps y en los .admx. Muchos de los que circulan no están en ninguno.
 - Spotify se niega a instalarse como administrador, y el primer inicio lo es. Se deja en `RunOnce` del usuario, que se hace sin permisos al volver a entrar. Una orden de `RunOnce` no puede pasar de 260 letras.
@@ -86,7 +85,6 @@ Lo que costó averiguar al hacerlo y al probarlo, los días 29 y 30-12-2026.
 - Python 3.15 trae dos `python3t.dll`. La de la raíz reenvía al intérprete sin GIL y la de `abi3t-compat`, al normal. cx_Freeze copia la primera: `cryptography` no carga y la aplicación compilada no puede actualizarse. `setup_cx.py` pone la buena, y también `python3.dll`.
 - `--comprobar-arranque` carga la clave pública a propósito: así ese fallo sale al compilar y no el día de la primera actualización.
 - El ejecutable en marcha no se puede sobrescribir: el cambio lo hace un .bat cuando se cierra. Si la versión nueva no llega a abrir su ventana, vuelve la anterior.
-
 - El catálogo se cifra después de compilar. `--comprobar-arranque` lo lee, así que un fallo sale al compilar.
 
 ## El instalador

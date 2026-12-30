@@ -1,5 +1,5 @@
 # Dependencias de la aplicación. Versión mínima con ">=" para recibir
-# correcciones; las exactas probadas se guardan con "entorno.bat congelar".
+# correcciones. Probado con wxPython 4.4.0, comtypes 1.5.1 y cryptography 50.0.2.
 wxPython>=4.2.2
 # Opcional: voz directa (NVDA, JAWS o SAPI). Sin él, la aplicación funciona igual.
 accessible_output2>=0.17

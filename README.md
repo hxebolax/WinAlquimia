@@ -5,7 +5,7 @@ Windows 11 a tu gusto, desde un programa que se maneja entero con el teclado y c
 Partes de la ISO oficial de Microsoft, marcas lo que sobra, añades lo que falta y sale una ISO nueva. Además graba discos, crea un Windows portátil o de rescate y aplica los mismos cambios al Windows que ya tienes.
 
 - Versión: 2.1.0
-- Funciona en Windows 10 y 11 de 64 bits
+- Para Windows 10 y 11 de 64 bits. Probado solo en Windows 11
 - Licencia: GPL 3 o posterior
 - Autor: [Héctor J. Benítez Corredera](https://github.com/hxebolax)
 
@@ -30,7 +30,8 @@ Este documento tiene dos partes: [para quien lo usa](#para-quien-lo-usa) y [para
 
 - Grabar la ISO en un USB o disco y comprobar lo grabado.
 - Crear un Windows portátil en un disco externo o en un disco virtual.
-- Crear un Windows PE con escritorio, Explorador y tus programas, para rescatar equipos.
+- Crear un Windows PE con escritorio, Explorador y tus programas, para rescatar equipos. También se puede poner en el menú de arranque del equipo.
+- Trabajar con imágenes WIM y ESD: sacar, quitar, juntar o partir ediciones, extraer archivos y comprobar que no están dañadas.
 
 **Cuidar el Windows que ya tienes**
 
@@ -51,6 +52,14 @@ Este documento tiene dos partes: [para quien lo usa](#para-quien-lo-usa) y [para
 - Todas las listas se recorren por columnas con las flechas, y Control con un número lee la columna que quieras. Tú eliges qué columnas se ven y qué se dice.
 - Todo tiene nombre, letra de acceso y una explicación con Control y H.
 - Los perfiles no quitan nunca lo que necesita un lector de pantalla.
+
+### Qué necesita
+
+- Windows de 64 bits, Intel o AMD. En Windows 10 y en equipos ARM no se ha probado.
+- La ISO original de Windows 11, que puede descargar el propio programa, y tu licencia.
+- Unos 40 GB libres en un disco NTFS para crear una ISO. Tarda entre media hora y dos horas por edición.
+- Internet, solo para descargar, activar, instalar programas y buscar versiones nuevas.
+- Permisos de administrador, solo en los trabajos que cambian Windows, una imagen o un disco. Se piden en ese momento.
 
 ### Instalarlo
 
@@ -83,11 +92,12 @@ Con F1 se abre el [manual completo](data/docs/manual.md). También están la [li
 - Grabar borra el disco elegido. El disco del Windows que estás usando no se puede elegir nunca.
 - Prueba tu ISO en una máquina virtual antes de usarla en un equipo de verdad, y ten copia de tus archivos.
 - No envía datos tuyos a nadie.
+- Es un programa nuevo. Se ha probado en máquinas virtuales, no en equipos reales, y falta probar con un USB físico, por wifi y con lectores de pantalla en el día a día. Está todo contado en el [estado del proyecto](docs/estado.md).
 - No compartas una ISO que lleve tu NVDA, tus contraseñas o tu clave de producto.
 
 ### Ayuda y donaciones
 
-Para contar un fallo o pedir algo, abre una [incidencia](https://github.com/hxebolax/WinAlquimia/issues) con lo que hiciste, lo que pasó y el registro más reciente (Herramientas, Abrir la carpeta de registros).
+Para contar un fallo o pedir algo, abre una [incidencia](https://github.com/hxebolax/WinAlquimia/issues) con lo que hiciste, lo que pasó y el registro más reciente (Herramientas, Abrir la carpeta de registros). También estoy en [Mastodon](https://comunidad.nvda.es/@HXeBoLaX).
 
 Si te gusta mi trabajo, puedes [invitarme a un café](https://www.paypal.com/paypalme/hjbcdonaciones?country.x=ES&locale.x=es_ES).
 
@@ -192,6 +202,14 @@ Sin esa variable se compila igual, sin firmar. Para un proyecto de código abier
 
 ## Licencia y agradecimientos
 
-WinAlquimia es software libre con licencia [GPL 3](LICENSE) o posterior. Incluye [wimlib](https://wimlib.net), con la misma licencia. Los proyectos de los que se ha aprendido están en [docs/fuentes.md](docs/fuentes.md).
+WinAlquimia es software libre con licencia [GPL 3](LICENSE) o posterior.
+
+Lleva dentro, cada uno con su licencia:
+
+- [wimlib](https://wimlib.net) 1.14.5, sin modificar, para las imágenes de Windows. GPL 3 o LGPL 3. Su código está en su página.
+- [Python](https://www.python.org), [wxPython](https://wxpython.org), [cx_Freeze](https://github.com/marcelotduarte/cx_Freeze), [comtypes](https://github.com/enthought/comtypes) y [cryptography](https://cryptography.io).
+- [accessible_output2](https://pypi.org/project/accessible-output2/), con las bibliotecas de los lectores de pantalla para hablar con ellos.
+
+Los proyectos de los que se ha aprendido están en [docs/fuentes.md](docs/fuentes.md).
 
 Windows es una marca de Microsoft. Este programa no tiene relación con Microsoft.

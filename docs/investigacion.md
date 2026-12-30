@@ -45,7 +45,6 @@ Se compararon los ajustes con otros once proyectos. Los que faltan y ponen tres 
 No se ha puesto, a propósito:
 
 - Limpiadores del registro y «aceleradores» de memoria: no arreglan nada y rompen programas.
-
 - Quitar el identificador de dispositivo, GDID (WinUtil 4859): nadie ha encontrado una forma segura y puede afectar a la activación.
 - Activar sin licencia, como hace Microsoft-Activation-Scripts. En su lugar se puede ver la licencia y activar con la propia.
 - Los valores `DisableAgentConnectors`, `DisableAgentWorkspaces`, `DisableRemoteAgentConnectors` y `AutoOpenCopilotLargeScreens`: los ponen otros programas, pero no aparecen en ningún archivo de Windows 26H2 (26300) donde se buscaron.
@@ -63,7 +62,7 @@ Todo eso debe seguir bien aquí después de cada cambio.
 
 ## Qué tiene la competencia
 
-- NTLite, de pago en parte: la más completa, pero no es accesible con lector de pantalla. Lo que tiene y aquí falta está en [estado.md](estado.md).
+- NTLite, de pago en parte: la más completa, pero no es accesible con lector de pantalla. Lo que falta aquí está en [estado.md](estado.md).
 - El generador de Schneegans: la referencia para el archivo de respuestas.
 - Rufus: grabar, Windows To Go y firma de 2023.
 - WinUtil y Win11Debloat: ajustes en el Windows en marcha.

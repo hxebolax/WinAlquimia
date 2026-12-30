@@ -5,7 +5,7 @@ name = "winalquimia"
 # Debe coincidir con APP_VERSION de app/core/version.py (lo comprueba una prueba).
 version = "2.1.0"
 description = "Windows 11 a medida, accesible con lector de pantalla."
-# Versión mínima de Python del proyecto: ajústela a la elegida al crearlo.
+# La misma que VERSION_PY en entorno.bat.
 requires-python = ">=3.15"
 authors = [{ name = "Héctor J. Benítez Corredera" }]
 

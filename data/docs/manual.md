@@ -37,6 +37,8 @@ Al terminar cada trabajo sale un informe con lo que se ha hecho y, si algo no se
 
 ## Instalar WinAlquimia
 
+Necesita Windows 10 u 11 de 64 bits, en un equipo Intel o AMD. Se ha probado en Windows 11; en Windows 10, todavía no.
+
 Hay dos formas, y hacen lo mismo:
 
 - El instalador, el archivo que termina en «instalador.msi». Pregunta la carpeta, pone accesos directos en el escritorio y en el menú Inicio, y hace que las recetas se abran con Intro. Instala solo para tu cuenta y no pide permisos de administrador.
@@ -476,7 +478,7 @@ Prueba tu ISO en una máquina virtual antes de usarla en un equipo de verdad, y 
 
 ## Privacidad
 
-WinAlquimia no envía datos tuyos a nadie. Se conecta a Internet para mirar si hay una versión nueva, que se puede quitar en Opciones, y para preguntar, descargar o activar con Microsoft, solo cuando tú lo pides. La lista de programas de tu equipo se queda en él. Si cambias la clave de Windows, no se guarda ni se apunta en los registros.
+WinAlquimia no envía datos tuyos a nadie. Se conecta a Internet para mirar si hay una versión nueva, en el servidor del autor o en GitHub. Se puede quitar en Opciones. Lo demás solo se hace cuando tú lo pides: preguntar, descargar o activar con Microsoft, los programas de winget y poner en hora el reloj. La lista de programas de tu equipo se queda en él. Si cambias la clave de Windows, no se guarda ni se apunta en los registros.
 
 ## Si algo falla
 

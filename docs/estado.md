@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-Al día a 30-12-2026, versión 2.1.0. Sin publicar.
+Al día a 30-12-2026, versión 2.1.0. Es la primera que se publica, en https://github.com/hxebolax/WinAlquimia. En el servidor del autor todavía no está.
 
 ## Hecho
 
-- Ventana por trabajos: «¿Qué quieres hacer hoy?» y, debajo, solo las secciones de lo elegido. La reorganización se hizo el 30-12-2026, a petición de Héctor. La versión de antes, con las 25 secciones en una lista, está en `D:\Antigravity\WinAlquimia-copia-2.1.0-antes-de-secciones`.
+- Ventana por trabajos: «¿Qué quieres hacer hoy?» y, debajo, solo las secciones de lo elegido.
 - ISO de Windows 11 a medida: 239 ajustes, 81 aplicaciones, 19 componentes, 24 servicios, 10 características, 26 grupos de tareas programadas, 29 idiomas y herramientas de Microsoft y 474 programas de winget en 26 categorías, con tres perfiles. Con una edición o con varias.
 - Análisis a fondo de cualquier ISO, controladores, actualizaciones, programas, archivos, .reg y guiones propios.
 - NVDA de la persona, con su configuración, o el Narrador, desde la primera pantalla del instalador.
@@ -84,6 +84,8 @@ En el equipo de desarrollo, sin cambiar nada: reconocer los programas instalados
 
 ## Pendiente o por decidir
 
-- Publicar: crear el repositorio en GitHub, y `tools/publicar.py --servidor --github`. Solo cuando lo diga Héctor. La carpeta del servidor ya existe, vacía.
+- Publicar también en el servidor del autor, con `tools/publicar.py --servidor`. Mientras no esté, el programa busca las versiones nuevas en GitHub.
+- Probar en Windows 10.
+- Frente a NTLite falta poder tocar cualquier componente de Windows: aquí solo están los del catálogo y los que saca «Analizar a fondo».
 - Conseguir un certificado para firmar el ejecutable. SignPath Foundation lo da gratis a proyectos de código abierto ya publicados, que compilen solos en un servidor. Sin él, Windows avisa al abrir el programa.
 - Guardar fuera del equipo una copia de `tools/claves/firma_ed25519.key`.

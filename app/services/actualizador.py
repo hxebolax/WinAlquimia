@@ -71,7 +71,7 @@ def _(texto: str) -> str:
 	return traducir(texto) if callable(traducir) else texto
 
 
-# ── CONFIGURACIÓN (ajústela en cada proyecto) ────────────────────────────────
+# ── CONFIGURACIÓN ────────────────────────────────
 NOMBRE_APP = "WinAlquimia"
 EJECUTABLE = "WinAlquimia.exe"
 # Dirección del manifiesto firmado. Siempre https (http solo se admite en localhost
@@ -80,7 +80,7 @@ URL_MANIFIESTO = "https://xebolax.synology.me/WinAlquimia/version.json"
 # Copia del manifiesto en la última release de GitHub. «latest/download» redirige a la
 # release más reciente, y el ZIP se resuelve relativo a esa misma dirección.
 URL_MANIFIESTO_GITHUB = "https://github.com/hxebolax/WinAlquimia/releases/latest/download/version.json"
-# Orígenes que se pueden elegir en Preferencias, Actualizaciones.
+# Orígenes que se pueden elegir en Opciones, Actualizaciones.
 ORIGENES = ("ambos", "servidor", "github", "personalizada")
 # Claves PÚBLICAS Ed25519 en hexadecimal (64 caracteres). Se acepta la firma de
 # CUALQUIERA de ellas: así se puede rotar la clave publicando una versión que ya
@@ -229,7 +229,7 @@ def _comando_por_defecto() -> list[str]:
 
 
 def urls_de_origen(origen: str, personalizada: str = "") -> list[str]:
-	"""Direcciones del manifiesto, en orden de prueba, para el origen elegido en Preferencias.
+	"""Direcciones del manifiesto, en orden de prueba, para el origen elegido en Opciones.
 
 	- ``servidor``: solo el servidor del autor.
 	- ``github``: solo la última release de GitHub.
