@@ -173,6 +173,10 @@ def _user32():
 	user32.SetForegroundWindow.restype = wintypes.BOOL
 	user32.GetForegroundWindow.argtypes = []
 	user32.GetForegroundWindow.restype = wintypes.HWND
+	user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.c_void_p]
+	user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+	user32.AttachThreadInput.argtypes = [wintypes.DWORD, wintypes.DWORD, wintypes.BOOL]
+	user32.BringWindowToTop.argtypes = [wintypes.HWND]
 	return user32
 
 
@@ -201,6 +205,19 @@ def traer_al_frente(hwnd: int) -> bool:
 	sw_restore, sw_show = 9, 5
 	user32.ShowWindow(hwnd, sw_restore if user32.IsIconic(hwnd) else sw_show)
 	user32.SetForegroundWindow(hwnd)
+	if user32.GetForegroundWindow() == hwnd:
+		return True
+	# Windows no deja quitar el sitio a otra ventana a quien no abrió la persona directamente: el instalador, o el actualizador al
+	# terminar. Sin esto la aplicación se queda detrás y con lector de pantalla parece que no se ha abierto.
+	import ctypes
+
+	propio, suyo = ctypes.windll.kernel32.GetCurrentThreadId(), user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), None)
+	if suyo and suyo != propio and user32.AttachThreadInput(propio, suyo, True):
+		try:
+			user32.BringWindowToTop(hwnd)
+			user32.SetForegroundWindow(hwnd)
+		finally:
+			user32.AttachThreadInput(propio, suyo, False)
 	return user32.GetForegroundWindow() == hwnd
 
 

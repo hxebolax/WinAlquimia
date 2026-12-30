@@ -48,6 +48,9 @@ NVDA_AL_ENTRAR = r'reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Ac
 # pero no se abre. Lo abre el Explorador para que no herede los permisos de administrador del primer inicio.
 ABRIR_NVDA = r'for %d in ("C:\Program Files" "C:\Program Files (x86)") do if exist "%~d\NVDA\nvda.exe" start "" explorer.exe "%~d\NVDA\nvda.exe"'
 
+# Se hace una vez, al volver a iniciar sesión y sin permisos de administrador
+AL_ENTRAR = r"Software\Microsoft\Windows\CurrentVersion\RunOnce"
+
 
 @dataclass
 class Instalacion:
@@ -79,12 +82,15 @@ class Receta:
 	origen: str = ""                       # ISO o carpeta
 	indice: int = 0                        # edición dentro de la imagen
 	edicion: str = ""
+	ediciones: list[str] = field(default_factory=list)      # si la ISO lleva varias, sus nombres; vacía: solo la elegida
 	aplicaciones: list[str] = field(default_factory=list)
 	componentes: list[str] = field(default_factory=list)
 	caracteristicas: list[str] = field(default_factory=list)
 	servicios: list[str] = field(default_factory=list)
 	ajustes: list[str] = field(default_factory=list)
 	especiales: list[str] = field(default_factory=list)
+	tareas: list[str] = field(default_factory=list)         # tareas programadas que se desactivan
+	anadir: list[str] = field(default_factory=list)         # idiomas y herramientas de Microsoft que se instalan
 	controladores: list[str] = field(default_factory=list)
 	controladores_instalador: bool = True
 	actualizaciones: list[str] = field(default_factory=list)
@@ -143,7 +149,15 @@ class Receta:
 	@property
 	def toca_imagen(self) -> bool:
 		"""¿Hay que montar la imagen de Windows? Si no, basta con añadir el archivo de respuestas."""
-		return bool(any(getattr(self, s) for s in catalogo.SECCIONES) or self.controladores or self.actualizaciones or self.registros)
+		return bool(any(getattr(self, s) for s in catalogo.SECCIONES if s not in catalogo.SIN_IMAGEN) or self.controladores or self.actualizaciones or self.registros)
+
+	@property
+	def cambia_windows(self) -> bool:
+		"""¿Hay algo que se pueda aplicar a un Windows en marcha?"""
+		return bool(self.toca_imagen or self.winget or self.tareas or self.anadir)
+
+	def rutas_de_tareas(self) -> list[tuple[str, tuple[str, ...]]]:
+		return [(e.nombre, e.patrones) for e in self.elegidos("tareas")] + [(x, (x,)) for x in self.crudos("tareas")]
 
 	def primer_inicio(self) -> list[str]:
 		"""Órdenes que se ejecutan una vez, al entrar por primera vez en el Windows instalado."""
@@ -159,6 +173,7 @@ class Receta:
 			ordenes += [r'netsh wlan add profile filename="C:\WinAlquimia\wifi.xml" user=all', r'del /q "C:\WinAlquimia\wifi.xml"']
 		for a in self.elegidos("ajustes"):
 			ordenes += a.datos.get("primer_inicio", [])
+		ordenes += [f'schtasks /Change /TN "{ruta}" /Disable' for _nombre, rutas in self.rutas_de_tareas() for ruta in rutas]
 		for i, p in enumerate(self.programas):
 			nombre = f"{i:02d}_{Path(p['archivo']).name}"
 			lanza = "msiexec /i " if nombre.lower().endswith(".msi") else ""
@@ -166,8 +181,16 @@ class Receta:
 		for x in self.guiones:
 			ruta = rf'"C:\WinAlquimia\Guiones\{Path(x).name}"'
 			ordenes.append({".ps1": f"powershell -NoProfile -ExecutionPolicy Bypass -File {ruta}", ".reg": f"reg import {ruta}"}.get(Path(x).suffix.lower(), f"call {ruta}"))
-		ordenes += [f"winget install --id {w} -e --silent --accept-package-agreements --accept-source-agreements" for w in self.winget]
+		ordenes += [e.datos["orden"] for e in self.elegidos("anadir")]
+		# en los dos grupos, para que winget no se espere más que una vez y las que se dejan para luego no estorben
+		ordenes += [orden_winget(w) for w in self.winget if not sin_admin(w)]
+		ordenes += [f'reg add "HKCU\\{AL_ENTRAR}" /v "WinAlquimia {w}" /t REG_SZ /d "{orden_winget(w)}" /f' for w in self.winget if sin_admin(w)]
 		return ordenes
+
+	def choques(self) -> list[tuple[str, str]]:
+		"""Parejas de ajustes marcados que se pisan. Si se dejan, vale el último de la lista."""
+		e = self.elegidos("ajustes")
+		return [(a.nombre, b.nombre) for n, a in enumerate(e) for b in e[n + 1:] if b.id in catalogo.incompatibles(a.id)]
 
 	def avisos(self) -> list[str]:
 		"""Lo que conviene saber antes de crear la ISO."""
@@ -181,8 +204,16 @@ class Receta:
 			r.append("No has puesto clave de producto: el instalador la pedirá, y ahí puedes elegir «No tengo clave de producto».")
 		if i.activa and i.omitir_requisitos:
 			r.append("Microsoft no garantiza las actualizaciones en equipos que no cumplen los requisitos de Windows 11.")
+		r += [f"No van juntos: «{a}» y «{b}». Quedará el segundo." for a, b in self.choques()]
+		r += [f"{e.nombre}: {e.ojo}" for e in self.elegidos("winget") if e.ojo]
 		if self.winget and "Microsoft.DesktopAppInstaller" in self.aplicaciones:
 			r.append("Has pedido programas de winget y también quitar winget: no se instalarán.")
+		if self.anadir:
+			r.append("Los idiomas y las herramientas de Microsoft se bajan en el primer inicio: hará falta Internet, y tardan un rato.")
+		if "home" in " ".join(self.ediciones or [self.edicion]).lower() and any(e.grupo == "Administrar servidores" for e in self.elegidos("anadir")):
+			r.append("Las herramientas para administrar servidores no existen en Windows Home: ahí no se instalarán.")
+		if len(self.ediciones) > 1 and i.activa:
+			r.append("La ISO lleva varias ediciones, así que el instalador preguntará cuál quieres.")
 		return r
 
 	def problemas(self) -> list[str]:
@@ -225,17 +256,20 @@ class Receta:
 		def lista(titulo, cosas):
 			return [f"{titulo}: {len(cosas)}"] + [f"- {c}" for c in cosas] + [""] if cosas else []
 		def nombres(s):
-			return [e.nombre for e in self.elegidos(s)] + self.crudos(s)
-		t = [f"Receta: {self.nombre}", f"Windows de partida: {self.edicion or 'sin elegir'}", ""]
+			return [e.nombre for e in self.elegidos(s) if not (vivo and e.datos.get("solo_iso"))] + self.crudos(s)
+		t = [f"Receta: {self.nombre}", f"Windows de partida: {', '.join(self.ediciones) or self.edicion or 'sin elegir'}", ""]
 		t += lista("Aplicaciones que se quitan", nombres("aplicaciones") + nombres("especiales"))
 		t += lista("Componentes que se quitan", nombres("componentes"))
 		t += lista("Características", nombres("caracteristicas"))
 		t += lista("Servicios que se desactivan", nombres("servicios"))
 		t += lista("Ajustes que se cambian", nombres("ajustes"))
+		t += lista("Tareas programadas que se desactivan", nombres("tareas"))
 		t += lista("Archivos de registro propios", self.registros)
+		t += lista("Idiomas y herramientas de Microsoft que se instalan", [e.nombre for e in self.elegidos("anadir")])
 		if vivo:
 			t += lista("Programas que se instalan", [nombre_de_programa(w) for w in self.winget])
-			avisos = [f"{e.nombre}: {e.ojo}" for s in catalogo.SECCIONES for e in self.elegidos(s) if e.ojo]
+			avisos = [f"{e.nombre}: {e.ojo}" for s in (*catalogo.SECCIONES, "winget") for e in self.elegidos(s) if e.ojo and not e.datos.get("solo_iso")]
+			avisos += [f"No van juntos: «{a}» y «{b}». Quedará el segundo." for a, b in self.choques()]
 			return "\n".join(t[:1] + t[2:] + (["Avisos:"] + [f"- {a}" for a in avisos] if avisos else [])).strip() + "\n"
 		t += lista("Carpetas de controladores", self.controladores)
 		t += lista("Actualizaciones", self.actualizaciones)
@@ -265,6 +299,16 @@ class Receta:
 		if avisos:
 			t += ["Avisos:"] + [f"- {a}" for a in avisos]
 		return "\n".join(t).strip() + "\n"
+
+
+def orden_winget(id_: str) -> str:
+	return f"winget install --id {id_} -e --silent --accept-package-agreements --accept-source-agreements"
+
+
+def sin_admin(id_: str) -> bool:
+	"""¿Se niega a instalarse como administrador? Entonces se deja para la siguiente vez que se inicie sesión."""
+	e = catalogo.buscar("winget", id_)
+	return bool(e and e.datos.get("sin_admin"))
 
 
 def nombre_de_programa(id_: str) -> str:

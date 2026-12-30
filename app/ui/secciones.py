@@ -6,16 +6,20 @@ from pathlib import Path
 
 import wx
 
-from app.services import catalogo, imagen, respuesta
+from app.services import catalogo, discos, imagen, programas, respuesta
 from app.services.receta import Receta
-from app.ui.accesibilidad import crear_campo, elegir_opcion, mostrar_error, pedir_texto
+from app.ui import areas
+from app.ui.accesibilidad import crear_campo, elegir_opcion, mostrar_error, mostrar_mensaje, pedir_texto
+from app.ui.listas import crear_lista
 
 log = logging.getLogger(__name__)
 SOLO_LEER = wx.TE_MULTILINE | wx.TE_READONLY
+PROCESADORES = {"amd64": "Intel o AMD de 64 bits", "arm64": "ARM", "x86": "32 bits"}
 
 
 class Seccion(wx.Panel):
 	titulo = ""
+	ayuda = ""                                             # para qué sirve: es lo que dice Ctrl+H en la lista de secciones
 
 	def __init__(self, padre: wx.Window, ventana):
 		super().__init__(padre)
@@ -30,6 +34,10 @@ class Seccion(wx.Panel):
 
 	def construir(self) -> None: ...
 	def cargar(self) -> None: ...
+
+	def estado(self) -> str:
+		"""En pocas palabras, qué hay elegido aquí. Es una columna de la lista de secciones."""
+		return ""
 
 	def cambiado(self) -> None:
 		self.ventana.marcar_cambio()
@@ -58,6 +66,7 @@ class Seccion(wx.Panel):
 
 class Origen(Seccion):
 	titulo = "Windows de partida"
+	ayuda = "Aquí eliges el Windows que vas a preparar: una ISO o una carpeta de instalación, y qué edición. Es lo primero que hay que hacer para crear una ISO o un Windows PE. La original no se modifica."
 
 	def construir(self) -> None:
 		_, self.campo = crear_campo(self, "&Origen, ISO o carpeta de Windows 11:", wx.TextCtrl, style=wx.TE_READONLY, sizer=self.orden,
@@ -66,20 +75,25 @@ class Origen(Seccion):
 		self.orden.Add(fila)
 		self.boton("Elegir &ISO...", "Busca un archivo ISO de Windows 11.", self._iso, fila)
 		self.boton("Elegir &carpeta...", "Una carpeta o una memoria USB con los archivos de instalación de Windows 11.", self._carpeta, fila)
-		_, self.lista = crear_campo(self, "&Ediciones:", wx.ListBox, sizer=self.orden, ayuda="Elige con las flechas la edición que quieres preparar. Debe ser la que corresponde a tu licencia.")
-		self.lista.Bind(wx.EVT_LISTBOX, self._elegir)
+		self.boton("&Descargarlo de Microsoft...", "Va a la sección Descargar Windows 11, que es la siguiente. Ahí se baja el original gratis.", lambda: self.ventana.ir_a(areas.BAJAR), fila)
+		self.lista = crear_lista(self, "&Ediciones:", "ediciones", "Elige con las flechas la edición que quieres preparar. Debe ser la que corresponde a tu licencia. "
+								 "Si quieres que la ISO lleve varias, márcalas con Espacio: a todas se les hacen los mismos cambios.", casillas=True, sizer=self.orden)
+		self.lista.al_enfocar, self.lista.al_marcar = self._elegir, self._marcar
 		self.analizar = self.boton("A&nalizar a fondo...", "Abre la imagen y saca la lista completa de todo lo que trae, para poder quitar también lo que no está en el catálogo. Pide permisos de administrador y tarda varios minutos.",
 								   lambda: self.ventana.analizar())
 		self.ediciones: list[imagen.Edicion] = []
+
+	def estado(self) -> str:
+		return ", ".join(self.receta.ediciones) or self.receta.edicion or "Sin elegir"
 
 	def cargar(self) -> None:
 		self.campo.SetValue(self.receta.origen)
 		self._pintar()
 
 	def _pintar(self) -> None:
-		self.lista.Set([f"{e.nombre}, versión {e.version}, {e.idioma}" for e in self.ediciones])
 		n = next((i for i, e in enumerate(self.ediciones) if e.indice == self.receta.indice), wx.NOT_FOUND)
-		self.lista.SetSelection(n)
+		self.lista.poner([(e.nombre, e.version, e.idioma, discos.tamano(e.bytes), PROCESADORES.get(e.arquitectura, e.arquitectura)) for e in self.ediciones], n,
+						 {i for i, e in enumerate(self.ediciones) if e.nombre in self.receta.ediciones})
 		self.analizar.Enable(n != wx.NOT_FOUND)
 
 	def _iso(self) -> None:
@@ -108,6 +122,7 @@ class Origen(Seccion):
 			anterior = self.receta.edicion
 			self.ediciones, self.receta.origen = r, ruta
 			elegida = next((e for e in r if e.nombre == anterior), None) or next((e for e in r if e.nombre == "Windows 11 Pro"), r[0])
+			self.receta.ediciones = [n for n in self.receta.ediciones if any(e.nombre == n for e in r)]
 			self.poner(elegida)
 			self.cargar()
 			self.lista.SetFocus()
@@ -119,40 +134,38 @@ class Origen(Seccion):
 		self.ventana.edicion_elegida(e)
 		self.cambiado()
 
-	def _elegir(self, _evento) -> None:
-		n = self.lista.GetSelection()
-		if n != wx.NOT_FOUND:
+	def _elegir(self, n: int) -> None:
+		if 0 <= n < len(self.ediciones) and self.ediciones[n].indice != self.receta.indice:
 			self.poner(self.ediciones[n])
 			self.analizar.Enable()
 
+	def _marcar(self, n: int, si: bool) -> None:
+		marcadas = set(self.receta.ediciones) - {self.ediciones[n].nombre} | ({self.ediciones[n].nombre} if si else set())
+		self.receta.ediciones = [e.nombre for e in self.ediciones if e.nombre in marcadas]
+		self.cambiado()
+
 
 class DeCatalogo(Seccion):
-	"""Una lista de casillas con buscador y, debajo, qué es cada cosa y qué se pierde."""
+	"""Una lista de casillas con buscador, categorías y, debajo, qué es cada cosa y qué se pierde."""
+	SOLO_MARCADO = "Solo lo marcado"
+	AYUDA_MARCAR = "Espacio marca o desmarca, Control y A lo marca todo."
 
-	def __init__(self, padre, ventana, titulo: str, secciones: tuple[str, ...], pregunta: str):
-		self.titulo, self.secciones, self.pregunta = titulo, secciones, pregunta
+	def __init__(self, padre, ventana, titulo: str, secciones: tuple[str, ...], pregunta: str, ayuda: str):
+		self.titulo, self.secciones, self.pregunta, self.ayuda = titulo, secciones, pregunta, ayuda
 		self.visibles: list[catalogo.Elemento] = []
-		self._pintando = False
 		super().__init__(padre, ventana)
 
 	def construir(self) -> None:
-		_, self.buscador = crear_campo(self, "&Buscar:", wx.TextCtrl, sizer=self.orden, ayuda="Escribe parte del nombre o de la explicación y la lista se queda con lo que coincide.")
-		self.buscador.Bind(wx.EVT_TEXT, lambda _e: self._pintar())
-		self.grupos = sorted({e.grupo for s in self.secciones for e in catalogo.elementos(s) if e.grupo})
-		self.grupo = None
-		if self.grupos:
-			_, self.grupo = crear_campo(self, "&Grupo:", wx.Choice, choices=["Todos", *self.grupos], sizer=self.orden, ayuda="Enseña solo los ajustes de un grupo.")
-			self.grupo.SetSelection(0)
-			self.grupo.Bind(wx.EVT_CHOICE, lambda _e: self._pintar())
-		texto, self.lista = crear_campo(self, self.pregunta, wx.ListCtrl, style=wx.LC_REPORT | wx.LC_SINGLE_SEL, ayuda="Espacio marca o desmarca. Lo marcado se aplicará al crear la ISO.")
-		self.orden.Add(texto, 0, wx.LEFT | wx.TOP, 6)
-		self.orden.Add(self.lista, 3, wx.EXPAND | wx.ALL, 6)
-		self.lista.EnableCheckBoxes(True)
-		self.lista.InsertColumn(0, "Nombre", width=self.FromDIP(420))
-		self.lista.InsertColumn(1, "Aviso", width=self.FromDIP(120))
-		self.lista.Bind(wx.EVT_LIST_ITEM_FOCUSED, self._al_enfocar)
-		self.lista.Bind(wx.EVT_LIST_ITEM_CHECKED, lambda e: self._al_marcar(e.GetIndex(), True))
-		self.lista.Bind(wx.EVT_LIST_ITEM_UNCHECKED, lambda e: self._al_marcar(e.GetIndex(), False))
+		_, self.buscador = crear_campo(self, "&Buscar:", wx.TextCtrl, sizer=self.orden, ayuda="Escribe parte del nombre o de la explicación y la lista se queda con lo que coincide. Da igual escribir los acentos o no.")
+		self.espera: wx.CallLater | None = None
+		self.buscador.Bind(wx.EVT_TEXT, self._al_escribir)
+		self.grupos = sorted({e.grupo for e in self._catalogo() if e.grupo}, key=catalogo.sin_acentos)
+		_, self.grupo = crear_campo(self, "Cate&goría:", wx.Choice, choices=self._categorias(), sizer=self.orden,
+									ayuda="Enseña solo una categoría, o solo lo que ya has marcado. Al lado de cada una pone cuántos llevas marcados.")
+		self.grupo.SetSelection(0)
+		self.grupo.Bind(wx.EVT_CHOICE, lambda _e: self._pintar())
+		self.lista = crear_lista(self, self.pregunta, "catalogo", self.AYUDA_MARCAR, casillas=True, sizer=self.orden, proporcion=3)
+		self.lista.al_enfocar, self.lista.al_marcar = self._explicar, self._al_marcar
 		texto, self.explicacion = crear_campo(self, "&Explicación:", wx.TextCtrl, style=SOLO_LEER, ayuda="Para qué sirve el elemento enfocado en la lista y qué pierdes si lo quitas.")
 		self.orden.Add(texto, 0, wx.LEFT | wx.TOP, 6)
 		self.orden.Add(self.explicacion, 1, wx.EXPAND | wx.ALL, 6)
@@ -160,83 +173,162 @@ class DeCatalogo(Seccion):
 		self.orden.Add(fila)
 		self.boton("Marcar &todo", "Marca todo lo que se ve en la lista.", lambda: self._todos(True), fila)
 		self.boton("&Desmarcar todo", "Desmarca todo lo que se ve en la lista.", lambda: self._todos(False), fila)
+		if "winget" in self.secciones:
+			self.boton("Marcar los de este e&quipo...", "Mira qué programas tienes instalados ahora y marca los mismos, para que el Windows nuevo los tenga.", self._los_de_aqui, fila)
+
+	def _al_escribir(self, _evento) -> None:
+		"""Busca al dejar de escribir: con cientos de filas, hacerlo en cada letra retrasa el teclado."""
+		if self.espera is None:
+			self.espera = wx.CallLater(200, lambda: self and self._pintar())
+		else:
+			self.espera.Start(200)
+
+	@property
+	def en_vivo(self) -> bool:
+		"""¿Se está cambiando el Windows en marcha, y no preparando una ISO?"""
+		return getattr(self.ventana, "area", None) is not None and self.ventana.area.clave == "cambiar"
+
+	def _catalogo(self) -> list[catalogo.Elemento]:
+		"""Lo del catálogo que sirve para el trabajo elegido: en un Windows en marcha hay cosas que no se pueden hacer."""
+		return [e for s in self.secciones for e in catalogo.elementos(s) if not (self.en_vivo and e.datos.get("solo_iso"))]
+
+	def _marcados(self) -> int:
+		fuera = {(e.seccion, e.id) for s in self.secciones for e in catalogo.elementos(s) if e.datos.get("solo_iso")} if self.en_vivo else set()
+		return sum((s, x) not in fuera for s in self.secciones for x in getattr(self.receta, s))
+
+	def _categorias(self) -> list[str]:
+		"""Lo que se elige en Categoría, con cuántos hay marcados en cada una."""
+		def cuenta(marcados: int, todos: int) -> str:
+			return f"{marcados} de {todos} marcados" if marcados else f"{todos}"
+		lista = self._catalogo()
+		si = {(e.seccion, e.id) for e in lista if e.id in getattr(self.receta, e.seccion)}
+		return ["Todo", f"{self.SOLO_MARCADO}, {self._marcados() or 'nada'}"] + [
+			f"{g}, " + cuenta(sum((e.seccion, e.id) in si for e in lista if e.grupo == g), sum(e.grupo == g for e in lista)) for g in self.grupos]
+
+	def _contar(self) -> None:
+		for n, texto in enumerate(self._categorias()):
+			if self.grupo.GetString(n) != texto:
+				self.grupo.SetString(n, texto)
+
+	def estado(self) -> str:
+		n = self._marcados()
+		return f"{n} marcados" if n > 1 else "Uno marcado" if n else ""
 
 	def todos(self) -> list[catalogo.Elemento]:
-		lista = [e for s in self.secciones for e in catalogo.elementos(s)]
+		lista = self._catalogo()
+		if "winget" in self.secciones:                          # los pedidos por su identificador, en Añadir o al copiar los de este equipo
+			lista += [catalogo.Elemento("winget", x, x, "No está en el catálogo: es su identificador de winget.", grupo="Fuera del catálogo") for x in self.receta.winget if not catalogo.buscar("winget", x)]
 		return lista + [e for s in self.secciones for e in self.ventana.elementos_analizados(s)]
 
 	def cargar(self) -> None:
+		self.lista.ayuda_texto = self.AYUDA_MARCAR + (" Lo marcado se hará en el Windows que estás usando cuando lo apliques, en la última sección." if self.en_vivo else " Lo marcado irá en la ISO que vas a crear.") + " Izquierda y derecha recorren las columnas."
+		self._contar()
 		self._pintar()
+		if set(self.secciones) & {"aplicaciones", "ajustes", "servicios", "tareas", "caracteristicas"}:
+			self.ventana.mirar_este_equipo()
 
 	def _pintar(self) -> None:
-		busca = self.buscador.GetValue().strip().lower()
-		grupo = self.grupos[self.grupo.GetSelection() - 1] if self.grupo is not None and self.grupo.GetSelection() > 0 else ""
-		foco = self.lista.GetFocusedItem()
+		busca = catalogo.sin_acentos(self.buscador.GetValue()).split()
+		cual = self.grupo.GetSelection()
+		grupo = self.grupos[cual - 2] if cual > 1 else ""
+		foco = self.lista.elegida()
 		actual = self.visibles[foco].id if 0 <= foco < len(self.visibles) else ""
-		self.visibles = [e for e in self.todos() if (not grupo or e.grupo == grupo) and (busca in e.nombre.lower() or busca in e.que.lower())]
-		self._pintando = True
-		self.lista.Freeze()
-		try:
-			self.lista.DeleteAllItems()
-			for i, e in enumerate(self.visibles):
-				self.lista.InsertItem(i, e.nombre)
-				self.lista.SetItem(i, 1, "Con aviso" if e.ojo else "")
-				if e.id in getattr(self.receta, e.seccion):
-					self.lista.CheckItem(i, True)
-		finally:
-			self.lista.Thaw()
-			self._pintando = False
+		self.visibles = [e for e in self.todos() if (not grupo or e.grupo == grupo) and (cual != 1 or e.id in getattr(self.receta, e.seccion)) and all(x in e.para_buscar for x in busca)]
 		n = next((i for i, e in enumerate(self.visibles) if e.id == actual), 0)
+		perfiles = {p["id"]: p["nombre"] for p in catalogo.perfiles()}
+		self.lista.poner([(e.nombre, "Con aviso" if e.ojo else "", e.grupo, ", ".join(perfiles[p] for p in e.perfiles if p in perfiles), e.explicacion, self._como_esta(e)) for e in self.visibles], n,
+						 {i for i, e in enumerate(self.visibles) if e.id in getattr(self.receta, e.seccion)})
 		if self.visibles:
-			self.lista.Focus(n)
-			self.lista.Select(n)
 			self._explicar(n)
 		else:
-			self.explicacion.SetValue("No hay nada que coincida." if busca else "")
+			self.explicacion.SetValue("No hay nada que coincida." if busca else "Todavía no has marcado nada." if cual == 1 else "")
 
 	def _explicar(self, n: int) -> None:
 		if 0 <= n < len(self.visibles):
-			self.explicacion.SetValue(self.visibles[n].explicacion)
+			esta = self._como_esta(self.visibles[n])
+			self.explicacion.SetValue(self.visibles[n].explicacion + (f"\n\nEn este equipo: {esta[0].lower()}{esta[1:]}." if esta else ""))
 
-	def _al_enfocar(self, evento: wx.ListEvent) -> None:
-		if not self._pintando:
-			self._explicar(evento.GetIndex())
-		evento.Skip()
+	def _como_esta(self, e: catalogo.Elemento) -> str:
+		return self.ventana.estado_equipo.get((e.seccion, e.id), (False, ""))[1]
 
-	def _al_marcar(self, n: int, marcado: bool) -> None:
-		if self._pintando or not 0 <= n < len(self.visibles):
-			return
+	def poner_estado_equipo(self) -> None:
+		"""Llega un rato después de abrir la sección: solo cambia esa columna, sin mover el foco."""
+		for n, e in enumerate(self.visibles):
+			self.lista.cambiar(n, 5, self._como_esta(e))
+		self._explicar(self.lista.elegida())
+
+	def _al_marcar(self, n: int, marcado: bool) -> bool | None:
+		if not 0 <= n < len(self.visibles):
+			return None
 		e = self.visibles[n]
 		lista = getattr(self.receta, e.seccion)
+		choca = [x for x in catalogo.incompatibles(e.id) if x in lista] if marcado and e.seccion == "ajustes" else []
+		if choca and self.lista.en_bloque:
+			return False                                         # al marcarlo todo se queda el primero de los que no van juntos
+		if choca:
+			# marcar uno quita el contrario, como en un grupo de opciones, y se dice cuál
+			for x in choca:
+				lista.remove(x)
+			self.lista.poner_marcas([i for i, v in enumerate(self.visibles) if v.id in choca], False)
+			self.ventana.decir("Desmarcado, porque no van juntos: " + ", ".join(catalogo.buscar("ajustes", x).nombre for x in choca))
 		if marcado and e.id not in lista:
 			lista.append(e.id)
 		elif not marcado and e.id in lista:
 			lista.remove(e.id)
-		self.cambiado()
+		if not self.lista.en_bloque:
+			self._contar()
+			self.cambiado()
+		return None
+
+	def _los_de_aqui(self) -> None:
+		self.ventana.decir("Mirando los programas de este equipo")
+
+		def trabajo(_detener):
+			try:
+				return programas.instalados()
+			except programas.SinWinget as e:
+				return str(e)
+
+		def al_terminar(r) -> None:
+			if isinstance(r, str):
+				mostrar_error(self.ventana, r, self.titulo)
+				return
+			conocidos, otros = r
+			if not conocidos and not otros:
+				mostrar_mensaje(self.ventana, "Winget no conoce ninguno de los programas de este equipo.", self.titulo)
+				return
+			opciones = [f"&Los {len(conocidos)} que están en el catálogo", f"&Todos, también los {len(otros)} que no están"] if otros and conocidos else ["&Marcarlos"]
+			cual = elegir_opcion(self.ventana, f"Winget conoce {len(conocidos) + len(otros)} programas de este equipo. ¿Cuáles marco?" + ("\n\nNo están en el catálogo: " + ", ".join(otros) if otros else ""), self.titulo, opciones)
+			if cual is None:
+				return
+			nuevos = [x for x in conocidos + (otros if cual or not conocidos else []) if x not in self.receta.winget]
+			self.receta.winget += nuevos
+			self.grupo.SetSelection(1)
+			self.cambiado()
+			self.cargar()
+			self.lista.SetFocus()
+			self.ventana.decir(f"{len(nuevos)} marcados" if len(nuevos) != 1 else "Uno marcado")
+		self.ventana.ejecutar_en_segundo_plano("mirar los programas de este equipo", trabajo, al_terminar)
 
 	def _todos(self, marcado: bool) -> None:
-		for n in range(len(self.visibles)):
-			self.lista.CheckItem(n, marcado)
-			self._al_marcar(n, marcado)
-		self.ventana.decir(f"{len(self.visibles)} {'marcados' if marcado else 'desmarcados'}")
+		self.lista.todas(marcado)
+		self._contar()
+		self.cambiado()
 		self.lista.SetFocus()
 
 
 class Anadidos(Seccion):
 	titulo = "Añadir controladores, programas y archivos"
+	ayuda = "Mete en tu Windows cosas tuyas: controladores, actualizaciones, programas que tengas descargados, archivos, claves de registro y guiones."
 	QUE = ("&Carpeta de controladores", "&Actualización de Windows", "&Programa que se instala solo", "Programa de &winget", "A&rchivo o carpeta para copiar", "Archivo de re&gistro, .reg", "Guion para el primer &inicio")
 
 	def construir(self) -> None:
-		texto, self.lista = crear_campo(self, "E&lementos añadidos:", wx.ListCtrl, style=wx.LC_REPORT | wx.LC_SINGLE_SEL, ayuda="Lo que se mete en tu Windows. Suprimir quita el elemento enfocado.")
-		self.orden.Add(texto, 0, wx.LEFT | wx.TOP, 6)
-		self.orden.Add(self.lista, 1, wx.EXPAND | wx.ALL, 6)
-		for i, (t, w) in enumerate((("Tipo", 160), ("Qué", 380), ("Detalle", 200))):
-			self.lista.InsertColumn(i, t, width=self.FromDIP(w))
-		self.lista.Bind(wx.EVT_KEY_DOWN, self._tecla)
+		self.lista = crear_lista(self, "E&lementos añadidos:", "anadidos", "Lo que se mete en tu Windows. Suprimir quita los marcados con Espacio o, si no hay ninguno, el que tiene el foco.", casillas=True, sizer=self.orden)
+		self.lista.teclas[wx.WXK_DELETE] = self._quitar
 		fila = wx.BoxSizer(wx.HORIZONTAL)
 		self.orden.Add(fila)
 		self.boton("Aña&dir...", "Pregunta qué quieres añadir.", self._anadir, fila)
-		self.boton("&Quitar", "Quita de la lista el elemento enfocado. No borra ningún archivo.", self._quitar, fila)
+		self.boton("&Quitar", "Quita de la lista los marcados o, si no hay ninguno, el que tiene el foco. No borra ningún archivo.", self._quitar, fila)
 		self.instalador = self.casilla("Poner los controladores también en el &instalador", "Hace falta si el instalador de Windows no encuentra tu disco o tu wifi.", "", "controladores_instalador")
 
 	def _filas(self) -> list[tuple[str, str, str, list, object]]:
@@ -246,33 +338,23 @@ class Anadidos(Seccion):
 				+ [("Archivo", a["origen"], "en C:\\" + a["destino"], r.archivos, a) for a in r.archivos] + [("Registro", x, "", r.registros, x) for x in r.registros]
 				+ [("Guion", x, "", r.guiones, x) for x in r.guiones])
 
+	def estado(self) -> str:
+		n = len(self._filas())
+		return f"{n} añadidos" if n > 1 else "Uno añadido" if n else ""
+
 	def cargar(self) -> None:
-		n = max(0, self.lista.GetFocusedItem())
-		self.lista.DeleteAllItems()
-		filas = self._filas()
-		for i, (tipo, que, detalle, _l, _x) in enumerate(filas):
-			self.lista.InsertItem(i, tipo)
-			self.lista.SetItem(i, 1, que)
-			self.lista.SetItem(i, 2, detalle)
-		if filas:
-			n = min(n, len(filas) - 1)
-			self.lista.Focus(n)
-			self.lista.Select(n)
+		self.lista.poner([(que, tipo, detalle) for tipo, que, detalle, _l, _x in self._filas()], self.lista.elegida())
 		self.instalador.SetValue(self.receta.controladores_instalador)
 
-	def _tecla(self, evento: wx.KeyEvent) -> None:
-		if evento.GetKeyCode() == wx.WXK_DELETE and not evento.HasAnyModifiers():
-			self._quitar()
-			return
-		evento.Skip()
-
 	def _quitar(self) -> None:
-		n, filas = self.lista.GetFocusedItem(), self._filas()
-		if 0 <= n < len(filas):
+		filas = self._filas()
+		fuera = self.lista.filas_marcadas() or ([self.lista.elegida()] if self.lista.elegida() != wx.NOT_FOUND else [])
+		for n in fuera:
 			filas[n][3].remove(filas[n][4])
+		if fuera:
 			self.cambiado()
 			self.cargar()
-			self.ventana.decir("Quitado")
+			self.ventana.decir("Quitado" if len(fuera) == 1 else f"{len(fuera)} quitados")
 
 	def _archivo(self, titulo: str, comodin: str) -> str:
 		with wx.FileDialog(self, titulo, wildcard=comodin, style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as d:
@@ -320,12 +402,13 @@ class Anadidos(Seccion):
 			return
 		self.cambiado()
 		self.cargar()
-		self.lista.Focus(self.lista.GetItemCount() - 1)
+		self.lista.elegir(self.lista.GetItemCount() - 1)
 		self.lista.SetFocus()
 
 
 class Automatica(Seccion):
 	titulo = "Instalación automática"
+	ayuda = "Contesta de antemano a lo que pregunta el instalador: cuenta, idioma, disco, wifi y clave. Así Windows se instala solo, incluso en equipos que no cumplen los requisitos."
 
 	def construir(self) -> None:
 		self.activa = self.casilla("Contestar por mí a las preguntas del &instalador", "Con esto marcado se usan los datos de abajo. Lo que dejes en blanco lo preguntará Windows.", "instalacion", "activa", self._activar)
@@ -359,6 +442,9 @@ class Automatica(Seccion):
 		self.orden.Add(self.disco, 0, wx.ALL, 6)
 		_, self.gigas = crear_campo(self, "&Gigas para Windows, 0 es todo el disco:", wx.SpinCtrl, min=0, max=16000, sizer=self.orden, expandir=False, ayuda="Al menos 64, o 0 para todo el disco. Solo si se borra el disco. Con lo que sobre se crea una unidad D para tus datos.")
 		self.gigas.Bind(wx.EVT_SPINCTRL, lambda _e: self._dato("particion_windows", self.gigas.GetValue()))
+
+	def estado(self) -> str:
+		return "Activada" if self.receta.instalacion.activa else ""
 
 	def cargar(self) -> None:
 		i = self.receta.instalacion
@@ -401,6 +487,7 @@ class Automatica(Seccion):
 
 class Crear(Seccion):
 	titulo = "Resumen y crear la ISO"
+	ayuda = "Repasa todo lo elegido, con sus avisos, y crea la ISO. Es el último paso."
 
 	def construir(self) -> None:
 		texto, self.resumen = crear_campo(self, "&Resumen:", wx.TextCtrl, style=SOLO_LEER | wx.TE_RICH2, ayuda="Todo lo que se va a hacer y, al final, los avisos.")
@@ -442,16 +529,35 @@ class Crear(Seccion):
 
 
 def crear_todas(padre: wx.Window, ventana) -> list[Seccion]:
-	from app.ui.herramientas import EsteWindows, Grabar, Imagenes, Portatil, WindowsPE
+	from app.ui.descargar import DescargarActualizaciones, DescargarWindows
+	from app.ui.herramientas import Aplicar, EsteWindows, Grabar, Imagenes, MenuArranque, Portatil, WindowsPE
 	from app.ui.lector import Lector
+	from app.services.tareas import _es_pe
+	from app.ui.mantener import AlArrancar, AntesDeFormatear, ProgramasDelEquipo, Reparar, Rescate
+
+	# En un Windows PE no hay Windows en marcha que cuidar, pero sí el que no arranca
+	cuidar = [Rescate] if _es_pe() else [Aplicar, Reparar, ProgramasDelEquipo, AlArrancar, AntesDeFormatear, EsteWindows, Rescate, MenuArranque]
+	# El orden en que se ven lo pone app/ui/areas.py
 	return [
 		Origen(padre, ventana),
-		DeCatalogo(padre, ventana, "Quitar aplicaciones", ("aplicaciones", "especiales"), "Aplicaciones que se &quitan:"),
-		DeCatalogo(padre, ventana, "Quitar componentes", ("componentes",), "Componentes que se &quitan:"),
-		DeCatalogo(padre, ventana, "Características de Windows", ("caracteristicas",), "Cambios en las característi&cas:"),
-		DeCatalogo(padre, ventana, "Servicios", ("servicios",), "Servicios que se desacti&van:"),
-		DeCatalogo(padre, ventana, "Ajustes", ("ajustes",), "A&justes que se aplican:"),
-		DeCatalogo(padre, ventana, "Programas que se instalan", ("winget",), "Pr&ogramas:"),
+		DeCatalogo(padre, ventana, "Quitar aplicaciones", ("aplicaciones", "especiales"), "Aplicaciones que se &quitan:",
+				   "Las aplicaciones que Windows trae puestas y no quieres: noticias, Copilot, Xbox, Teams, las del fabricante, OneDrive o Edge. Marca las que quieras quitar."),
+		DeCatalogo(padre, ventana, "Quitar componentes", ("componentes",), "Componentes que se &quitan:",
+				   "Piezas opcionales de Windows que se pueden quitar para que ocupe menos, como el reconocimiento de voz o PowerShell ISE."),
+		DeCatalogo(padre, ventana, "Características de Windows", ("caracteristicas",), "Cambios en las característi&cas:",
+				   "Partes de Windows que vienen apagadas y puedes activar, como .NET 3.5, el subsistema de Linux o Hyper-V, y otras que puedes quitar."),
+		DeCatalogo(padre, ventana, "Servicios", ("servicios",), "Servicios que se desacti&van:",
+				   "Programas que Windows tiene siempre funcionando por detrás. Aquí se desactivan los que no necesites, para ganar privacidad y memoria."),
+		DeCatalogo(padre, ventana, "Ajustes", ("ajustes",), "A&justes que se aplican:",
+				   "Cómo quieres que se comporte y se vea Windows: privacidad, inteligencia artificial, menú Inicio, Explorador, energía, actualizaciones, accesibilidad y más."),
+		DeCatalogo(padre, ventana, "Tareas programadas", ("tareas",), "Tareas que se desacti&van:",
+				   "Trabajos que Windows hace por su cuenta a ciertas horas, como recoger datos de uso. Aquí se desactivan."),
+		DeCatalogo(padre, ventana, "Programas que se instalan", ("winget",), "Pr&ogramas:",
+				   "Los programas que quieres tener. Están por categorías y se bajan con winget: en un Windows nuevo, la primera vez que entres en él; en el que estás usando, al aplicarlo. Hace falta Internet."),
+		DeCatalogo(padre, ventana, "Idiomas y herramientas de Microsoft", ("anadir",), "Idiomas y herramientas que se &instalan:",
+				   "Más idiomas para Windows y herramientas de Microsoft, como las de administrar servidores. Se bajan de Microsoft: en un Windows nuevo, la primera vez que entres en él; en el que estás usando, al aplicarlo."),
 		Anadidos(padre, ventana), Lector(padre, ventana), Automatica(padre, ventana), Crear(padre, ventana),
-		Grabar(padre, ventana), Portatil(padre, ventana), WindowsPE(padre, ventana), Imagenes(padre, ventana), EsteWindows(padre, ventana),
+		Grabar(padre, ventana), Portatil(padre, ventana), WindowsPE(padre, ventana), Imagenes(padre, ventana),
+		*(c(padre, ventana) for c in cuidar),
+		DescargarWindows(padre, ventana), DescargarActualizaciones(padre, ventana),
 	]

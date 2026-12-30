@@ -4,7 +4,7 @@ rem  entorno.bat - Administración del proyecto WinAlquimia
 rem  Uso con menú:  entorno.bat
 rem  Uso sin menú:  entorno.bat <orden>
 rem  Órdenes: crear, instalar, ejecutar, depurar, pruebas, compilar,
-rem           comprobar, limpiar, datos
+rem           comprobar, empaquetar, instalador, publicable, limpiar, datos
 rem  Guardar con finales de línea CRLF y UTF-8 SIN BOM.
 rem ============================================================================
 setlocal EnableExtensions EnableDelayedExpansion
@@ -35,6 +35,7 @@ echo  6. Compilar con cx_Freeze
 echo  7. Comprobar que la versión compilada arranca
 echo  8. Limpiar compilaciones y cachés
 echo  9. Abrir la carpeta data
+echo  10. Preparar una versión para publicar, sin publicarla
 echo  0. Salir
 echo.
 set "OPCION="
@@ -48,6 +49,7 @@ if "%OPCION%"=="6" call :COMPILAR & goto PAUSA
 if "%OPCION%"=="7" call :COMPROBAR & goto PAUSA
 if "%OPCION%"=="8" call :LIMPIAR & goto PAUSA
 if "%OPCION%"=="9" call :DATOS & goto PAUSA
+if "%OPCION%"=="10" call :PUBLICABLE & goto PAUSA
 if "%OPCION%"=="0" goto FIN
 echo Opción no válida: %OPCION%
 goto MENU
@@ -65,10 +67,13 @@ if /i "%~1"=="depurar" call :DEPURAR & goto SALIR
 if /i "%~1"=="pruebas" call :PRUEBAS & goto SALIR
 if /i "%~1"=="compilar" call :COMPILAR & goto SALIR
 if /i "%~1"=="comprobar" call :COMPROBAR & goto SALIR
+if /i "%~1"=="empaquetar" call :EMPAQUETAR & goto SALIR
+if /i "%~1"=="instalador" call :INSTALADOR & goto SALIR
+if /i "%~1"=="publicable" call :PUBLICABLE & goto SALIR
 if /i "%~1"=="limpiar" call :LIMPIAR & goto SALIR
 if /i "%~1"=="datos" call :DATOS & goto SALIR
 echo Orden desconocida: %~1
-echo Órdenes válidas: crear, instalar, ejecutar, depurar, pruebas, compilar, comprobar, limpiar, datos
+echo Órdenes válidas: crear, instalar, ejecutar, depurar, pruebas, compilar, comprobar, empaquetar, instalador, publicable, limpiar, datos
 exit /b 2
 
 :SALIR
@@ -155,6 +160,25 @@ if not "!CODIGO!"=="0" (
 )
 echo La versión compilada arranca y se cierra correctamente.
 exit /b 0
+
+:EMPAQUETAR
+call :COMPROBAR_VENV || exit /b 1
+"%PY%" tools\empaquetar.py
+exit /b !ERRORLEVEL!
+
+:INSTALADOR
+call :COMPROBAR_VENV || exit /b 1
+"%PY%" setup_cx.py bdist_msi
+exit /b !ERRORLEVEL!
+
+:PUBLICABLE
+rem Todo lo que hace falta para una versión. No sale nada de este equipo: para eso está tools\publicar.py.
+call :PRUEBAS || exit /b 1
+call :COMPILAR || exit /b 1
+call :EMPAQUETAR || exit /b 1
+call :INSTALADOR || exit /b 1
+"%PY%" tools\publicar.py
+exit /b !ERRORLEVEL!
 
 :LIMPIAR
 if exist build rmdir /s /q build

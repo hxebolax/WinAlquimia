@@ -17,8 +17,9 @@ import wx
 from app.core import paths, voz
 from app.services import red, ventanas
 from app.services.imagen import SIN_VENTANA
-from app.ui.accesibilidad import confirmar, crear_campo, elegir_opcion, mostrar_error, mostrar_mensaje, pedir_texto
+from app.ui.accesibilidad import confirmar, elegir_opcion, mostrar_error, mostrar_mensaje, pedir_texto
 from app.ui.dialogo_texto import mostrar_documento, mostrar_texto
+from app.ui.listas import crear_lista
 
 log = logging.getLogger(__name__)
 S32 = os.path.join(os.environ.get("SystemRoot", r"X:\Windows"), "System32")
@@ -27,6 +28,7 @@ HERRAMIENTAS = (
 	("Administrador de tareas", ["taskmgr.exe"], "taskmgr.exe"), ("Editor del registro", ["regedit.exe"], "regedit.exe"), ("Particiones de disco, con diskpart", ["diskpart.exe"], "diskpart.exe"),
 	("Teclado en pantalla", ["osk.exe"], "osk.exe"), ("Lupa", ["magnify.exe"], "magnify.exe"),
 )
+RESCATE = ["--rescate"]                      # no es un programa: es esta misma aplicación, abierta por ahí
 MENUS = (
 	("&Sistema", (("tecla_windows", "&Ejecutar...\tCtrl+E"), ("suite", "WinAlquimia, la suite &completa...\tCtrl+M"), ("reiniciar", "&Reiniciar...\tCtrl+Shift+R"), ("apagar", "&Apagar...\tCtrl+Shift+A"))),
 	("&Red y sonido", (("wifi", "Conectar a una &wifi...\tCtrl+W"), ("direcciones", "&Datos de la conexión"), ("subir", "Subir el &volumen\tCtrl+Up"), ("bajar", "&Bajar el volumen\tCtrl+Down"), ("mudo", "&Silenciar o devolver el sonido"))),
@@ -81,16 +83,11 @@ class Escritorio(wx.Frame):
 		self.SetMenuBar(barra)
 		panel = wx.Panel(self)
 		orden = wx.BoxSizer(wx.VERTICAL)
-		texto, self.lista = crear_campo(panel, "&Programas:", wx.ListBox, ayuda="Entrar abre el programa. F5 vuelve a buscar, por si has conectado un USB con una carpeta Programas.")
-		orden.Add(texto, 0, wx.LEFT | wx.TOP, 6)
-		orden.Add(self.lista, 2, wx.EXPAND | wx.ALL, 6)
-		texto, self.abiertas = crear_campo(panel, "&Ventanas abiertas:", wx.ListBox, ayuda="Entrar va a la ventana. Suprimir la cierra. También puedes usar Alt y Tabulador.")
-		orden.Add(texto, 0, wx.LEFT, 6)
-		orden.Add(self.abiertas, 1, wx.EXPAND | wx.ALL, 6)
+		self.lista = crear_lista(panel, "&Programas:", "programas", "Entrar abre el programa. F5 vuelve a buscar, por si has conectado un USB con una carpeta Programas.", sizer=orden, proporcion=2)
+		self.abiertas = crear_lista(panel, "&Ventanas abiertas:", "ventanas", "Entrar va a la ventana. Suprimir la cierra. También puedes usar Alt y Tabulador.", sizer=orden)
 		panel.SetSizer(orden)
-		self.lista.Bind(wx.EVT_CHAR_HOOK, self._tecla_programas)         # con EVT_KEY_DOWN, Windows se queda el Intro para un botón que no hay
-		self.lista.Bind(wx.EVT_LISTBOX_DCLICK, lambda _e: self._abrir())
-		self.abiertas.Bind(wx.EVT_CHAR_HOOK, self._tecla_ventanas)
+		self.lista.al_entrar, self.lista.teclas[wx.WXK_F5] = self._abrir, self._otra_vez
+		self.abiertas.al_entrar, self.abiertas.teclas[wx.WXK_DELETE] = self._ir, self._cerrar
 		self.Bind(wx.EVT_ACTIVATE, self._al_activar)
 		self.Bind(wx.EVT_CLOSE, self._al_cerrar)
 		self._abiertas: list[tuple[int, str]] = []
@@ -117,13 +114,12 @@ class Escritorio(wx.Frame):
 		self.lista.SetFocus()
 
 	def _cargar(self) -> None:
-		self.programas = [("WinAlquimia, la suite completa", [])] + programas(self.datos.get("programas", [])) + [(n, o) for n, o, e in HERRAMIENTAS if e == "explorer.exe" or (os.path.exists(os.path.join(S32, e)) or os.path.exists(os.path.join(os.path.dirname(S32), e)))]
+		self.programas = [("WinAlquimia, la suite completa", []), ("Reparar un Windows que no arranca", RESCATE)] + programas(self.datos.get("programas", [])) + [(n, o) for n, o, e in HERRAMIENTAS if e == "explorer.exe" or (os.path.exists(os.path.join(S32, e)) or os.path.exists(os.path.join(os.path.dirname(S32), e)))]
 		for u in unidades():                             # el disco de arranque puede llevar también el instalador
 			if (u / "sources" / "setup.exe").is_file() and any((u / "sources" / n).is_file() for n in ("install.wim", "install.esd", "install.swm")):
-				self.programas.insert(1, ("Instalar Windows", [str(u / "sources" / "setup.exe")]))
+				self.programas.insert(2, ("Instalar Windows", [str(u / "sources" / "setup.exe")]))
 				break
-		self.lista.Set([p[0] for p in self.programas])
-		self.lista.SetSelection(0)
+		self.lista.poner([(n, "En este Windows PE" if o in ([], RESCATE) else o[0]) for n, o in self.programas])
 
 	def _al_activar(self, evento: wx.ActivateEvent) -> None:
 		if evento.GetActive():
@@ -134,47 +130,39 @@ class Escritorio(wx.Frame):
 		hay = ventanas.abiertas(self.GetHandle())
 		if hay == self._abiertas:                        # rehacer la lista sin cambios haría que el lector la leyera otra vez
 			return
-		n = self.abiertas.GetSelection()
+		n = self.abiertas.elegida()
 		cual = self._abiertas[n][0] if 0 <= n < len(self._abiertas) else 0
 		self._abiertas = hay
-		self.abiertas.Set([t for _h, t in hay])
-		if hay:
-			self.abiertas.SetSelection(next((k for k, (h, _t) in enumerate(hay) if h == cual), min(max(0, n), len(hay) - 1)))
+		self.abiertas.poner([(t,) for _h, t in hay], next((k for k, (h, _t) in enumerate(hay) if h == cual), max(0, n)))
 
-	def _tecla_programas(self, evento: wx.KeyEvent) -> None:
-		if evento.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
-			self._abrir()
-		elif evento.GetKeyCode() == wx.WXK_F5:
-			self._cargar()
-			voz.hablar(f"{len(self.programas)} programas")
-		else:
-			evento.Skip()
+	def _otra_vez(self) -> None:
+		self._cargar()
+		voz.hablar(f"{len(self.programas)} programas")
 
-	def _tecla_ventanas(self, evento: wx.KeyEvent) -> None:
-		n, t = self.abiertas.GetSelection(), evento.GetKeyCode()
-		if n != wx.NOT_FOUND and t in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER):
+	def _ir(self) -> None:
+		if (n := self.abiertas.elegida()) != wx.NOT_FOUND:
 			ventanas.ir(self._abiertas[n][0])
-		elif n != wx.NOT_FOUND and t == wx.WXK_DELETE:
+
+	def _cerrar(self) -> None:
+		if (n := self.abiertas.elegida()) != wx.NOT_FOUND:
 			ventanas.cerrar(self._abiertas[n][0])
 			wx.CallLater(600, self._ventanas)
-		else:
-			evento.Skip()
 
 	def _abrir(self) -> None:
-		n = self.lista.GetSelection()
+		n = self.lista.elegida()
 		if n == wx.NOT_FOUND:
 			return
 		orden = self.programas[n][1]
-		self._sin_caerse(lambda: self._lanzar(orden) if orden else self._suite())
+		self._sin_caerse(lambda: self._suite(*orden) if orden in ([], RESCATE) else self._lanzar(orden))
 
 	def _lanzar(self, orden: list[str]) -> None:
 		donde = str(Path(orden[0]).parent) if os.path.isabs(orden[0]) else "X:\\"
 		subprocess.Popen(orden if len(orden) < 2 or orden[0] in ("explorer.exe", "cmd.exe") else f'"{orden[0]}" {orden[1]}', cwd=donde if os.path.isdir(donde) else None)
 
 	# ── Menús ────────────────────────────────────────────────────────────────
-	def _suite(self) -> None:
+	def _suite(self, *mas: str) -> None:
 		from app.services.lanzador import orden
-		subprocess.Popen(orden())
+		subprocess.Popen([*orden(), *mas])
 
 	def _tecla_windows(self) -> None:
 		if texto := pedir_texto(self, "&Programa, carpeta o archivo:", "Ejecutar"):

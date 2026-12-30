@@ -1,0 +1,234 @@
+[
+	{
+		"id": "idioma_es",
+		"grupo": "Idiomas",
+		"nombre": "Español de España",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language es-ES\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_mx",
+		"grupo": "Idiomas",
+		"nombre": "Español de México",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language es-MX\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_ca",
+		"grupo": "Idiomas",
+		"nombre": "Catalán",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language ca-ES\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_gl",
+		"grupo": "Idiomas",
+		"nombre": "Gallego",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language gl-ES\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_eu",
+		"grupo": "Idiomas",
+		"nombre": "Euskera",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language eu-ES\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_en",
+		"grupo": "Idiomas",
+		"nombre": "Inglés de Estados Unidos",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language en-US\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_gb",
+		"grupo": "Idiomas",
+		"nombre": "Inglés del Reino Unido",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language en-GB\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_fr",
+		"grupo": "Idiomas",
+		"nombre": "Francés",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language fr-FR\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_de",
+		"grupo": "Idiomas",
+		"nombre": "Alemán",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language de-DE\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_it",
+		"grupo": "Idiomas",
+		"nombre": "Italiano",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language it-IT\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_pt",
+		"grupo": "Idiomas",
+		"nombre": "Portugués de Portugal",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language pt-PT\"",
+		"ojo": ""
+	},
+	{
+		"id": "idioma_br",
+		"grupo": "Idiomas",
+		"nombre": "Portugués de Brasil",
+		"que": "Los menús de Windows en este idioma, con su voz, su corrector y su teclado. Después se elige en Configuración, Hora e idioma.",
+		"orden": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Install-Language pt-BR\"",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_ad",
+		"grupo": "Administrar servidores",
+		"nombre": "Active Directory",
+		"que": "Administra usuarios y equipos de un dominio.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_gpo",
+		"grupo": "Administrar servidores",
+		"nombre": "Directivas de grupo",
+		"que": "Crea y edita las directivas de un dominio.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_dns",
+		"grupo": "Administrar servidores",
+		"nombre": "Servidor DNS",
+		"que": "Administra servidores DNS de Windows.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.Dns.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_dhcp",
+		"grupo": "Administrar servidores",
+		"nombre": "Servidor DHCP",
+		"que": "Administra servidores DHCP de Windows.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.DHCP.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_server",
+		"grupo": "Administrar servidores",
+		"nombre": "Administrador del servidor",
+		"que": "Controla uno o varios Windows Server desde tu equipo.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.ServerManager.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_archivos",
+		"grupo": "Administrar servidores",
+		"nombre": "Servicios de archivos",
+		"que": "Administra carpetas compartidas, cuotas y réplicas de un servidor.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.FileServices.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_rds",
+		"grupo": "Administrar servidores",
+		"nombre": "Servicios de Escritorio remoto",
+		"que": "Administra servidores de Escritorio remoto y sus licencias.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.RemoteDesktop.Services.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_acceso",
+		"grupo": "Administrar servidores",
+		"nombre": "Acceso remoto y VPN",
+		"que": "Administra servidores de VPN y DirectAccess.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.RemoteAccess.Management.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_wsus",
+		"grupo": "Administrar servidores",
+		"nombre": "Servidor de actualizaciones, WSUS",
+		"que": "Reparte las actualizaciones de Windows en una empresa.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.WSUS.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_certificados",
+		"grupo": "Administrar servidores",
+		"nombre": "Servidor de certificados",
+		"que": "Administra una entidad de certificación.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.CertificateServices.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_bitlocker",
+		"grupo": "Administrar servidores",
+		"nombre": "Claves de recuperación de BitLocker",
+		"que": "Busca en el dominio la clave de un disco cifrado.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.BitLocker.Recovery.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_cluster",
+		"grupo": "Administrar servidores",
+		"nombre": "Clústeres de servidores",
+		"que": "Administra grupos de servidores que se sustituyen si uno falla.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.FailoverCluster.Management.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "rsat_activacion",
+		"grupo": "Administrar servidores",
+		"nombre": "Activación por volumen",
+		"que": "Administra las licencias de una empresa.",
+		"orden": "dism /online /add-capability /capabilityname:Rsat.VolumeActivation.Tools~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "ssh_servidor",
+		"grupo": "Otras herramientas",
+		"nombre": "Servidor SSH",
+		"que": "Permite entrar en este equipo por línea de órdenes desde otro.",
+		"orden": "dism /online /add-capability /capabilityname:OpenSSH.Server~~~~0.0.1.0 /norestart /quiet",
+		"ojo": "Abre una puerta de entrada al equipo: usa una contraseña fuerte."
+	},
+	{
+		"id": "braille",
+		"grupo": "Otras herramientas",
+		"nombre": "Braille para el Narrador",
+		"que": "Las tablas y los controladores de líneas braille que usa el Narrador. NVDA no los necesita.",
+		"orden": "dism /online /add-capability /capabilityname:Accessibility.Braille~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "graficos",
+		"grupo": "Otras herramientas",
+		"nombre": "Herramientas de gráficos",
+		"que": "Para quien programa juegos o aplicaciones con DirectX.",
+		"orden": "dism /online /add-capability /capabilityname:Tools.Graphics.DirectX~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	},
+	{
+		"id": "snmp",
+		"grupo": "Otras herramientas",
+		"nombre": "Protocolo SNMP",
+		"que": "Deja que un programa de red vigile el estado del equipo.",
+		"orden": "dism /online /add-capability /capabilityname:SNMP.Client~~~~0.0.1.0 /norestart /quiet",
+		"ojo": ""
+	}
+]

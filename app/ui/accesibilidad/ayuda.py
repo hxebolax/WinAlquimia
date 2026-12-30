@@ -11,7 +11,7 @@
 - ``asegurar_ayudas``: rellena la ayuda de los controles que no la tengan,
   sin pisar las escritas a mano.
 
-Requisito: ``wx.HelpProvider.Set(wx.SimpleHelpProvider())`` al arrancar; sin
+Requisito: ``wx.HelpProvider.Set(ProveedorAyuda())`` al arrancar; sin
 él, ``SetHelpText`` no guarda nada.
 
 PLANTILLA del agente «accesibilidad-wx».
@@ -83,45 +83,55 @@ def _ayuda_por_etiqueta(control: wx.Window) -> str:
 	return ""
 
 
+class ProveedorAyuda(wx.SimpleHelpProvider):
+	"""Guarda los textos de ``SetHelpText`` y no enseña nada por su cuenta.
+
+	El de wx responde a F1 con un globo que se queda con el foco: tapaba el manual, que se abre con esa misma tecla.
+	"""
+
+	def ShowHelp(self, _ventana: wx.WindowBase) -> bool:
+		return False
+
+
 def ayuda_generica(control: wx.Window) -> str:
 	"""Ayuda de reserva según el tipo de control (el orden importa: subclases primero)."""
 	if isinstance(control, wx.Button):
-		return _ayuda_por_etiqueta(control) or _("Botón. Actívelo con la barra espaciadora o Intro.")
+		return _ayuda_por_etiqueta(control) or _("Botón. Actívalo con la barra espaciadora o Intro.")
 	if isinstance(control, wx.CheckListBox):
-		return _("Lista de casillas. Muévase con las flechas y marque o desmarque con la barra espaciadora.")
+		return _("Lista de casillas. Muévete con las flechas y marca o desmarca con la barra espaciadora.")
 	if isinstance(control, wx.CheckBox):
-		return _("Casilla de verificación. Márquela o desmárquela con la barra espaciadora.")
+		return _("Casilla de verificación. Márcala o desmárcala con la barra espaciadora.")
 	if isinstance(control, wx.RadioButton):
-		return _("Botón de opción. Elija entre las opciones del grupo con las flechas.")
+		return _("Botón de opción. Elige entre las opciones del grupo con las flechas.")
 	if isinstance(control, (wx.SpinCtrl, wx.SpinCtrlDouble)):
-		return _("Campo numérico. Escriba un número o cámbielo con las flechas arriba y abajo.")
+		return _("Campo numérico. Escribe un número o cámbialo con las flechas arriba y abajo.")
 	if isinstance(control, (wx.Choice, wx.ComboBox)):
-		return _("Lista desplegable. Ábrala con Alt+flecha abajo y elija con las flechas.")
+		return _("Lista desplegable. Ábrela con Alt+flecha abajo y elige con las flechas.")
 	if isinstance(control, wx.TextCtrl):
 		if not control.IsEditable():
-			return _("Texto de solo lectura. Recórralo con las flechas y cópielo si lo necesita.")
-		return _("Campo de texto. Escriba aquí el valor.")
+			return _("Texto de solo lectura. Recórrelo con las flechas y cópialo si lo necesitas.")
+		return _("Campo de texto. Escribe aquí el valor.")
 	if isinstance(control, wx.ListCtrl):
 		return _(
 			"Lista. Arriba y abajo cambian de elemento; izquierda y derecha recorren las columnas; "
 			"Control más un número lee esa columna; Intro abre el elemento."
 		)
 	if isinstance(control, wx.ListBox):
-		return _("Lista de opciones. Elija con las flechas.")
+		return _("Lista de opciones. Elige con las flechas.")
 	if isinstance(control, wx.TreeCtrl):
-		return _("Árbol. Muévase con las flechas; derecha despliega una rama e izquierda la pliega.")
+		return _("Árbol. Muévete con las flechas; derecha despliega una rama e izquierda la pliega.")
 	if isinstance(control, (wx.DirPickerCtrl, wx.FilePickerCtrl)):
-		return _("Selector de ruta. Escriba la ruta o use el botón Seleccionar.")
+		return _("Selector de ruta. Escribe la ruta o usa el botón Seleccionar.")
 	if isinstance(control, wx.adv.DatePickerCtrl):
-		return _("Selector de fecha. Cambie día, mes y año con las flechas.")
+		return _("Selector de fecha. Cambia día, mes y año con las flechas.")
 	if isinstance(control, wx.adv.TimePickerCtrl):
-		return _("Selector de hora. Cambie horas y minutos con las flechas.")
+		return _("Selector de hora. Cambia horas y minutos con las flechas.")
 	if isinstance(control, wx.Slider):
-		return _("Control deslizante. Cambie el valor con las flechas; Re Pág y Av Pág dan saltos mayores.")
+		return _("Control deslizante. Cambia el valor con las flechas; Re Pág y Av Pág dan saltos mayores.")
 	if isinstance(control, wx.Gauge):
 		return _("Barra de progreso. Indica cuánto se ha completado.")
 	if isinstance(control, wx.Notebook):
-		return _("Pestañas. Cambie de pestaña con Control+Tab o con las flechas.")
+		return _("Pestañas. Cambia de pestaña con Control+Tab o con las flechas.")
 	return ""
 
 

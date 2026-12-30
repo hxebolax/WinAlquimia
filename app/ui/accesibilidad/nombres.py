@@ -192,7 +192,8 @@ def crear_selector_ruta(
 			if dialogo.ShowModal() == wx.ID_OK:
 				campo.SetValue(dialogo.GetPath())
 		finally:
-			dialogo.Destroy()
+			if dialogo:                                          # si se ha cerrado la aplicación, ya no existe
+				dialogo.Destroy()
 		campo.SetFocus()
 
 	boton.Bind(wx.EVT_BUTTON, al_examinar)

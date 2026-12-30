@@ -29,6 +29,7 @@ def hace_falta(receta: Receta) -> bool:
 
 
 def generar(receta: Receta, idioma: str = "es-ES", arquitectura: str = "amd64", contrasena: str = "", indice: int = 1, sin_instalador: bool = False) -> str:
+	"""``indice`` 0: la imagen lleva varias ediciones y la elige quien instala."""
 	i = receta.instalacion
 
 	def componente(nombre: str, dentro: str) -> str:
@@ -66,9 +67,10 @@ def generar(receta: Receta, idioma: str = "es-ES", arquitectura: str = "amd64", 
 			instalador += (f'<DiskConfiguration><Disk wcm:action="add"><DiskID>0</DiskID><WillWipeDisk>true</WillWipeDisk><CreatePartitions>{crear}</CreatePartitions>'
 						   f"<ModifyPartitions>{modificar}</ModifyPartitions></Disk><WillShowUI>OnError</WillShowUI></DiskConfiguration>")
 		donde = "<InstallTo><DiskID>0</DiskID><PartitionID>3</PartitionID></InstallTo>" if i.borrar_disco else ""
-		instalador += ('<ImageInstall><OSImage><InstallFrom><MetaData wcm:action="add"><Key>/IMAGE/INDEX</Key><Value>' + str(indice) + "</Value></MetaData></InstallFrom>"
-					   + donde + "<WillShowUI>OnError</WillShowUI></OSImage></ImageInstall>")
-		clave = i.clave or (clave_generica(receta.edicion) if i.sin_clave else "")
+		cual = f'<InstallFrom><MetaData wcm:action="add"><Key>/IMAGE/INDEX</Key><Value>{indice}</Value></MetaData></InstallFrom>' if indice else ""
+		if cual or donde:
+			instalador += f"<ImageInstall><OSImage>{cual}{donde}<WillShowUI>OnError</WillShowUI></OSImage></ImageInstall>"
+		clave = i.clave or (clave_generica(receta.edicion) if i.sin_clave and indice else "")       # una clave genérica elegiría ella la edición
 		clave = f"<ProductKey><Key>{escape(clave)}</Key><WillShowUI>OnError</WillShowUI></ProductKey>" if clave else ""
 		instalador += f"<UserData>{clave}<AcceptEula>true</AcceptEula></UserData>"
 	pe = componente("Microsoft-Windows-International-Core-WinPE", internacional(f"<SetupUILanguage><UILanguage>{idioma}</UILanguage></SetupUILanguage>") if i.activa else "")
@@ -120,4 +122,7 @@ def guion_primer_inicio(receta: Receta) -> str:
 			lineas, espera = lineas + espera, []
 		texto = orden.replace("%", "%%")
 		lineas += [f'{texto} > "%LOG%.{n}" 2>&1', "set R=%errorlevel%", 'echo. >> "%LOG%"', f'type "%LOG%.{n}" >> "%LOG%" 2>nul', 'echo Resultado: %R% >> "%LOG%"', f'del /q "%LOG%.{n}" >nul 2>&1']
+	if receta.instalacion.activa:
+		# Windows ya no las necesita, y llevan la clave de producto y los datos de la cuenta
+		lineas += [r'del /q "C:\Windows\Panther\unattend.xml" "C:\Windows\Panther\unattend-original.xml" >nul 2>&1']
 	return "\r\n".join(lineas) + "\r\n"

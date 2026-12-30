@@ -15,7 +15,9 @@ from pathlib import Path
 
 from app.core import paths
 from app.services import registro_windows as rw
+from app.services import tareas_programadas
 from app.services.imagen import SIN_VENTANA
+from app.services.receta import AL_ENTRAR, nombre_de_programa, orden_winget, sin_admin
 
 log = logging.getLogger(__name__)
 
@@ -48,7 +50,7 @@ class Diario:
 
 	def __init__(self, sid: str, nombre: str, carpeta: Path | None = None):
 		self.ruta = (carpeta or paths.subcarpeta("backups")) / f"cambios_{time.strftime('%Y%m%d_%H%M%S')}.json"
-		self.datos = {"nombre": nombre, "fecha": time.strftime("%d/%m/%Y %H:%M"), "sid": sid, "registro": [], "claves": [], "sin_vuelta": []}
+		self.datos = {"nombre": nombre, "fecha": time.strftime("%d/%m/%Y %H:%M"), "sid": sid, "registro": [], "claves": [], "tareas": [], "sin_vuelta": []}
 
 	def apuntar(self, colmena: str, clave: str, valor: str, antes) -> None:
 		self.datos["registro"].append([colmena, clave, valor, antes])
@@ -110,10 +112,10 @@ def _orden(*partes: str, tiempo: int = 1800) -> str:
 	return texto
 
 
-def _consola(orden: str) -> None:
+def _consola(orden: str, tiempo: int = 300) -> None:
 	"""Una línea tal cual la escribiría una persona: como lista, las comillas de dentro llegarían cambiadas."""
-	r = subprocess.run(f'cmd.exe /d /s /c "{orden}"', capture_output=True, creationflags=SIN_VENTANA, timeout=300)
-	if r.returncode:
+	r = subprocess.run(f'cmd.exe /d /s /c "{orden}"', capture_output=True, creationflags=SIN_VENTANA, timeout=tiempo)
+	if r.returncode not in (0, 3010):
 		raise OSError((r.stderr or r.stdout).decode("oem", "replace").strip()[-400:] or f"código {r.returncode}")
 
 
@@ -130,8 +132,16 @@ def punto_de_restauracion(nombre: str) -> None:
 			   f"finally{{if($a -eq $null){{Remove-ItemProperty '{clave}' SystemRestorePointCreationFrequency}}else{{Set-ItemProperty '{clave}' SystemRestorePointCreationFrequency $a}}}}")
 
 
-def aplicar(o) -> None:
-	"""datos: sid, restauracion (bool). Lo elegido sale de la receta."""
+def _tarea(ruta: str, activas: dict[str, bool], diario: Diario) -> None:
+	if not activas.get(ruta.lower()):
+		return                                                  # no está o ya estaba desactivada: no hay nada que devolver
+	tareas_programadas.cambiar(ruta, False)
+	diario.datos["tareas"].append(ruta)
+	diario.guardar()
+
+
+def aplicar(o) -> Path:
+	"""datos: sid, restauracion (bool). Lo elegido sale de la receta. Devuelve el diario con el que se deshace."""
 	r, d = o.receta, o.datos
 	abrir = abrir_vivo(d.get("sid", ""))
 	diario = Diario(d.get("sid", ""), r.nombre)
@@ -140,7 +150,7 @@ def aplicar(o) -> None:
 		o.paso("Creando un punto de restauración")
 		o._intentar("Punto de restauración de Windows", lambda: punto_de_restauracion(f"WinAlquimia: {r.nombre}"))
 	o.paso("Cambiando ajustes")
-	for a in r.elegidos("ajustes"):
+	for a in (a for a in r.elegidos("ajustes") if not a.datos.get("solo_iso")):
 		def cambia(a=a):
 			for c in a.datos["registro"]:
 				escribir(c, abrir, diario)
@@ -153,12 +163,16 @@ def aplicar(o) -> None:
 		o._intentar(f"Ajuste: {a.nombre}", cambia)
 	for x in r.registros:
 		o._intentar(f"Archivo de registro {Path(x).name}", lambda x=x: (rw._reg("import", str(x)), diario.datos["sin_vuelta"].append(Path(x).name)))
-	o.paso("Cambiando servicios")
+	o.paso("Cambiando servicios y tareas programadas")
 	for s in r.elegidos("servicios"):
 		def pon(s=s):
 			if not _servicio(s.id, s.datos["valor"], abrir, diario):
 				o.informe.append(f"{s.nombre}: este Windows no lo tiene")
 		o._intentar(f"Servicio: {s.nombre}", pon)
+	if r.tareas:
+		activas = {k.lower(): v for k, v in tareas_programadas.listar().items()}
+		for nombre, rutas in r.rutas_de_tareas():
+			o._intentar(f"Tarea: {nombre}", lambda rutas=rutas: [_tarea(x, activas, diario) for x in rutas])
 	o.paso("Quitando aplicaciones")
 	quitar = [(e.nombre, e.patrones) for e in r.elegidos("aplicaciones")] + [(x, (x,)) for x in r.crudos("aplicaciones")]
 	for n, (nombre, patrones) in enumerate(quitar):
@@ -184,12 +198,20 @@ def aplicar(o) -> None:
 		si = e.datos["accion"] == "activar"
 		o._intentar(e.nombre, lambda e=e, si=si: _orden(dism, "/English", "/Online", "/Enable-Feature" if si else "/Disable-Feature", f"/FeatureName:{e.id}", *(["/All"] if si else []), "/NoRestart"))
 		diario.datos["sin_vuelta"].append(e.nombre)
-	o.paso("Instalando programas")
+	o.paso("Instalando idiomas, herramientas y programas")
+	for e in r.elegidos("anadir"):
+		o._intentar(f"Instalar {e.nombre}", lambda e=e: _consola(e.datos["orden"], 3600))
+		diario.datos["sin_vuelta"].append(e.nombre)
 	for n, w in enumerate(r.winget):
-		o._intentar(f"Instalar {w}", lambda w=w: _orden("winget.exe", "install", "--id", w, "-e", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"))
+		if sin_admin(w):
+			raiz, base = abrir("USUARIO")
+			o._intentar(f"Dejar {nombre_de_programa(w)} para la próxima vez que inicies sesión", lambda w=w, raiz=raiz, base=base: rw._poner(raiz, rw._une(base, AL_ENTRAR), f"WinAlquimia {w}", winreg.REG_SZ, orden_winget(w)))
+			continue
+		o._intentar(f"Instalar {nombre_de_programa(w)}", lambda w=w: _orden("winget.exe", "install", "--id", w, "-e", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"))
 		o.avance((n + 1) / len(r.winget))
 	diario.guardar()
-	o.informe.append("Reinicia el equipo para que todo haga efecto. Los ajustes y servicios se pueden devolver a como estaban con Deshacer cambios")
+	o.informe.append("Reinicia el equipo para que todo haga efecto. Los ajustes, servicios y tareas se pueden devolver a como estaban con Deshacer cambios")
+	return diario.ruta
 
 
 def deshacer(o) -> None:
@@ -198,7 +220,7 @@ def deshacer(o) -> None:
 	datos = json.loads(ruta.read_text(encoding="utf-8"))
 	abrir = abrir_vivo(datos.get("sid", ""))
 	o.pasos = 1
-	o.paso("Devolviendo ajustes y servicios a como estaban")
+	o.paso("Devolviendo ajustes, servicios y tareas a como estaban")
 	mal, lista = 0, datos["registro"][::-1]
 	for n, (colmena, clave, valor, antes) in enumerate(lista):
 		try:
@@ -207,6 +229,12 @@ def deshacer(o) -> None:
 			mal += 1
 			log.warning("No se pudo devolver %s\\%s: %s", clave, valor, e)
 		o.avance((n + 1) / len(lista))
+	for tarea in datos.get("tareas", []):
+		try:
+			tareas_programadas.cambiar(tarea, True)
+		except OSError as e:
+			mal += 1
+			log.warning("No se pudo activar la tarea %s: %s", tarea, e)
 	for nombre in datos.get("claves", []):
 		try:
 			rw._reg("import", str(ruta.with_name(Path(nombre).name)))
@@ -217,7 +245,7 @@ def deshacer(o) -> None:
 		o.fallo("Un valor que Windows no ha dejado devolver" if mal == 1 else f"{mal} valores que Windows no ha dejado devolver")
 	else:
 		ruta.rename(ruta.with_suffix(".deshecho"))
-	o.hecho(f"{len(lista) + len(datos.get('claves', [])) - mal} cambios devueltos")
+	o.hecho(f"{len(lista) + len(datos.get('claves', [])) + len(datos.get('tareas', [])) - mal} cambios devueltos")
 	if datos["sin_vuelta"]:
 		o.informe.append("Esto no vuelve solo y hay que instalarlo o cambiarlo a mano: " + ", ".join(dict.fromkeys(datos["sin_vuelta"])))
 

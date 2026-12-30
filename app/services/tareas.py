@@ -15,7 +15,7 @@ import winreg
 from pathlib import Path
 
 from app.core import paths
-from app.services import colmena, controladores, discos, grabar, imagen, iso, nvda, pe, vivo, wim
+from app.services import activacion, colmena, controladores, copia, descargas, devueltos, discos, grabar, imagen, inicio, iso, mantenimiento, nvda, pe, programas, rescate, vivo, wim
 from app.services.imagen import SIN_VENTANA
 
 log = logging.getLogger(__name__)
@@ -437,12 +437,138 @@ def _es_pe() -> bool:
 # ── Este Windows ─────────────────────────────────────────────────────────────
 def aplicar_vivo(o) -> None:
 	_administrador(o)
-	vivo.aplicar(o)
+	devueltos.apuntar(o.receta, o.datos.get("sid", ""), vivo.aplicar(o).name)
 
 
 def deshacer_vivo(o) -> None:
 	_administrador(o)
 	vivo.deshacer(o)
+	if not Path(o.datos["diario"]).exists():                   # si algo no se dejó devolver, el diario sigue ahí
+		devueltos.olvidar(Path(o.datos["diario"]).name)
+
+
+# Lo que responde setup.exe cuando solo se le pide que mire (0xC1900210 es que todo va bien)
+RESPUESTAS = {
+	0xC1900208: "Hay un programa o un controlador que no es compatible con ese Windows. Quítalo o actualízalo y prueba otra vez.",
+	0xC1900204: "Con esa ISO no se puede conservar todo. Tiene que ser del mismo idioma, de la misma edición y de una versión igual o más nueva que tu Windows.",
+	0xC1900200: "Este equipo no cumple los requisitos de esa versión de Windows 11.",
+	0xC1900202: "Este equipo no cumple los requisitos de esa versión de Windows 11.",
+	0xC190020E: "No hay sitio en la unidad de Windows. Deja libres al menos 25 GB y prueba otra vez.",
+}
+
+
+def actualizar_sitio(o) -> None:
+	"""datos: origen (ISO). Mira si este Windows se puede actualizar con ella conservándolo todo y, si se puede, abre su instalador."""
+	from app.services.montar_iso import Montada
+
+	_administrador(o)
+	o.pasos = 2
+	o.paso("Comprobando que tus programas y tus archivos se pueden conservar. Tarda varios minutos")
+	m = Montada(Path(o.datos["origen"]), queda=True)
+	sigue = False
+	try:
+		instalador = m.raiz / "setup.exe"
+		if not instalador.is_file():
+			raise Fallo("En esa ISO no hay un instalador de Windows.")
+		if any((m.raiz / x).exists() for x in ("autounattend.xml", "sources/unattend.xml")):
+			# Con un archivo de respuestas, el instalador podría borrar el disco en lugar de actualizar
+			raise Fallo("Esa ISO instala Windows sin preguntar y no sirve para actualizar. Usa la original de Microsoft.")
+		comun = ["/auto", "upgrade", "/dynamicupdate", "disable", "/eula", "accept"]
+		p = subprocess.Popen([str(instalador), *comun, "/quiet", "/compat", "scanonly"], creationflags=SIN_VENTANA)
+		while True:
+			try:
+				codigo = p.wait(1) & 0xFFFFFFFF
+				break
+			except subprocess.TimeoutExpired:
+				if o.cancelado():
+					subprocess.run(["taskkill.exe", "/PID", str(p.pid), "/T", "/F"], capture_output=True, creationflags=SIN_VENTANA, timeout=60)
+					raise iso.Cancelado from None
+		log.info("Comprobación para actualizar en el sitio: 0x%08X", codigo)
+		if codigo != 0xC1900210:
+			raise Fallo(RESPUESTAS.get(codigo, f"El instalador de Windows dice que no se puede actualizar. Código 0x{codigo:08X}."))
+		o.hecho("Se pueden conservar tus programas, tus archivos y tus ajustes")
+		o.paso("Abriendo el instalador de Windows")
+		subprocess.Popen([str(instalador), *comun])
+		sigue = True
+		o.hecho("El instalador de Windows está abierto y sigue él solo. El equipo se reiniciará varias veces: guarda antes lo que tengas abierto")
+		o.informe.append("La ISO queda abierta como un disco hasta que se reinicie. No la borres ni la muevas mientras tanto")
+	finally:
+		if not sigue:
+			m.soltar()
+		m.cerrar()
+
+
+# ── Descargar de Microsoft ───────────────────────────────────────────────────
+def bajar_windows(o) -> None:
+	"""datos: imagen (la de ``descargas.Imagen``), destino (ISO), carpeta (de descargas), conservar (el archivo ESD)."""
+	i, destino = descargas.Imagen(**o.datos["imagen"]), Path(o.destino)
+	descarga = Path(o.datos["carpeta"])
+	for donde, gigas in ((descarga, 1), (o.trabajo, 2), (destino.parent, 1)):
+		if shutil.disk_usage(donde).free < i.bytes * gigas + 2 * GB:
+			raise Fallo(f"No hay sitio en {donde.anchor}. Hacen falta unos {round((i.bytes * gigas + 2 * GB) / GB)} GB libres.")
+	o.pasos = 3
+	o.paso(f"Descargando Windows 11 {i.version} en {i.idioma}, {discos.tamano(i.bytes)}")
+	esd = descargas.bajar(i.url, descarga / Path(i.archivo).name, i.sha256, total=i.bytes, avance=o.avance, cancelar=o.cancelado)
+	o.hecho("Descargado de Microsoft y comprobado: es idéntico al original")
+	o.paso("Preparando los archivos de instalación")
+	esd_a_disco(o, esd, o.disco)
+	o.paso("Creando la ISO")
+	n = iso.crear_iso(o.disco, destino, f"WIN11_{i.version}_{i.codigo[:2]}".upper(), o.avance, o.cancelado)
+	o.hecho(f"ISO creada: {destino.name}, {discos.tamano(n)}")
+	if not o.datos.get("conservar"):
+		esd.unlink()
+
+
+def esd_a_disco(o, esd: Path, disco: Path) -> None:
+	"""Un ESD de Microsoft lleva dentro el disco entero: la imagen 1 son sus archivos, la 2 y la 3 el instalador, y las demás, Windows."""
+	hay = imagen.ediciones(esd)
+	if len(hay) < 4:
+		raise Fallo("La imagen de Microsoft no tiene la forma que se esperaba.")
+	disco.mkdir(parents=True, exist_ok=True)
+	k = {"cancelar": o.cancelado}
+	wim.ejecutar("apply", esd, 1, disco, "--no-acls", "--no-attributes", avance=lambda f: o.avance(f * .1), **k)
+	fuente = disco / "sources"
+	fuente.mkdir(exist_ok=True)
+	for n in (2, 3):                                           # el equipo arranca con la segunda, que es la que instala
+		wim.exportar(esd, n, fuente / "boot.wim", arrancable=n == 3, avance=lambda f, n=n: o.avance((n - 1 + f) * .1), **k)
+	for n in range(4, len(hay) + 1):
+		wim.exportar(esd, n, fuente / "install.esd", avance=lambda f, n=n: o.avance(.3 + .7 * (n - 4 + f) / (len(hay) - 3)), **k)
+
+
+def bajar_actualizaciones(o) -> None:
+	"""datos: elegidas ([{id, titulo, kb}]), carpeta. Cada una va en su carpeta, porque DISM busca ahí lo que necesite de antes."""
+	elegidas, listas = o.datos["elegidas"], []
+	o.pasos = len(elegidas)
+	for e in elegidas:
+		o.paso(f"Descargando {e['titulo']}")
+
+		def baja(e=e):
+			archivos = descargas.archivos_de(e["id"])
+			carpeta = Path(o.datos["carpeta"]) / (e["kb"] or e["id"])
+			carpeta.mkdir(parents=True, exist_ok=True)
+			hechos = [descargas.bajar(a.url, carpeta / a.nombre, a.huella, a.algoritmo, avance=lambda f, n=n: o.avance((n + f) / len(archivos)), cancelar=o.cancelado)
+					  for n, a in enumerate(archivos)]
+			listas.append(str(descargas.principal(hechos, e["kb"])))
+		o._intentar(e["titulo"], baja)
+	o.informe.append(f"Están en {o.datos['carpeta']}")
+	o.contar(analisis={"archivos": listas})
+
+
+def comprobar_iso(o) -> None:
+	"""datos: archivo. Compara su huella con las que publica Microsoft hoy."""
+	ruta = Path(o.datos["archivo"])
+	o.pasos = 2
+	o.paso("Pidiendo a Microsoft las huellas de sus ISO")
+	oficiales = descargas.huellas_oficiales()
+	o.paso(f"Leyendo {ruta.name} entera")
+	huella = descargas.huella_de(ruta, avance=o.avance, cancelar=o.cancelado)
+	if huella in oficiales:
+		o.hecho(f"Es la original de Microsoft, sin ningún cambio: {oficiales[huella]}")
+	else:
+		o.informe += ["No coincide con ninguna de las ISO que Microsoft ofrece hoy en su página.",
+					  "Eso no quiere decir que esté mal. También pasa con las de una versión anterior, con las que crea WinAlquimia y con las de otras herramientas.",
+					  "Si la acabas de bajar de la página de Microsoft, está dañada: vuelve a descargarla."]
+	o.informe.append(f"Su SHA-256 es {huella}")
 
 
 def sacar_controladores(o) -> None:
@@ -453,5 +579,39 @@ def sacar_controladores(o) -> None:
 	o.hecho(("Un controlador copiado" if n == 1 else f"{n} controladores copiados") + ". La carpeta se puede añadir tal cual en Añadir controladores")
 
 
-ACCIONES = {"grabar": grabar_disco, "portatil": portatil, "pe": crear_pe, "imagen": imagenes, "vivo": aplicar_vivo, "deshacer": deshacer_vivo,
-			"controladores": sacar_controladores, "arranque_poner": arranque_poner, "arranque_quitar": arranque_quitar}
+def licencia(o) -> None:
+	"""datos: clave (vacía para activar con la que ya hay o con la licencia digital del equipo)."""
+	_administrador(o)
+	clave = o.datos.get("clave", "")
+	o.pasos = 1 + bool(clave)
+	try:
+		if clave:
+			o.paso("Poniendo la clave")
+			activacion.poner_clave(clave)
+			o.hecho("La clave es buena y está puesta")
+		o.paso("Activando con los servidores de Microsoft")
+		activacion.activar()
+	except (OSError, ValueError) as e:
+		raise Fallo(("La clave está puesta, pero no se ha activado. " if o.informe else "") + str(e)) from None
+	o.hecho("Windows está activado")
+
+
+def _con_permisos(funcion):
+	def hacer(o) -> None:
+		_administrador(o)
+		funcion(o)
+	return hacer
+
+
+def lo_que_arranca(o) -> None:
+	"""Lo de esta cuenta se cambia sin permisos de administrador."""
+	if any(c["colmena"] == "SOFTWARE" for c in o.datos["cambios"]):
+		_administrador(o)
+	inicio.aplicar(o)
+
+
+ACCIONES = {"licencia": licencia, "grabar": grabar_disco, "portatil": portatil, "pe": crear_pe, "imagen": imagenes, "vivo": aplicar_vivo, "deshacer": deshacer_vivo,
+			"controladores": sacar_controladores, "arranque_poner": arranque_poner, "arranque_quitar": arranque_quitar,
+			"sitio": actualizar_sitio, "bajar_windows": bajar_windows, "bajar_actualizaciones": bajar_actualizaciones, "comprobar_iso": comprobar_iso,
+			"reparar": _con_permisos(mantenimiento.ejecutar), "pausar": _con_permisos(mantenimiento.pausar), "rescate": rescate.ejecutar, "desbloquear": rescate.desbloquear,
+			"inicio": lo_que_arranca, "programas": programas.hacer, "copia": copia.guardar, "copia_devolver": copia.devolver}

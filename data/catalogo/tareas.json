@@ -1,0 +1,373 @@
+[
+	{
+		"id": "experiencia",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Programa de mejora de la experiencia",
+		"que": "Reúne datos de cómo usas Windows y los envía a Microsoft.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+			"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "uso_funciones",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Uso de las funciones nuevas",
+		"que": "Apunta qué funciones en pruebas usas y lo envía.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataFlushing",
+			"\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReceiver",
+			"\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReporting",
+			"\\Microsoft\\Windows\\Flighting\\FeatureConfig\\BootstrapUsageDataReporting"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "autochk",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Datos de la comprobación de discos",
+		"que": "Envía a Microsoft los resultados de las comprobaciones de disco del arranque. Los discos se siguen comprobando.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Autochk\\Proxy"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "datos_disco",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Datos del estado de los discos",
+		"que": "Reúne información de los discos para enviarla a Microsoft.",
+		"patrones": [
+			"\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "sostenibilidad",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Datos de consumo y sostenibilidad",
+		"que": "Envía datos del consumo de energía del equipo.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Sustainability\\SustainabilityTelemetry"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "errores",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Envío de informes de error",
+		"que": "Envía los informes de los programas que se cierran por un fallo.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "compatibilidad",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Examen de compatibilidad",
+		"que": "Revisa tus programas y tu equipo y envía el resultado. Suele usar mucho el disco.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+			"\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp"
+		],
+		"ojo": "Windows Update se apoya en él para saber si tu equipo puede pasar a la versión siguiente: puede que tarde más en ofrecértela.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "consentimientos",
+		"grupo": "Datos que se envían a Microsoft",
+		"nombre": "Sincronizar tus permisos de privacidad",
+		"que": "Envía a tu cuenta de Microsoft lo que has aceptado en este equipo.",
+		"patrones": [
+			"\\Microsoft\\Windows\\ConsentUX\\UnifiedConsent\\UnifiedConsentSyncTask"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "opiniones",
+		"grupo": "Avisos y propaganda",
+		"nombre": "Peticiones de opinión",
+		"que": "Pregunta cada cierto tiempo qué te parece Windows.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+			"\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+			"\\Microsoft\\Windows\\PerformanceTrace\\ShowFeedbackToast"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "cuenta_avisos",
+		"grupo": "Avisos y propaganda",
+		"nombre": "Avisos para completar tu cuenta",
+		"que": "Recuerda que añadas datos de recuperación a tu cuenta de Microsoft.",
+		"patrones": [
+			"\\Microsoft\\Windows\\AccountHealth\\RecoverabilityToastTask"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "inicio_avisos",
+		"grupo": "Avisos y propaganda",
+		"nombre": "Aviso de programas al inicio",
+		"que": "Avisa cuando muchos programas se abren al encender.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Application Experience\\StartupAppTask"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "copia_lista",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Copia en la nube de la lista de programas",
+		"que": "Guarda en tu cuenta de Microsoft qué programas tienes, para ofrecértelos en otro equipo.",
+		"patrones": [
+			"\\Microsoft\\Windows\\AppListBackup\\Backup",
+			"\\Microsoft\\Windows\\AppListBackup\\BackupNonMaintenance",
+			"\\Microsoft\\Windows\\CloudRestore\\Backup"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "mapas",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Mapas sin conexión",
+		"que": "Pone al día los mapas descargados.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Maps\\MapsToastTask",
+			"\\Microsoft\\Windows\\Maps\\MapsUpdateTask"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "familia",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Control parental",
+		"que": "Vigila y actualiza las normas de Protección infantil de Microsoft.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Shell\\FamilySafetyMonitor",
+			"\\Microsoft\\Windows\\Shell\\FamilySafetyRefreshTask"
+		],
+		"ojo": "No la desactives en el equipo de un menor con control parental.",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "carpetas_trabajo",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Carpetas de trabajo",
+		"que": "Sincroniza archivos con el servidor de una empresa.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Work Folders\\Work Folders Logon Synchronization",
+			"\\Microsoft\\Windows\\Work Folders\\Work Folders Maintenance Work"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "biblioteca_multimedia",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Compartir música y vídeo en la red",
+		"que": "Pone al día la biblioteca que se comparte con otros aparatos.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Windows Media Sharing\\UpdateLibrary"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "temas",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Fondos de los temas sincronizados",
+		"que": "Descarga las imágenes de los temas de tu cuenta.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Shell\\ThemesSyncedImageDownload"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "carbono",
+		"grupo": "Funciones que quizá no uses",
+		"nombre": "Previsión de la red eléctrica",
+		"que": "Consulta cuándo es más limpia la electricidad para actualizar a esa hora.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Sustainability\\PowerGridForecastTask"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "winsat",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Medir la velocidad del equipo",
+		"que": "Mide de vez en cuando la velocidad del equipo con una prueba.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Maintenance\\WinSAT"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "solucionador",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Solucionador de problemas automático",
+		"que": "Busca problemas conocidos y aplica arreglos recomendados por Microsoft.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Diagnosis\\RecommendedTroubleshootingScanner"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "diagnostico",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Diagnóstico periódico",
+		"que": "Revisa Windows en busca de fallos de configuración.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Diagnosis\\Scheduled"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "energia",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Estudio del consumo de energía",
+		"que": "Busca qué gasta batería.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "espacio",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Diagnóstico del espacio en disco",
+		"que": "Apunta en qué se va el espacio del disco.",
+		"patrones": [
+			"\\Microsoft\\Windows\\DiskFootprint\\Diagnostics"
+		],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "tienda",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Actualizar solas las aplicaciones de la Tienda",
+		"que": "Busca versiones nuevas de las aplicaciones de Microsoft Store.",
+		"patrones": [
+			"\\Microsoft\\Windows\\InstallService\\ScanForUpdates",
+			"\\Microsoft\\Windows\\InstallService\\ScanForUpdatesAsUser"
+		],
+		"ojo": "Las aplicaciones de la Tienda no se pondrán al día si no lo haces tú.",
+		"perfiles": []
+	},
+	{
+		"id": "desfragmentar",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Optimizar las unidades",
+		"que": "Desfragmenta los discos duros y avisa a los SSD de lo que está libre.",
+		"patrones": [
+			"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag"
+		],
+		"ojo": "Sin ella los discos se van volviendo más lentos. Desactívala solo si lo haces con otro programa.",
+		"perfiles": []
+	},
+	{
+		"id": "limpieza",
+		"grupo": "Mantenimiento de Windows",
+		"nombre": "Limpieza automática del disco",
+		"que": "Borra archivos temporales cuando falta espacio.",
+		"patrones": [
+			"\\Microsoft\\Windows\\DiskCleanup\\SilentCleanup"
+		],
+		"ojo": "El disco se puede llenar sin que Windows haga sitio.",
+		"perfiles": []
+	}
+]

@@ -7,7 +7,6 @@ Todo se hace sobre copias y con wimlib y offreg: ni se monta nada ni hacen falta
 from __future__ import annotations
 
 import fnmatch
-import json
 import logging
 import re
 import shutil
@@ -15,8 +14,8 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from app.core import paths
 from app.services import dependencias, wim
+from app.services.catalogo import leer as leer_catalogo
 from app.services.colmena import Colmena
 
 log = logging.getLogger(__name__)
@@ -45,7 +44,7 @@ class Opciones:
 
 
 def catalogo() -> dict:
-	return json.loads((paths.ruta_base() / "data" / "catalogo" / "pe.json").read_text(encoding="utf-8"))
+	return leer_catalogo("pe")
 
 
 def elegir(bloque: dict, rutas: Iterable[str]) -> set[str]:

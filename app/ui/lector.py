@@ -7,11 +7,13 @@ import wx
 
 from app.services import discos, nvda
 from app.ui.accesibilidad import crear_campo, mostrar_error
+from app.ui.listas import crear_lista
 from app.ui.secciones import Seccion
 
 
 class Lector(Seccion):
 	titulo = "Lector de pantalla"
+	ayuda = "Para instalar y estrenar Windows oyéndolo: el Narrador o NVDA hablan durante la instalación, y NVDA queda instalado con tu configuración."
 
 	def construir(self) -> None:
 		_, self.nvda = crear_campo(self, "N&VDA:", wx.TextCtrl, style=wx.TE_READONLY, sizer=self.orden, ayuda="El NVDA que se pondrá en el Windows nuevo. Arranca solo, también en la pantalla de inicio de sesión.")
@@ -22,19 +24,16 @@ class Lector(Seccion):
 		self.boton("Un i&nstalador...", "El que hayas bajado de nvaccess.org. Se instala con la configuración de fábrica y no puede hablar durante la instalación.", self._instalador, fila)
 		self.boton("&Quitar NVDA", "No poner NVDA.", lambda: self._poner("", "", []), fila)
 		self.durante = self.casilla("NVDA habla durante la ins&talación de Windows", "Desde la primera pantalla del instalador, con tu misma voz. No va con el Narrador a la vez.", "instalacion", "nvda_instalador")
-		texto, self.lista = crear_campo(self, "&Complementos que lleva:", wx.ListCtrl, style=wx.LC_REPORT | wx.LC_SINGLE_SEL,
-										ayuda="Espacio marca o desmarca. Van al Windows nuevo. Durante la instalación solo se usa el que da la voz.")
-		self.orden.Add(texto, 0, wx.LEFT | wx.TOP, 6)
-		self.orden.Add(self.lista, 1, wx.EXPAND | wx.ALL, 6)
-		self.lista.EnableCheckBoxes(True)
-		self.lista.InsertColumn(0, "Complemento", width=self.FromDIP(380))
-		self.lista.InsertColumn(1, "Tamaño", width=self.FromDIP(100))
-		self.lista.Bind(wx.EVT_LIST_ITEM_CHECKED, lambda e: self._marcar(e.GetIndex(), True))
-		self.lista.Bind(wx.EVT_LIST_ITEM_UNCHECKED, lambda e: self._marcar(e.GetIndex(), False))
+		self.lista = crear_lista(self, "&Complementos que lleva:", "complementos", "Espacio marca o desmarca. Van al Windows nuevo. Durante la instalación solo se usa el que da la voz.", casillas=True, sizer=self.orden)
+		self.lista.al_marcar = self._marcar
 		self.narrador = self.casilla("El Na&rrador habla durante la instalación", "El de Windows, con voz en tu idioma, desde la primera pantalla. Si has elegido que hable NVDA, el Narrador no se abre.", "instalacion", "narrador")
 		self.sesion = self.casilla("El Narrador habla en la pantalla de &inicio de sesión", "Para escribir la contraseña con voz. Con NVDA no hace falta.", "instalacion", "narrador_sesion")
 		self.hay: list[nvda.Complemento] = []
-		self._de, self._pintando = "", False
+		self._de = ""
+
+	def estado(self) -> str:
+		i = self.receta.instalacion
+		return "NVDA" if i.nvda else "El Narrador" if i.narrador or i.narrador_sesion else ""
 
 	def cargar(self) -> None:
 		i = self.receta.instalacion
@@ -46,19 +45,11 @@ class Lector(Seccion):
 		if self._de != i.nvda_config:
 			self._de = i.nvda_config
 			self.hay = nvda.complementos(Path(i.nvda_config)) if i.nvda_config else []
-		self._pintando = True
-		self.lista.DeleteAllItems()
-		for n, c in enumerate(self.hay):
-			self.lista.InsertItem(n, f"{c.nombre}{'' if c.activo else ', desactivado'}{', da una voz' if c.voces else ''}")
-			self.lista.SetItem(n, 1, discos.tamano(c.bytes) if c.bytes > 10 ** 8 else f"{max(1, c.bytes // 10 ** 6)} MB")
-			self.lista.CheckItem(n, c.carpeta in i.nvda_complementos)
-		if self.hay:
-			self.lista.Focus(0)
-			self.lista.Select(0)
-		self._pintando = False
+		self.lista.poner([(c.nombre, discos.tamano(c.bytes) if c.bytes > 10 ** 8 else f"{max(1, c.bytes // 10 ** 6)} MB", "" if c.activo else "Desactivado", "Da una voz" if c.voces else "") for c in self.hay],
+						 self.lista.elegida(), {n for n, c in enumerate(self.hay) if c.carpeta in i.nvda_complementos})
 
 	def _marcar(self, n: int, si: bool) -> None:
-		if self._pintando or not 0 <= n < len(self.hay):
+		if not 0 <= n < len(self.hay):
 			return
 		van, c = self.receta.instalacion.nvda_complementos, self.hay[n].carpeta
 		if si and c not in van:

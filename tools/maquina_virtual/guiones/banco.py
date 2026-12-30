@@ -24,11 +24,22 @@ if not en_maquina_virtual():
 from app.services import catalogo, discos, obrero, tareas, vivo  # noqa: E402, F401
 from app.services.receta import Receta  # noqa: E402
 
-RESULTADO = open("C:/resultado.txt", "a", encoding="utf-8", buffering=1)
+try:
+	RESULTADO = open("C:/resultado.txt", "a", encoding="utf-8", buffering=1)
+except PermissionError:                                     # sin administrador, con el que creó antes el administrador
+	RESULTADO = open("C:/b/resultado_usuario.txt", "a", encoding="utf-8", buffering=1)
+
+
+try:
+	SERIE = open(r"\\.\COM1", "wb", buffering=0)                 # llega a serie.txt, en la carpeta de la máquina
+except OSError:
+	SERIE = None
 
 
 def di(*cosas, **k):
 	print(*cosas, file=RESULTADO, **k)
+	if SERIE:
+		SERIE.write((k.get("sep", " ").join(map(str, cosas)) + "\r\n").encode("utf-8"))
 	print(*cosas, **k)
 
 

@@ -33,14 +33,15 @@ def _lectores() -> dict[int, str]:
 class Montada:
 	"""Mientras exista el objeto la ISO sigue abierta; al cerrarlo Windows la suelta sola, también si el programa se cae."""
 
-	def __init__(self, iso: Path):
+	def __init__(self, iso: Path, queda: bool = False):
+		"""``queda``: sigue abierta aunque termine este programa, hasta reiniciar. La necesita el instalador de Windows."""
 		tipo = _Tipo(1, (ctypes.c_ubyte * 16)(*_MICROSOFT))
 		self.mango = wintypes.HANDLE()
 		# VIRTUAL_DISK_ACCESS_ATTACH_RO | GET_INFO | DETACH
 		if e := _v.OpenVirtualDisk(ctypes.byref(tipo), str(Path(iso).resolve()), 0x10000 | 0x80000 | 0x40000, 0, None, ctypes.byref(self.mango)):
 			raise ctypes.WinError(e)
 		try:
-			error = _v.AttachVirtualDisk(self.mango, None, 1, 0, None, None)          # ATTACH_VIRTUAL_DISK_FLAG_READ_ONLY
+			error = _v.AttachVirtualDisk(self.mango, None, 5 if queda else 1, 0, None, None)          # READ_ONLY y, si queda, PERMANENT_LIFETIME
 			b, n = ctypes.create_unicode_buffer(260), wintypes.ULONG(520)
 			if _v.GetVirtualDiskPhysicalPath(self.mango, ctypes.byref(n), b):         # si ya la tenía abierta el Explorador, sirve igual
 				raise ctypes.WinError(error)
@@ -54,6 +55,11 @@ class Montada:
 		except BaseException:
 			self.cerrar()
 			raise
+
+	def soltar(self) -> None:
+		"""Para las que ``queda``: cerrar el objeto no basta."""
+		if self.mango:
+			_v.DetachVirtualDisk(self.mango, 0, 0)
 
 	def cerrar(self) -> None:
 		if self.mango:

@@ -26,6 +26,7 @@ Argumentos:
   0 si todo fue bien. Sirve para pruebas automáticas y para comprobar el
   ``.exe`` recién compilado.
 - ``--obrero encargo.json``: hace un trabajo largo sin ventana. Lo lanza la propia aplicación, con permisos de administrador.
+- ``--rescate``: se abre en «Reparar un Windows que no arranca». Lo usa el escritorio del Windows PE.
 - Cualquier otro argumento se toma como archivo que abrir.
 """
 
@@ -48,6 +49,7 @@ ARGUMENTO_COMPROBAR = "--comprobar-arranque"
 ARGUMENTO_OBRERO = "--obrero"
 ARGUMENTO_CREAR = "--crear"
 ARGUMENTO_ESCRITORIO = "--escritorio"
+ARGUMENTO_RESCATE = "--rescate"
 
 # Objetos que deben vivir toda la sesión: si el recolector se llevara el
 # wx.Locale, los botones volverían al inglés; si se llevara el comprobador de
@@ -113,6 +115,8 @@ def _instalar_aviso_de_errores(ventana) -> None:
 	ultimo = [0.0]
 
 	def mostrar(resumen: str) -> None:
+		if not ventana:
+			return                                             # se está cerrando: queda en el registro, y no hay a quién enseñárselo
 		ahora = time.monotonic()
 		if ahora - ultimo[0] < 30:
 			return
@@ -172,7 +176,9 @@ def _principal(argumentos: list[str]) -> int:
 	# redirect=False: la salida estándar va al registro, no a una ventana de wx.
 	aplicacion = wx.App(False)
 	aplicacion.SetAppName(ID_APLICACION)
-	wx.HelpProvider.Set(wx.SimpleHelpProvider())
+	from app.ui.accesibilidad.ayuda import ProveedorAyuda
+
+	wx.HelpProvider.Set(ProveedorAyuda())
 	_VIVOS["idioma"] = _fijar_idioma()
 
 	from app.core.instancia_unica import InstanciaUnica
@@ -211,11 +217,23 @@ def _principal(argumentos: list[str]) -> int:
 		ventana.abrir_archivos([Path(a) for a in archivos])
 
 	if comprobar:
+		# En la versión compilada esto falla si no va python3.dll, y entonces no habría más actualizaciones
+		from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+		from app.services.actualizador import CLAVES_PUBLICAS_ED25519
+
+		for clave in CLAVES_PUBLICAS_ED25519:
+			Ed25519PublicKey.from_public_bytes(bytes.fromhex(clave))
 		# Sin mostrar nada: se cierra en cuanto arranca el bucle de eventos.
 		wx.CallAfter(ventana.Close, True)
 	else:
 		instancia.registrar_ventana(ventana.GetHandle())
 		ventana.mostrar()
+		if ARGUMENTO_RESCATE in argumentos:
+			from app.ui.mantener import Rescate
+
+			wx.CallAfter(ventana.ir_a, Rescate.titulo)               # después de que la ventana ponga el foco en su sitio de siempre
+		ventana.tras_abrir()
 
 	log.info("Arranque completado en %.2f s.", time.perf_counter() - inicio)
 	aplicacion.MainLoop()

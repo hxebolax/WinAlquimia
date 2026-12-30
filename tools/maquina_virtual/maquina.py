@@ -47,6 +47,9 @@ sound.startConnected = "FALSE"
 sound.autodetect = "FALSE"
 sound.fileName = "-1"
 floppy0.present = "FALSE"
+serial0.present = "TRUE"
+serial0.fileType = "file"
+serial0.fileName = "serie.txt"
 ethernet0.present = "FALSE"
 RemoteDisplay.vnc.enabled = "TRUE"
 RemoteDisplay.vnc.ip = "127.0.0.1"
@@ -55,11 +58,11 @@ virtualHW.productCompatibility = "hosted"
 """
 
 TECLAS = {"intro": 0xff0d, "tab": 0xff09, "esc": 0xff1b, "abajo": 0xff54, "arriba": 0xff52, "dcha": 0xff53, "izda": 0xff51, "win": 0xffeb, "alt": 0xffe9,
-		  "ctrl": 0xffe3, "mayus": 0xffe1, "f4": 0xffc1, "f5": 0xffc2, "f10": 0xffc7, "esp": 32, "inicio": 0xff50, "fin": 0xff57, "supr": 0xffff, "ins": 0xff63,
+		  "ctrl": 0xffe3, "mayus": 0xffe1, "f1": 0xffbe, "f3": 0xffc0, "f6": 0xffc3, "f9": 0xffc6, "f4": 0xffc1, "f5": 0xffc2, "f10": 0xffc7, "esp": 32, "inicio": 0xff50, "fin": 0xff57, "supr": 0xffff, "ins": 0xff63,
 		  "bloq": 0xffe5}
 # VMware traduce cada carácter como si el teclado fuera el de Estados Unidos. En un Windows en español estos se escriben así.
 # La barra invertida no se puede escribir: por eso el banco se lanza con órdenes que no la necesitan.
-ESPANOL = {":": "mayus+.", "/": "mayus+7", '"': "mayus+2"}
+ESPANOL = {"&": "mayus+6", "-": "/", ":": "mayus+.", "/": "mayus+7", '"': "mayus+2"}
 
 
 def _vmx(nombre: str) -> Path:

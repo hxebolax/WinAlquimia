@@ -9,7 +9,7 @@ Arranque recomendado (tras crear ``wx.App``)::
 	import wx
 	from app.ui.accesibilidad import idioma, voz
 
-	wx.HelpProvider.Set(wx.SimpleHelpProvider())   # Ctrl+H necesita esto
+	wx.HelpProvider.Set(ProveedorAyuda())   # Ctrl+H necesita esto
 	self._idioma = idioma.fijar_idioma_espanol()    # botones estándar en español
 	voz.configurar(retraso_ms=120)
 """
@@ -37,7 +37,7 @@ from app.ui.accesibilidad.nombres import (
 	nombrar_campo_interno,
 )
 from app.ui.accesibilidad.revision_teclado import afirmar_teclado_correcto, revisar_teclado
-from app.ui.accesibilidad.teclado import cerrar_con_escape, instalar_atajos, vincular_menu_contextual
+from app.ui.accesibilidad.teclado import cerrar_con_escape, instalar_atajos, seguir_letra, vincular_menu_contextual
 from app.ui.accesibilidad.progreso import IndicadorProgreso
 
 __all__ = [
@@ -66,5 +66,6 @@ __all__ = [
 	"pedir_texto",
 	"preparar_dialogo",
 	"revisar_teclado",
+	"seguir_letra",
 	"vincular_menu_contextual",
 ]

@@ -9,8 +9,8 @@ Para publicar una versión nueva solo se cambia ``APP_VERSION`` aquí.
 NOMBRE_APLICACION = "WinAlquimia"
 # Identificador sin espacios: ejecutable, instancia única, carpeta de compilación.
 ID_APLICACION = "WinAlquimia"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 AUTOR = "Héctor J. Benítez Corredera"
 WEB = "https://github.com/hxebolax/WinAlquimia"
 MASTODON = "https://comunidad.nvda.es/@HXeBoLaX"
-CAFE = "https://www.paypal.com/paypalme/hjbcdonaciones"
+CAFE = "https://www.paypal.com/paypalme/hjbcdonaciones?country.x=ES&locale.x=es_ES"

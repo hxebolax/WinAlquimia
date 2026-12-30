@@ -81,7 +81,7 @@ def test_registro_escribe_todo_el_catalogo(colmenas):
 	def intentar(que, f):
 		try:
 			f()
-		except Exception as e:
+		except (OSError, ValueError, KeyError) as e:
 			fallos.append((que, e))
 
 	obrero.aplicar_registro(r, intentar, informe, colmenas)
@@ -181,7 +181,7 @@ def trabajar(tmp_path, disco, receta, falso, monkeypatch, accion="crear"):
 	monkeypatch.setattr(obrero.registro_windows, "cargar", lambda m: None)
 	monkeypatch.setattr(obrero.registro_windows, "soltar", lambda: [])
 	monkeypatch.setattr(obrero, "aplicar_registro", lambda *a: None)
-	monkeypatch.setattr(obrero.Obrero, "_espacio", lambda self: None)
+	monkeypatch.setattr(obrero.Obrero, "_espacio", lambda self, *_a: None)
 	visto = set()
 	(tmp_path / "t").mkdir()
 	e = {"receta": receta.a_dict(), "destino": str(tmp_path / "sale.iso"), "trabajo": str(tmp_path / "t"), "progreso": str(tmp_path / "p.jsonl"), "cancelar": str(tmp_path / "no")}
@@ -298,3 +298,70 @@ def test_borrar_no_toca_lo_que_hay_detras_de_un_enlace(tmp_path, monkeypatch):
 	assert fuera.stat().st_file_attributes & stat.FILE_ATTRIBUTE_READONLY
 	os.rmdir(d / "enlace")
 	os.chmod(fuera, stat.S_IWRITE)
+
+
+# ── Varias ediciones, tareas programadas, idiomas y herramientas ─────────────
+def _con_ediciones(disco, *nombres):
+	xml_ = ("<WIM>" + "".join(f"<IMAGE INDEX='{n}'><DISPLAYNAME>{x}</DISPLAYNAME><WINDOWS><ARCH>9</ARCH><LANGUAGES><DEFAULT>es-ES</DEFAULT></LANGUAGES></WINDOWS></IMAGE>" for n, x in nombres) + "</WIM>").encode("utf-16")
+	cabecera = bytearray(208)
+	cabecera[:5] = b"MSWIM"
+	cabecera[72:88] = len(xml_).to_bytes(8, "little") + (208).to_bytes(8, "little")
+	(disco / "sources" / "install.wim").write_bytes(bytes(cabecera) + xml_)
+
+
+def test_varias_ediciones_a_la_vez(tmp_path, disco, monkeypatch):
+	_con_ediciones(disco, (1, "Windows 11 Home"), (4, "Windows 11 Education"), (6, "Windows 11 Pro"))
+	r = Receta(aplicaciones=["Microsoft.BingNews"], ediciones=["Windows 11 Home", "Windows 11 Pro"], edicion="Windows 11 Pro")
+	r.instalacion.activa = True
+	falso = DismFalso()
+	bien, lineas, visto = trabajar(tmp_path, disco, r, falso, monkeypatch)
+	assert bien, lineas[-1]
+	todo = [" ".join(o) for o in falso.ordenes]
+	assert sum("/Mount-Image" in o for o in todo) == 2 and any("/Index:2" in o for o in todo)
+	assert [o.split("/SourceIndex:")[1].split()[0] for o in todo if "/Export-Image" in o] == ["1", "6", "1", "2"]
+	assert "Windows 11 Home: Quitar Noticias" in lineas[-1]["informe"] and "Windows 11 Pro: Quitar Noticias" in lineas[-1]["informe"]
+	assert "sources/ei.cfg" in visto
+	pasos = [x for x in lineas if "paso" in x]
+	assert pasos[-1]["paso"] == pasos[-1]["pasos"] == len(pasos)
+
+
+def test_quedarse_con_algunas_ediciones_sin_permisos(tmp_path, disco, monkeypatch):
+	_con_ediciones(disco, (1, "Windows 11 Home"), (6, "Windows 11 Pro"))
+	hecho = []
+	monkeypatch.setattr(obrero.wim, "exportar", lambda origen, indice, destino, **_k: (hecho.append(indice), destino.write_bytes(b"MSWIM")))
+	falso = DismFalso()
+	bien, lineas, visto = trabajar(tmp_path, disco, Receta(ediciones=["Windows 11 Home"]), falso, monkeypatch)
+	assert bien and not falso.ordenes and hecho == [1] and "sources/install.wim" in visto
+	pasos = [x for x in lineas if "paso" in x]
+	assert pasos[-1]["paso"] == pasos[-1]["pasos"]
+
+
+def test_con_varias_ediciones_la_elige_quien_instala():
+	r = Receta(edicion="Windows 11 Pro")
+	r.instalacion.activa = True
+	x = respuesta.generar(r, indice=0)
+	assert "/IMAGE/INDEX" not in x and "<ProductKey>" not in x and "ImageInstall" not in x
+	r.instalacion.borrar_disco = True
+	x = respuesta.generar(r, indice=0)
+	assert "<InstallTo>" in x and "/IMAGE/INDEX" not in x
+
+
+def test_tareas_e_idiomas_en_el_primer_inicio():
+	r = Receta(tareas=["experiencia", r"=\Microsoft\Windows\Rara\Tarea"], anadir=["idioma_en", "rsat_dns"], edicion="Windows 11 Home")
+	assert not r.toca_imagen and r.cambia_windows
+	g = respuesta.guion_primer_inicio(r)
+	assert r'schtasks /Change /TN "\Microsoft\Windows\Customer Experience Improvement Program\Consolidator" /Disable' in g and r'"\Microsoft\Windows\Rara\Tarea" /Disable' in g
+	assert "Install-Language en-US" in g and "/capabilityname:Rsat.Dns.Tools~~~~0.0.1.0" in g
+	assert any("Internet" in a for a in r.avisos()) and any("Home" in a for a in r.avisos())
+	assert "Servidor DNS" in r.resumen()
+	assert Receta.de_dict(r.a_dict()) == r
+
+
+def test_tareas_de_una_imagen(tmp_path):
+	from app.services import tareas_programadas
+
+	d = tmp_path / "Windows" / "System32" / "Tasks" / "Microsoft" / "Windows" / "Maps"
+	d.mkdir(parents=True)
+	(d / "MapsToastTask").write_text("x")
+	assert tareas_programadas.de_una_imagen(tmp_path) == [r"\Microsoft\Windows\Maps\MapsToastTask"]
+	assert tareas_programadas.de_una_imagen(tmp_path / "nada") == []

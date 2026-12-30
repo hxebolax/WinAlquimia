@@ -1,4 +1,4 @@
-"""La ventana: a la izquierda las secciones, a la derecha la elegida y nada más.
+"""La ventana: a la izquierda qué se quiere hacer y las secciones que hacen falta para eso; a la derecha, la elegida y nada más.
 
 F6 salta de un lado a otro. La receta se cambia sobre la marcha; el título lleva un asterisco si falta guardarla.
 El trabajo lo hace otro proceso (``app/services/obrero.py``), así que esta ventana nunca necesita permisos de administrador.
@@ -20,15 +20,17 @@ import wx
 from app.core import paths, voz
 from app.core.config import Configuracion
 from app.core.instancia_unica import ORDEN_ABRIR, ORDEN_MOSTRAR, InstanciaUnica, traer_al_frente
-from app.core.version import NOMBRE_APLICACION
+from app.core.version import APP_VERSION, CAFE, NOMBRE_APLICACION
 from app.services import catalogo
 from app.services.lanzador import SinPermiso, Trabajo
 from app.services.receta import Receta
-from app.ui.accesibilidad import confirmar
+from app.ui import areas, listas
+from app.ui.accesibilidad import confirmar, crear_campo, seguir_letra
 from app.ui.accesibilidad.ayuda import ayuda_efectiva
 from app.ui.dialogo_texto import mostrar_documento, mostrar_error, mostrar_mensaje, mostrar_texto
+from app.ui.listas import crear_lista
 from app.ui.progreso import DialogoProgreso
-from app.ui.secciones import Crear, Origen, crear_todas
+from app.ui.secciones import Crear, DeCatalogo, Origen, Seccion, crear_todas
 
 log = logging.getLogger(__name__)
 
@@ -41,6 +43,9 @@ def _(texto: str) -> str:
 INTERVALO_BUZON_MS = 500
 TAMANO_MINIMO = (400, 300)
 EXTENSION = ".alquimia"
+YA_HECHO = ("Reparar y limpiar", "Reparar un Windows", "Actualizar programas", "Desinstalar programas", "Guardar una copia", "Devolver una copia")
+AYUDA_LISTA = "Flechas para cambiar de sección. Tabulador, Intro o F6 para entrar en ella. F6 vuelve aquí. Mayúsculas y Tabulador va a elegir otro trabajo."
+AYUDA_TRABAJO = "Flechas para cambiar de trabajo. Debajo salen solo las secciones de ese trabajo, en el orden en que se usan. Intro o Tabulador para ir a ellas."
 COMODIN = "Recetas de WinAlquimia (*.alquimia;*.amedida)|*.alquimia;*.amedida"
 
 MENUS: list[tuple[str, list[tuple[str, str, str] | None]]] = [
@@ -63,6 +68,8 @@ MENUS: list[tuple[str, list[tuple[str, str, str] | None]]] = [
 		("crear", "&Crear la ISO...\tF9", "Empieza el trabajo con lo que hay elegido."),
 		("resumen", "&Resumen de la receta\tCtrl+R", "Lee todo lo elegido, con sus avisos."),
 		None,
+		("opciones", "&Opciones...\tCtrl+P", "Carpetas, listas, actualizaciones y lo demás que se puede configurar."),
+		None,
 		("carpeta_datos", "Abrir la carpeta de &datos", "Abre en el Explorador la carpeta data de la aplicación."),
 		("carpeta_registros", "Abrir la carpeta de r&egistros", "Abre en el Explorador la carpeta de registros."),
 	]),
@@ -72,6 +79,8 @@ MENUS: list[tuple[str, list[tuple[str, str, str] | None]]] = [
 		("novedades", "&Novedades de la versión", "Muestra los cambios de cada versión."),
 		("ayuda_contextual", "Ayuda del control &enfocado\tCtrl+H", "Explica para qué sirve el control que tiene el foco."),
 		None,
+		("actualizaciones", "&Buscar actualizaciones...", "Mira si hay una versión nueva de WinAlquimia."),
+		("cafe", "&Invítame a un café si te gusta mi trabajo", "Abre en el navegador la página de donaciones del autor."),
 		("acerca_de", "&Acerca de {nombre}...", "Muestra la versión y los datos técnicos de la aplicación."),
 	]),
 ]
@@ -97,11 +106,18 @@ class VentanaPrincipal(wx.Frame):
 		self.trabajo = str(configuracion.obtener("general.carpeta_trabajo", ""))
 		self._analisis: dict = {}
 		self._clave_analisis = ""
+		self._comprobador = None
+		self.estado_equipo: dict[tuple[str, str], tuple[bool, str]] = {}
+		self._equipo_mirado = False
+		self.areas = areas.disponibles(_es_pe())
+		self._ultimas: dict[str, str] = {}                 # trabajo → la sección en la que se dejó
+		self.ultimos_datos: dict = {}                      # lo que ha devuelto el último trabajo, además del informe
 
+		listas.usar(configuracion)
 		self._crear_menus()
 		self._crear_contenido()
 		self.CreateStatusBar()
-		self.SetStatusText(_("Listo"))
+		self.SetStatusText(self.area.efecto)
 		self._aplicar_icono()
 		self._restaurar_geometria()
 		self._titular()
@@ -138,28 +154,50 @@ class VentanaPrincipal(wx.Frame):
 		self.panel = wx.Panel(self)
 		fila = wx.BoxSizer(wx.HORIZONTAL)
 		izquierda = wx.BoxSizer(wx.VERTICAL)
-		izquierda.Add(wx.StaticText(self.panel, label=_("&Secciones:")), 0, wx.ALL, 6)
-		self.lista = wx.ListBox(self.panel)
-		self.lista.SetHelpText(_("Flechas para elegir una sección. Tabulador o F6 para entrar en ella. F6 vuelve aquí."))
-		izquierda.Add(self.lista, 1, wx.EXPAND | wx.ALL, 6)
+		pregunta, self.trabajos = crear_campo(self.panel, _("¿Qué quieres hacer ho&y?"), wx.Choice, choices=[a.nombre for a in self.areas], ayuda=AYUDA_TRABAJO)
+		izquierda.Add(pregunta, 0, wx.LEFT | wx.TOP, 6)
+		izquierda.Add(self.trabajos, 0, wx.EXPAND | wx.ALL, 6)
+		self.trabajos.Bind(wx.EVT_CHOICE, lambda _e: self.poner_area(self.areas[self.trabajos.GetSelection()].clave))
+		self.lista = crear_lista(self.panel, _("&Secciones:"), "secciones", AYUDA_LISTA, sizer=izquierda)
+		self.lista.SetMinSize(self.FromDIP(wx.Size(290, -1)))
 		fila.Add(izquierda, 0, wx.EXPAND)
 		self.secciones = crear_todas(self.panel, self)
 		for s in self.secciones:
 			fila.Add(s, 1, wx.EXPAND | wx.ALL, 6)
 			s.Hide()
-		self.lista.Set([s.titulo for s in self.secciones])
 		self.panel.SetSizer(fila)
 		self.actual = self.secciones[0]
-		self.lista.Bind(wx.EVT_LISTBOX, lambda _e: self.ensenar(self.lista.GetSelection()))
-		self.lista.SetSelection(0)
-		self.ensenar(0)
+		self.lista.al_enfocar, self.lista.al_entrar = self._al_recorrer, lambda: self.actual.SetFocus()
+		ultima = str(self._config.obtener("ventana.trabajo", "")) if self._config.obtener("general.recordar_ventana", True) else ""
+		if ultima not in [a.clave for a in self.areas]:
+			ultima = "rescatar" if _es_pe() else self.areas[0].clave
+		self.poner_area(ultima)
 
-	def ensenar(self, n: int) -> None:
+	def poner_area(self, clave: str) -> None:
+		"""Cambia de trabajo sin mover el foco. Cada uno vuelve a la sección en la que se dejó."""
+		self.area = next(a for a in self.areas if a.clave == clave)
+		self.trabajos.SetSelection(self.areas.index(self.area))
+		self.trabajos.ayuda_texto = f"{self.area.nombre}. {self.area.efecto}\n\n{AYUDA_TRABAJO}"
+		por_titulo = {s.titulo: s for s in self.secciones}
+		self.en_area = [por_titulo[t] for t in self.area.secciones if t in por_titulo]
+		s = next((s for s in self.en_area if s.titulo == self._ultimas.get(clave)), self.en_area[0])
+		self.ensenar(s)                                     # antes que la lista, para que su columna Estado cuente ya para este trabajo
+		self.lista.poner([(x.titulo, x.estado()) for x in self.en_area], self.en_area.index(s))
+		self._config.establecer("ventana.trabajo", clave)
+		if self.GetStatusBar():
+			self.SetStatusText(self.area.efecto)
+
+	def _al_recorrer(self, n: int) -> None:
+		if 0 <= n < len(self.en_area):
+			self.ensenar(self.en_area[n])
+
+	def ensenar(self, s: Seccion) -> None:
 		"""Enseña una sección sin mover el foco: se puede recorrer la lista oyendo solo los títulos."""
-		if not 0 <= n < len(self.secciones):
-			return
 		self.actual.Hide()
-		self.actual = self.secciones[n]
+		self.actual = s
+		self._ultimas[self.area.clave] = s.titulo
+		# la de Ctrl+H, distinta en cada sección. Termina diciendo a qué Windows afecta el trabajo elegido
+		self.lista.ayuda_texto = f"{s.titulo}. {s.ayuda}\n\nEstás en «{self.area.nombre}». {self.area.efecto}\n\n{AYUDA_LISTA}"
 		self.actual.cargar()
 		self.actual.Show()
 		self.panel.Layout()
@@ -167,16 +205,17 @@ class VentanaPrincipal(wx.Frame):
 
 	def _al_tecla(self, evento: wx.KeyEvent) -> None:
 		tecla, foco = evento.GetKeyCode(), wx.Window.FindFocus()
+		if tecla in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and foco is self.trabajos and not evento.HasAnyModifiers():
+			self.lista.SetFocus()
+			return
 		if tecla == wx.WXK_F6 and not evento.HasAnyModifiers():
 			if foco is self.lista:
 				self.actual.SetFocus()
 			else:
 				self.lista.SetFocus()
 			return
-		if tecla in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and foco is self.lista:
-			self.actual.SetFocus()
-			return
-		evento.Skip()
+		if not seguir_letra(self, evento):
+			evento.Skip()
 
 	def _aplicar_icono(self) -> None:
 		"""Usa ``data/icons/app.ico`` si existe (barra de tareas y Alt+Tab)."""
@@ -193,9 +232,15 @@ class VentanaPrincipal(wx.Frame):
 		voz.hablar(texto)
 
 	def marcar_cambio(self) -> None:
+		self._poner_estados()
 		if not self.cambios:
 			self.cambios = True
 			self._titular()
+
+	def _poner_estados(self) -> None:
+		"""La columna Estado de la lista de secciones: cuánto hay elegido en cada una."""
+		for n, s in enumerate(self.en_area):
+			self.lista.cambiar(n, 1, s.estado())
 
 	def _titular(self) -> None:
 		self.SetTitle(f"{self.receta.nombre}{' *' if self.cambios else ''} - {NOMBRE_APLICACION}")
@@ -224,11 +269,143 @@ class VentanaPrincipal(wx.Frame):
 		que = "No está en el catálogo: es el nombre técnico que le da Windows. Cámbialo solo si sabes para qué sirve."
 		if seccion == "caracteristicas":
 			return [catalogo.Elemento(seccion, f"={'-' if activa else '+'}{n}", f"{'Desactivar' if activa else 'Activar'} {n}", que) for n, activa in datos.items() if n.lower() not in conocidos]
-		return [catalogo.Elemento(seccion, "=" + n, n, que) for n in datos if not any(n.lower().startswith(c) for c in conocidos)]
+		return [catalogo.Elemento(seccion, "=" + n, n, que) for n in datos if not any(n.lower().startswith(c) or catalogo.encaja(n, (c,)) for c in conocidos)]
+
+	def ir_a(self, titulo: str) -> None:
+		"""Pasa a otra sección y pone el foco en ella. Si no es de este trabajo, cambia al primero que la tenga y lo dice."""
+		s = next(s for s in self.secciones if s.titulo == titulo)
+		otra = s not in self.en_area
+		if otra:
+			self.poner_area(next(a.clave for a in self.areas if titulo in a.secciones))
+		self.lista.elegir(self.en_area.index(s))
+		self.ensenar(s)
+		self.actual.SetFocus()
+		self.decir(f"{self.area.nombre}, {titulo}" if otra else titulo)
+
+	def usar_de_partida(self, ruta: str) -> None:
+		self.ir_a(Origen.titulo)
+		next(s for s in self.secciones if isinstance(s, Origen)).leer(ruta)
+
+	def preguntar_a_internet(self, que: Callable[[], Any], al_terminar: Callable[[Any], None]) -> None:
+		"""Sin bloquear la ventana. Si no se puede, ``al_terminar`` recibe el motivo como texto."""
+		from app.services.descargas import ErrorDescarga
+
+		def trabajo(_detener):
+			try:
+				return que()
+			except ErrorDescarga as e:
+				return str(e)
+		self.ejecutar_en_segundo_plano("preguntar a Microsoft", trabajo, al_terminar)
+
+	# ── Opciones y actualizaciones ───────────────────────────────────────────
+
+	def _al_opciones(self, _e, categoria: str = "") -> None:
+		from app.ui.dialogo_opciones import DialogoOpciones
+
+		d = DialogoOpciones(self, self._config, self._buscar_actualizaciones, categoria)
+		try:
+			if d.ShowModal() != wx.ID_OK:
+				return
+		finally:
+			if d:                                          # si se ha cerrado la aplicación, ya no existe
+				d.Destroy()
+		self.aplicar_opciones()
+		self.decir("Opciones guardadas")
+
+	def aplicar_opciones(self) -> None:
+		"""Lo que se puede cambiar sin volver a abrir la aplicación, que es todo."""
+		self.trabajo = str(self._config.obtener("general.carpeta_trabajo", ""))
+		listas.refrescar_todas()
+		if "APP_DEPURACION" not in os.environ:
+			logging.getLogger().setLevel(self._config.obtener("registro.nivel", "INFO"))
+		self._vigilar_actualizaciones()
+		self.actual.cargar()
+
+	def _actualizador(self, origen: str = "", url: str = ""):
+		from app.services import actualizador
+
+		c = actualizador.configuracion_por_defecto(APP_VERSION)
+		c.extra["urls"] = actualizador.urls_de_origen(origen or self._config.obtener("actualizaciones.origen", "ambos"), url or self._config.obtener("actualizaciones.url", ""))
+		return c
+
+	def _buscar_actualizaciones(self, origen: str = "", url: str = "") -> None:
+		from app.ui.dialogo_actualizacion import comprobar_manualmente
+
+		comprobar_manualmente(self, self._actualizador(origen, url), self.decir)
+
+	def _al_actualizaciones(self, _e) -> None:
+		self._buscar_actualizaciones()
+
+	def _vigilar_actualizaciones(self) -> None:
+		from app.ui.dialogo_actualizacion import ComprobadorPeriodico
+
+		if self._comprobador is not None:
+			self._comprobador.detener()
+			self._comprobador = None
+		if self._config.obtener("actualizaciones.al_iniciar", True):
+			self._comprobador = ComprobadorPeriodico(self, self._actualizador(), max(1, int(self._config.obtener("actualizaciones.cada_horas", 24))), 8, self.decir)
+			self._comprobador.al_encontrar = self._hay_version_nueva
+			self._comprobador.iniciar()
+
+	def _hay_version_nueva(self, info) -> None:
+		"""No se interrumpe un trabajo ni un cuadro abierto: se espera a que se cierre."""
+		if any(isinstance(v, wx.Dialog) and v.IsShown() for v in wx.GetTopLevelWindows()):
+			wx.CallLater(30000, self._en_hilo_principal, self._hay_version_nueva, info)
+		elif self._comprobador is not None:
+			self._comprobador._mostrar(info)
+
+	def tras_abrir(self) -> None:
+		"""Lo que se hace una vez con la ventana ya a la vista. En un Windows PE nada de esto tiene sentido."""
+		if _es_pe():
+			return
+		from app.core import documentacion
+		from app.ui.dialogo_actualizacion import al_arrancar
+
+		al_arrancar(self, self._actualizador(), self.decir)
+		self._vigilar_actualizaciones()
+		if texto := documentacion.pendientes(APP_VERSION):
+			wx.CallLater(1500, self._en_hilo_principal, self._ensenar_novedades, texto)
+		elif self._config.obtener("este_windows.avisar_devueltos", True):
+			wx.CallLater(4000, self._en_hilo_principal, self._mirar_devueltos)
+
+	def _ensenar_novedades(self, texto: str) -> None:
+		mostrar_texto(self, "WinAlquimia se ha actualizado", "&Lo que trae esta versión:", texto)
+
+	def _mirar_devueltos(self) -> None:
+		"""Después de una actualización grande de Windows, una sola vez: ¿ha vuelto a poner lo que se quitó?"""
+		from app.services import devueltos
+
+		if not devueltos.ha_cambiado() or not (hecho := devueltos.aplicada()):
+			return
+
+		def al_terminar(hay) -> None:
+			devueltos.visto()
+			if hay and confirmar(self, f"Windows se ha actualizado a una versión nueva y ha cambiado {len(hay)} cosas de las que elegiste. ¿Quieres verlas?", "Lo que ha cambiado Windows") == wx.ID_YES:
+				self.ensenar_devueltos(hay)
+		self.ejecutar_en_segundo_plano("mirar qué ha devuelto Windows", lambda _d: devueltos.comparar(*hecho), al_terminar)
+
+	def ensenar_devueltos(self, hay: list) -> None:
+		from app.services import devueltos, vivo
+		from app.ui.dialogo_devueltos import DialogoDevueltos
+
+		d = DialogoDevueltos(self, hay)
+		try:
+			elegidos = d.elegidos() if d.ShowModal() == wx.ID_OK else []
+		finally:
+			if d:                                          # si se ha cerrado la aplicación, ya no existe
+				d.Destroy()
+		if elegidos:
+			self.hacer("vivo", "Volver a quitar", {"sid": vivo.mi_sid(), "restauracion": True}, elevar=True, receta=devueltos.receta_de(elegidos, "Volver a quitar"))
+
+	def _al_cafe(self, _e) -> None:
+		if wx.LaunchDefaultBrowser(CAFE):
+			self.decir("Gracias. Se ha abierto la página de donaciones en el navegador.")
+		else:
+			mostrar_mensaje(self, f"No se ha podido abrir el navegador. La página es {CAFE}", "Invítame a un café")
 
 	# ── Trabajos largos ──────────────────────────────────────────────────────
 
-	def _lanzar(self, accion: str, titulo: str, elevar: bool, datos: dict | None = None, destino: str = "", trabajo: str = "") -> DialogoProgreso | None:
+	def _lanzar(self, accion: str, titulo: str, elevar: bool, datos: dict | None = None, destino: str = "", trabajo: str = "", receta: Receta | None = None) -> DialogoProgreso | None:
 		destino = destino or self.destino
 		trabajo = trabajo or self.trabajo or (str(Path(destino).parent) if destino else "")
 		if not trabajo:
@@ -238,7 +415,7 @@ class VentanaPrincipal(wx.Frame):
 				trabajo = d.GetPath()
 				self.poner_trabajo(trabajo)
 		try:
-			t = Trabajo(accion, self.receta, trabajo, destino, self.contrasena, elevar, self.GetHandle(), datos, self.clave_wifi)
+			t = Trabajo(accion, receta or self.receta, trabajo, destino, self.contrasena, elevar, self.GetHandle(), datos, self.clave_wifi)
 		except SinPermiso:
 			mostrar_mensaje(self, "Sin permisos de administrador no se puede hacer. No se ha cambiado nada.", titulo)
 			return None
@@ -261,7 +438,7 @@ class VentanaPrincipal(wx.Frame):
 		if resultado["fin"] == "bien" and analisis:
 			self._analisis = analisis
 			(paths.subcarpeta("cache") / f"{self._clave_analisis}.json").write_text(json.dumps(analisis, ensure_ascii=False), encoding="utf-8")
-			mostrar_mensaje(self, f"Análisis terminado: {len(analisis['aplicaciones'])} aplicaciones, {len(analisis['componentes'])} componentes y {len(analisis['caracteristicas'])} características. Lo que no estaba en el catálogo aparece ahora al final de cada lista.", "Analizar a fondo")
+			mostrar_mensaje(self, f"Análisis terminado: {len(analisis['aplicaciones'])} aplicaciones, {len(analisis['componentes'])} componentes, {len(analisis['caracteristicas'])} características y {len(analisis.get('tareas', []))} tareas programadas. Lo que no estaba en el catálogo aparece ahora al final de cada lista.", "Analizar a fondo")
 		elif resultado["fin"] == "error":
 			mostrar_error(self, resultado["texto"], "Analizar a fondo")
 
@@ -287,24 +464,48 @@ class VentanaPrincipal(wx.Frame):
 		d.Destroy()
 		self._contar_resultado(resultado)
 
-	def hacer(self, accion: str, titulo: str, datos: dict, elevar: bool, destino: str = "") -> bool:
+	def hacer(self, accion: str, titulo: str, datos: dict, elevar: bool, destino: str = "", receta: Receta | None = None) -> bool:
 		"""Un trabajo que no es crear la ISO. Lo pesado va a la carpeta de trabajo; lo demás, a los temporales de la aplicación."""
-		pesado = accion in ("pe", "portatil")
-		d = self._lanzar(accion, titulo, elevar and not _es_pe(), datos, destino, "" if pesado else str(paths.ruta_temporales()))
+		pesado = accion in ("pe", "portatil", "bajar_windows")
+		d = self._lanzar(accion, titulo, elevar and not _es_pe(), datos, destino, "" if pesado else str(paths.ruta_temporales()), receta)
 		if d is None:
 			return False
-		resultado = d.resultado
+		resultado, self.ultimos_datos = d.resultado, d.analisis or {}
 		d.Destroy()
+		if accion in ("vivo", "deshacer", "reparar", "programas"):
+			self._equipo_mirado = False
 		self._contar_resultado(resultado, titulo)
 		return resultado["fin"] == "bien"
 
+	# ── Cómo está este equipo ────────────────────────────────────────────────
+	def mirar_este_equipo(self) -> None:
+		"""Qué hay ya puesto en este Windows, para decirlo en las listas. Una vez, y otra después de cada trabajo que lo cambie."""
+		if self._equipo_mirado or _es_pe():
+			return
+		self._equipo_mirado = True
+		from app.services import equipo
+
+		def al_terminar(estado) -> None:
+			self.estado_equipo = estado
+			if isinstance(self.actual, DeCatalogo):
+				self.actual.poner_estado_equipo()
+		self.ejecutar_en_segundo_plano("mirar este equipo", lambda _d: equipo.estado(), al_terminar)
+
+	def cambiar_receta(self, receta: Receta) -> bool:
+		"""Cambia la que hay por otra sin archivo. ``False`` si se prefiere conservar la que había."""
+		if not self._seguro():
+			return False
+		self._poner_receta(receta, "")
+		self.marcar_cambio()
+		return True
+
 	def _contar_resultado(self, f: dict, titulo: str = "Crear la ISO") -> None:
 		if f["fin"] == "cancelado":
-			mostrar_mensaje(self, "Trabajo cancelado." + (" El disco se ha quedado a medias: vuelve a grabarlo antes de usarlo." if titulo.startswith(("Grabar", "Crear Windows")) else " No ha quedado nada a medias."), titulo)
+			mostrar_mensaje(self, "Trabajo cancelado." + (" El disco se ha quedado a medias: vuelve a grabarlo antes de usarlo." if titulo.startswith(("Grabar", "Crear Windows")) else " Lo que ya estaba hecho se queda hecho." if titulo in YA_HECHO else " Lo descargado se guarda: al repetirlo seguirá por donde iba." if titulo.startswith("Descargar") else " No ha quedado nada a medias."), titulo)
 		elif f["fin"] == "error":
 			mostrar_error(self, f["texto"], titulo)
 		else:
-			partes = [f"Terminado en {f['minutos']} minutos."]
+			partes = ["Terminado en menos de un minuto." if f["minutos"] < 1 else "Terminado en un minuto." if f["minutos"] == 1 else f"Terminado en {f['minutos']} minutos."]
 			if f["fallidos"]:
 				partes += ["", f"No se ha podido hacer: {len(f['fallidos'])}", *f["fallidos"], "", "Lo demás está hecho."]
 			mostrar_texto(self, f"{titulo}: terminado", "&Informe:", "\n".join([*partes, "", "Hecho:", *f["informe"]]), copiable=True)
@@ -334,6 +535,7 @@ class VentanaPrincipal(wx.Frame):
 		origen.ediciones = []
 		self._analisis = {}
 		self._titular()
+		self._poner_estados()
 		self.actual.cargar()
 
 	def _al_nueva(self, _e) -> None:
@@ -362,7 +564,7 @@ class VentanaPrincipal(wx.Frame):
 			next(s for s in self.secciones if isinstance(s, Origen)).leer(receta.origen)
 			self.cambios = cambios
 		elif receta.origen:
-			mostrar_mensaje(self, "La receta está bien, pero la ISO con la que se hizo no está en este equipo. Elige la tuya en Windows de partida.", "Abrir receta")
+			mostrar_mensaje(self, "La receta está bien, pero la ISO con la que se hizo no está en este equipo. Elige la tuya en «Crear un Windows a medida», Windows de partida.", "Abrir receta")
 
 	def abrir_archivos(self, rutas: list[Path]) -> None:
 		if rutas and self._seguro():
@@ -399,9 +601,15 @@ class VentanaPrincipal(wx.Frame):
 	# ── Mostrar y cerrar ─────────────────────────────────────────────────────
 
 	def mostrar(self) -> None:
+		sitio = wx.GetClientDisplayRect()
+		if self.GetSize().x > sitio.width or self.GetSize().y > sitio.height:
+			self.Maximize()                                         # la pantalla del Windows PE suele ser pequeña
+		elif not sitio.Contains(self.GetRect()):
+			self.CentreOnScreen()
 		self.Show()
 		self.Raise()
-		wx.CallAfter(self.lista.SetFocus)
+		wx.CallAfter(self._en_hilo_principal, traer_al_frente, self.GetHandle())
+		wx.CallAfter(self.trabajos.SetFocus)
 
 	def restaurar(self) -> None:
 		"""La trae delante cuando se abre la aplicación por segunda vez."""
@@ -423,6 +631,8 @@ class VentanaPrincipal(wx.Frame):
 			return
 		self._saliendo = True
 		self._temporizador_buzon.Stop()
+		if self._comprobador is not None:
+			self._comprobador.detener()
 		self._detener_tareas()
 		self._guardar_geometria()
 		self._config.guardar()
@@ -433,11 +643,15 @@ class VentanaPrincipal(wx.Frame):
 
 	def _restaurar_geometria(self) -> None:
 		"""Aplica el tamaño y la posición guardados si siguen siendo visibles."""
-		ancho = int(self._config.obtener("ventana.ancho", 800))
-		alto = int(self._config.obtener("ventana.alto", 600))
+		ancho = int(self._config.obtener("ventana.ancho", 900))
+		alto = int(self._config.obtener("ventana.alto", 650))
 		if ancho < TAMANO_MINIMO[0] or alto < TAMANO_MINIMO[1]:
-			ancho, alto = 800, 600
+			ancho, alto = 900, 650
 		self.SetSize(wx.Size(ancho, alto))
+		if not self._config.obtener("general.recordar_ventana", True):
+			self.SetSize(wx.Size(900, 650))
+			self.Centre()
+			return
 		x = int(self._config.obtener("ventana.x", -1))
 		y = int(self._config.obtener("ventana.y", -1))
 		# Se comprueba un punto de la barra de título: si ese monitor ya no
@@ -554,13 +768,13 @@ class VentanaPrincipal(wx.Frame):
 	def _al_ayuda_contextual(self, _evento: wx.CommandEvent | None) -> None:
 		"""Ctrl+H: la ayuda (``SetHelpText``) del control enfocado.
 
-		Requiere ``wx.HelpProvider.Set(wx.SimpleHelpProvider())`` al arrancar;
+		Requiere ``wx.HelpProvider.Set(ProveedorAyuda())`` al arrancar;
 		sin proveedor, ``SetHelpText`` no guarda nada.
 		"""
 		foco = wx.Window.FindFocus()
 		texto = ayuda_efectiva(foco) if foco else ""
 		if not texto:
-			texto = _("No hay ayuda para este control. Pulse F1 para abrir el manual.")
+			texto = _("No hay ayuda para este control. Pulsa F1 para abrir el manual.")
 		mostrar_mensaje(self, texto, _("Ayuda"))
 
 	def _al_acerca_de(self, _evento: wx.CommandEvent | None) -> None:

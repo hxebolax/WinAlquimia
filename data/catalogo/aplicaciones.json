@@ -11,7 +11,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.BingNews",
@@ -25,7 +26,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.BingWeather",
@@ -38,7 +40,8 @@
 		"perfiles": [
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.BingSearch",
@@ -52,7 +55,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.Copilot",
@@ -66,74 +70,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.MicrosoftOfficeHub",
-		"nombre": "Microsoft 365",
-		"que": "La aplicación que anuncia Office y abre sus documentos en la web. No es Office.",
-		"patrones": [
-			"Microsoft.MicrosoftOfficeHub"
 		],
-		"ojo": "",
-		"perfiles": [
-			"limpio",
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.MicrosoftSolitaireCollection",
-		"nombre": "Solitarios",
-		"que": "Juegos de cartas con anuncios.",
-		"patrones": [
-			"Microsoft.MicrosoftSolitaireCollection"
-		],
-		"ojo": "",
-		"perfiles": [
-			"limpio",
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.PowerAutomateDesktop",
-		"nombre": "Power Automate",
-		"que": "Automatización de tareas repetitivas.",
-		"patrones": [
-			"Microsoft.PowerAutomateDesktop"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.Todos",
-		"nombre": "To Do, listas de tareas",
-		"que": "Listas de tareas con cuenta de Microsoft.",
-		"patrones": [
-			"Microsoft.Todos"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.MicrosoftStickyNotes",
-		"nombre": "Notas rápidas",
-		"que": "Notas adhesivas en el escritorio.",
-		"patrones": [
-			"Microsoft.MicrosoftStickyNotes"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.WindowsFeedbackHub",
@@ -147,7 +85,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.GetHelp",
@@ -160,33 +99,8 @@
 		"perfiles": [
 			"ligero",
 			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.YourPhone",
-		"nombre": "Enlace Móvil",
-		"que": "Conecta un teléfono para ver sus mensajes, llamadas y fotos.",
-		"patrones": [
-			"Microsoft.YourPhone"
 		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "MicrosoftWindows.CrossDevice",
-		"nombre": "Experiencias entre dispositivos",
-		"que": "El servicio que usa Enlace Móvil y el móvil dentro del Explorador.",
-		"patrones": [
-			"MicrosoftWindows.CrossDevice"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "Microsoft.Windows.DevHome",
@@ -200,61 +114,8 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
-	},
-	{
-		"id": "Microsoft.OutlookForWindows",
-		"nombre": "Outlook nuevo",
-		"que": "El programa de correo que viene de fábrica. No es el Outlook de Office.",
-		"patrones": [
-			"Microsoft.OutlookForWindows"
 		],
-		"ojo": "",
-		"perfiles": [
-			"limpio",
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "MSTeams",
-		"nombre": "Teams",
-		"que": "Videollamadas y chat de Microsoft. Se puede volver a instalar desde la Tienda.",
-		"patrones": [
-			"MSTeams"
-		],
-		"ojo": "",
-		"perfiles": [
-			"limpio",
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "MicrosoftCorporationII.QuickAssist",
-		"nombre": "Asistencia rápida",
-		"que": "Deja que otra persona controle tu equipo para ayudarte.",
-		"patrones": [
-			"MicrosoftCorporationII.QuickAssist"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
-	},
-	{
-		"id": "MicrosoftCorporationII.MicrosoftFamily",
-		"nombre": "Control parental de Microsoft",
-		"que": "Gestión de cuentas infantiles.",
-		"patrones": [
-			"MicrosoftCorporationII.MicrosoftFamily"
-		],
-		"ojo": "",
-		"perfiles": [
-			"ligero",
-			"minimo"
-		]
+		"grupo": "Contenido y sugerencias de Microsoft"
 	},
 	{
 		"id": "MicrosoftWindows.Client.WebExperience",
@@ -268,7 +129,166 @@
 			"limpio",
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Contenido y sugerencias de Microsoft"
+	},
+	{
+		"id": "Microsoft.MicrosoftOfficeHub",
+		"nombre": "Microsoft 365",
+		"que": "La aplicación que anuncia Office y abre sus documentos en la web. No es Office.",
+		"patrones": [
+			"Microsoft.MicrosoftOfficeHub"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.PowerAutomateDesktop",
+		"nombre": "Power Automate",
+		"que": "Automatización de tareas repetitivas.",
+		"patrones": [
+			"Microsoft.PowerAutomateDesktop"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.Todos",
+		"nombre": "To Do, listas de tareas",
+		"que": "Listas de tareas con cuenta de Microsoft.",
+		"patrones": [
+			"Microsoft.Todos"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.MicrosoftStickyNotes",
+		"nombre": "Notas rápidas",
+		"que": "Notas adhesivas en el escritorio.",
+		"patrones": [
+			"Microsoft.MicrosoftStickyNotes"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.YourPhone",
+		"nombre": "Enlace Móvil",
+		"que": "Conecta un teléfono para ver sus mensajes, llamadas y fotos.",
+		"patrones": [
+			"Microsoft.YourPhone"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "MicrosoftWindows.CrossDevice",
+		"nombre": "Experiencias entre dispositivos",
+		"que": "El servicio que usa Enlace Móvil y el móvil dentro del Explorador.",
+		"patrones": [
+			"MicrosoftWindows.CrossDevice"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.OutlookForWindows",
+		"nombre": "Outlook nuevo",
+		"que": "El programa de correo que viene de fábrica. No es el Outlook de Office.",
+		"patrones": [
+			"Microsoft.OutlookForWindows"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "MSTeams",
+		"nombre": "Teams",
+		"que": "Videollamadas y chat de Microsoft. Se puede volver a instalar desde la Tienda.",
+		"patrones": [
+			"MSTeams"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "MicrosoftCorporationII.QuickAssist",
+		"nombre": "Asistencia rápida",
+		"que": "Deja que otra persona controle tu equipo para ayudarte.",
+		"patrones": [
+			"MicrosoftCorporationII.QuickAssist"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "MicrosoftCorporationII.MicrosoftFamily",
+		"nombre": "Control parental de Microsoft",
+		"que": "Gestión de cuentas infantiles.",
+		"patrones": [
+			"MicrosoftCorporationII.MicrosoftFamily"
+		],
+		"ojo": "",
+		"perfiles": [
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Comunicación y oficina"
+	},
+	{
+		"id": "Microsoft.MicrosoftSolitaireCollection",
+		"nombre": "Solitarios",
+		"que": "Juegos de cartas con anuncios.",
+		"patrones": [
+			"Microsoft.MicrosoftSolitaireCollection"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		],
+		"grupo": "Xbox y juegos"
 	},
 	{
 		"id": "Microsoft.GamingApp",
@@ -281,7 +301,8 @@
 		"perfiles": [
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Xbox y juegos"
 	},
 	{
 		"id": "Microsoft.XboxGamingOverlay",
@@ -296,7 +317,8 @@
 		"perfiles": [
 			"ligero",
 			"minimo"
-		]
+		],
+		"grupo": "Xbox y juegos"
 	},
 	{
 		"id": "Microsoft.XboxIdentityProvider",
@@ -308,7 +330,8 @@
 		"ojo": "Algunos juegos de la Tienda no arrancan sin él.",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Xbox y juegos"
 	},
 	{
 		"id": "Microsoft.ZuneMusic",
@@ -320,7 +343,8 @@
 		"ojo": "Quita también el modo sencillo de abrir un MP3 con Intro. Instala antes otro reproductor.",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.Windows.Photos",
@@ -332,7 +356,8 @@
 		"ojo": "Sin otro visor, las imágenes no se abren con Intro.",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.Paint",
@@ -344,7 +369,8 @@
 		"ojo": "",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.ScreenSketch",
@@ -356,7 +382,8 @@
 		"ojo": "",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsAlarms",
@@ -368,7 +395,8 @@
 		"ojo": "",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsCalculator",
@@ -378,7 +406,8 @@
 			"Microsoft.WindowsCalculator"
 		],
 		"ojo": "",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsCamera",
@@ -390,7 +419,8 @@
 		"ojo": "",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsSoundRecorder",
@@ -402,7 +432,8 @@
 		"ojo": "",
 		"perfiles": [
 			"minimo"
-		]
+		],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsNotepad",
@@ -412,7 +443,8 @@
 			"Microsoft.WindowsNotepad"
 		],
 		"ojo": "",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsTerminal",
@@ -422,7 +454,8 @@
 			"Microsoft.WindowsTerminal"
 		],
 		"ojo": "",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.ApplicationCompatibilityEnhancements",
@@ -432,7 +465,8 @@
 			"Microsoft.ApplicationCompatibilityEnhancements"
 		],
 		"ojo": "",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "codecs",
@@ -450,7 +484,8 @@
 			"Microsoft.WebpImageExtension"
 		],
 		"ojo": "Dejarás de poder abrir algunas fotos del móvil y vídeos.",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.WindowsStore",
@@ -461,7 +496,8 @@
 			"Microsoft.StorePurchaseApp"
 		],
 		"ojo": "Sin la Tienda no se actualizan las aplicaciones incluidas, y volver a ponerla es difícil.",
-		"perfiles": []
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
 	},
 	{
 		"id": "Microsoft.DesktopAppInstaller",
@@ -471,6 +507,682 @@
 			"Microsoft.DesktopAppInstaller"
 		],
 		"ojo": "Si lo quitas, no funcionará la lista de programas de winget de esta aplicación.",
+		"perfiles": [],
+		"grupo": "Herramientas de Windows"
+	},
+	{
+		"id": "Microsoft.StartExperiencesApp",
+		"grupo": "Contenido y sugerencias de Microsoft",
+		"nombre": "Noticias de los Widgets",
+		"que": "El contenido de MSN que sale en los Widgets.",
+		"patrones": [
+			"Microsoft.StartExperiencesApp"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WidgetsPlatformRuntime",
+		"grupo": "Contenido y sugerencias de Microsoft",
+		"nombre": "Motor de los Widgets",
+		"que": "Lo que hace funcionar los Widgets.",
+		"patrones": [
+			"Microsoft.WidgetsPlatformRuntime"
+		],
+		"ojo": "Sin él no hay Widgets, aunque los vuelvas a instalar.",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Windows.AIHub",
+		"grupo": "Contenido y sugerencias de Microsoft",
+		"nombre": "Centro de inteligencia artificial",
+		"que": "Presenta las funciones de IA de los equipos Copilot+.",
+		"patrones": [
+			"Microsoft.Windows.AIHub"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.PCManager",
+		"grupo": "Contenido y sugerencias de Microsoft",
+		"nombre": "PC Manager",
+		"que": "Limpieza y optimización, con anuncios de otros productos de Microsoft.",
+		"patrones": [
+			"Microsoft.PCManager",
+			"Microsoft.MicrosoftPCManager"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.M365Companions",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Acompañantes de Microsoft 365",
+		"que": "Contactos, archivos y calendario en la barra de tareas.",
+		"patrones": [
+			"Microsoft.M365Companions"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftCorporationII.Windows365",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Windows App",
+		"que": "Conectarse a un Windows en la nube o a un escritorio remoto.",
+		"patrones": [
+			"MicrosoftCorporationII.Windows365"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.RemoteDesktop",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Escritorio remoto de la Tienda",
+		"que": "No es la «Conexión a Escritorio remoto» de siempre, que se queda.",
+		"patrones": [
+			"Microsoft.RemoteDesktop"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Whiteboard",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Whiteboard",
+		"que": "Pizarra para dibujar en equipo.",
+		"patrones": [
+			"Microsoft.Whiteboard"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MicrosoftJournal",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Journal",
+		"que": "Notas a mano.",
+		"patrones": [
+			"Microsoft.MicrosoftJournal"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MicrosoftPowerBIForWindows",
+		"grupo": "Comunicación y oficina",
+		"nombre": "Power BI",
+		"que": "Informes de empresa.",
+		"patrones": [
+			"Microsoft.MicrosoftPowerBIForWindows"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.549981C3F5F10",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Cortana",
+		"que": "El asistente de voz retirado.",
+		"patrones": [
+			"Microsoft.549981C3F5F10"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Getstarted",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Sugerencias",
+		"que": "Los consejos de Windows.",
+		"patrones": [
+			"Microsoft.Getstarted"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.WindowsMaps",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Mapas",
+		"que": "Retirada por Microsoft.",
+		"patrones": [
+			"Microsoft.WindowsMaps"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.People",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Contactos",
+		"que": "La agenda de Windows 10.",
+		"patrones": [
+			"Microsoft.People"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.windowscommunicationsapps",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Correo y Calendario",
+		"que": "Las anteriores al Outlook nuevo.",
+		"patrones": [
+			"Microsoft.windowscommunicationsapps"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.SkypeApp",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Skype",
+		"que": "El servicio ya no existe.",
+		"patrones": [
+			"Microsoft.SkypeApp"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.ZuneVideo",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Películas y TV",
+		"que": "Reproductor de vídeo y tienda de películas.",
+		"patrones": [
+			"Microsoft.ZuneVideo"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Office.OneNote",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "OneNote para Windows 10",
+		"que": "La versión retirada, no la de Office.",
+		"patrones": [
+			"Microsoft.Office.OneNote"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Office.Sway",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Sway",
+		"que": "Presentaciones web.",
+		"patrones": [
+			"Microsoft.Office.Sway"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.Messaging",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Mensajes",
+		"que": "Mensajes de texto de Windows 10.",
+		"patrones": [
+			"Microsoft.Messaging"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.OneConnect",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Planes móviles",
+		"que": "Contratar datos para equipos con tarjeta SIM.",
+		"patrones": [
+			"Microsoft.OneConnect"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.NetworkSpeedTest",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Prueba de velocidad",
+		"que": "Medía la conexión.",
+		"patrones": [
+			"Microsoft.NetworkSpeedTest"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.MixedReality.Portal",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Portal de realidad mixta",
+		"que": "Para gafas que ya no se fabrican.",
+		"patrones": [
+			"Microsoft.MixedReality.Portal"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "Microsoft.XboxApp",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Compañero de la consola Xbox",
+		"que": "La aplicación de Xbox anterior.",
+		"patrones": [
+			"Microsoft.XboxApp"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "MicrosoftTeams",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Teams para uso personal",
+		"que": "El que traía el primer Windows 11.",
+		"patrones": [
+			"MicrosoftTeams"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "3d",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Aplicaciones 3D",
+		"que": "3D Builder, Visor 3D, Print 3D y Paint 3D.",
+		"patrones": [
+			"Microsoft.3DBuilder",
+			"Microsoft.Microsoft3DViewer",
+			"Microsoft.Print3D",
+			"Microsoft.MSPaint"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "bing_antiguas",
+		"grupo": "Antiguas de Microsoft",
+		"nombre": "Aplicaciones antiguas de Bing",
+		"que": "Dinero, Deportes, Cocina, Salud, Viajes y Traductor.",
+		"patrones": [
+			"Microsoft.BingFinance",
+			"Microsoft.BingSports",
+			"Microsoft.BingFoodAndDrink",
+			"Microsoft.BingHealthAndFitness",
+			"Microsoft.BingTravel",
+			"Microsoft.BingTranslator"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "redes_sociales",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Redes sociales",
+		"que": "Facebook, Instagram, TikTok, LinkedIn y Flipboard.",
+		"patrones": [
+			"*FACEBOOK.FACEBOOK*",
+			"*Facebook.Instagram*",
+			"*BytedancePte.Ltd.TikTok*",
+			"*LinkedInforWindows*",
+			"*Flipboard*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "whatsapp",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "WhatsApp",
+		"que": "La que algunos equipos traen puesta.",
+		"patrones": [
+			"*5319275A.WhatsAppDesktop*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "spotify",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Spotify",
+		"que": "La que algunos equipos traen puesta.",
+		"patrones": [
+			"*SpotifyAB.SpotifyMusic*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "video_linea",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Vídeo en línea",
+		"que": "Netflix, Prime Video, Disney+, Hulu y Sling.",
+		"patrones": [
+			"*4DF9E0F8.Netflix*",
+			"*AmazonVideo.PrimeVideo*",
+			"*Disney.37853FC22B2CE*",
+			"*HULULLC.HULUPLUS*",
+			"*SlingTV*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "compras",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Amazon",
+		"que": "La tienda.",
+		"patrones": [
+			"*Amazon.com.Amazon*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "radio",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Radio y música en línea",
+		"que": "iHeartRadio, Pandora y TuneIn.",
+		"patrones": [
+			"*iHeartRadio*",
+			"*PandoraMediaInc*",
+			"*TuneInRadio*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "juegos_regalo",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Juegos de promoción",
+		"que": "Candy Crush, Bubble Witch, Asphalt 8, FarmVille 2, March of Empires, Hidden City y otros.",
+		"patrones": [
+			"king.com.*",
+			"*Asphalt8Airborne*",
+			"*CaesarsSlotsFreeCasino*",
+			"*COOKINGFEVER*",
+			"*DisneyMagicKingdoms*",
+			"*FarmVille2CountryEscape*",
+			"*HiddenCity*",
+			"*MarchofEmpires*",
+			"*NYTCrossword*",
+			"*flaregamesGmbH.RoyalRevolt*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "creacion_regalo",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Fotos y dibujo de otras empresas",
+		"que": "Photoshop Express, Adobe Express, PicsArt, SketchBook, Polarr, Phototastic y Drawboard PDF.",
+		"patrones": [
+			"*AdobeSystemsIncorporated.AdobePhotoshopExpress*",
+			"*AdobeSystemsIncorporated.AdobeCreativeCloudExpress*",
+			"*PicsArt-PhotoStudio*",
+			"*AutodeskSketchBook*",
+			"*PolarrPhotoEditorAcademicEdition*",
+			"*PhototasticCollage*",
+			"*DrawboardPDF*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "otras_regalo",
+		"grupo": "Anuncios y programas de otras empresas",
+		"nombre": "Otros programas de promoción",
+		"que": "Duolingo, WinZip, One Calendar, CyberLink, ACG Player, Live Wallpaper y Code Writer.",
+		"patrones": [
+			"*Duolingo-LearnLanguagesforFree*",
+			"*WinZipUniversal*",
+			"*OneCalendar*",
+			"*CyberLinkMediaSuiteEssentials*",
+			"*ACGMediaPlayer*",
+			"*Sidia.LiveWallpaper*",
+			"*ActiproSoftwareLLC*"
+		],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "fab_hp",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de HP",
+		"que": "myHP, Support Assistant, QuickDrop, JumpStarts, OMEN y las demás.",
+		"patrones": [
+			"AD2F1837.*"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_lenovo",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de Lenovo",
+		"que": "Vantage, su servicio y Smart Appearance.",
+		"patrones": [
+			"E046963F.LenovoCompanion",
+			"LenovoCompanyLimited.LenovoVantageService",
+			"E0469640.SmartAppearance"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_dell",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de Dell",
+		"que": "SupportAssist, Digital Delivery y Mobile Connect.",
+		"patrones": [
+			"DellInc.DellSupportAssistforPCs",
+			"DellInc.DellDigitalDelivery",
+			"DellInc.DellMobileConnect"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_asus",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de ASUS",
+		"que": "MyASUS, Glidex y ScreenXpert.",
+		"patrones": [
+			"B9ECED6F.ASUSPCAssistant",
+			"B9ECED6F.Glidex",
+			"B9ECED6F.ScreenPadMaster"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_acer",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de Acer",
+		"que": "Care Center y el registro del producto.",
+		"patrones": [
+			"AcerIncorporated.AcerCareCenterS",
+			"AcerIncorporated.AcerRegistration"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_msi",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de MSI",
+		"que": "MSI Center y Business Center.",
+		"patrones": [
+			"9426MICRO-STARINTERNATION.MSICenter",
+			"9426MICRO-STARINTERNATION.BusinessCenter"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_samsung",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicaciones de Samsung",
+		"que": "Notes, Quick Share, Flow, Bixby, SmartThings, Studio y las demás.",
+		"patrones": [
+			"SAMSUNGELECTRONICSCoLtd.*",
+			"SAMSUNGELECTRONICSCO.LTD.*"
+		],
+		"ojo": "Alguna sirve para actualizar la BIOS, cargar la batería a medias o usar las teclas especiales. Las que quieras conservar, vuelve a instalarlas desde la Tienda.",
+		"perfiles": []
+	},
+	{
+		"id": "fab_lg",
+		"grupo": "Puestas por el fabricante",
+		"nombre": "Aplicación de monitores de LG",
+		"que": "Ajustar el monitor desde Windows.",
+		"patrones": [
+			"LGElectronics.LGMonitorApp"
+		],
+		"ojo": "",
 		"perfiles": []
 	}
 ]

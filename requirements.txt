@@ -5,3 +5,5 @@ wxPython>=4.2.2
 accessible_output2>=0.17
 # Crear la ISO con lo que trae Windows (IMAPI2).
 comtypes>=1.4.8
+# Comprobar la firma de las actualizaciones (Ed25519). Es abi3: la compilación tiene que llevar python3.dll y python3t.dll.
+cryptography>=46.0

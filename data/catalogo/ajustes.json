@@ -674,7 +674,8 @@
 		"registro": [],
 		"borrar_claves": [],
 		"primer_inicio": [
-			"reg add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /ve /t REG_SZ /d \"\" /f"
+			"reg add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /ve /t REG_SZ /d \"\" /f",
+			"reg add \"HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32\" /ve /t REG_SZ /d \"\" /f"
 		],
 		"ojo": "",
 		"perfiles": [
@@ -1227,6 +1228,55 @@
 				"valor": "TabCompareSettings",
 				"tipo": "REG_DWORD",
 				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "AutofillPredictionSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "ChromeSuggestionsSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "FindAndFillWithGeminiSettings",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "GeminiSparkSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "SearchContentSharingSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "SmartTabSharingSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "ThirdPartyAiChatSettings",
+				"tipo": "REG_DWORD",
+				"dato": 1
 			}
 		],
 		"borrar_claves": [],
@@ -1302,6 +1352,57 @@
 		"primer_inicio": [],
 		"ojo": "",
 		"perfiles": [
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_modelos",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Los programas no pueden usar la IA de Windows",
+		"que": "Los modelos que trae el equipo dejan de estar disponibles para los programas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessSystemAIModels",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\systemAIModels",
+				"valor": "Value",
+				"tipo": "REG_SZ",
+				"dato": "Deny"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"minimo"
+		]
+	},
+	{
+		"id": "ia_barra",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Sin acompañante de IA en la barra de tareas",
+		"que": "Quita el acceso a los agentes que sale junto a los programas abiertos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarCompanion",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
 			"ligero",
 			"minimo"
 		]
@@ -1773,6 +1874,190 @@
 		]
 	},
 	{
+		"id": "permisos_apps",
+		"grupo": "Privacidad",
+		"nombre": "Las aplicaciones de la Tienda no leen tus datos personales",
+		"que": "Les cierra tu cuenta, los contactos, el calendario, el correo, los mensajes, las llamadas, las tareas y los datos de otros programas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessAccountInfo",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessContacts",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessCalendar",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessEmail",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessMessaging",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessCallHistory",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessPhone",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessTasks",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsAccessMotion",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsGetDiagnosticInfo",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Correo, Calendario y Enlace Móvil dejan de funcionar.",
+		"perfiles": []
+	},
+	{
+		"id": "voz_activa",
+		"grupo": "Privacidad",
+		"nombre": "Ninguna aplicación espera a que la llames por voz",
+		"que": "El micrófono no queda a la escucha de palabras de activación.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsActivateWithVoice",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\AppPrivacy",
+				"valor": "LetAppsActivateWithVoiceAboveLock",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "onedrive_no",
+		"grupo": "Privacidad",
+		"nombre": "Impedir que OneDrive guarde tus archivos",
+		"que": "OneDrive no se abre ni sube nada, aunque una actualización lo vuelva a instalar.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\OneDrive",
+				"valor": "DisableFileSyncNGSC",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si usas OneDrive, no lo marques.",
+		"perfiles": []
+	},
+	{
+		"id": "telemetria_programacion",
+		"grupo": "Privacidad",
+		"nombre": "PowerShell y .NET, sin telemetría",
+		"que": "Dejan de enviar datos de uso a Microsoft.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Session Manager\\Environment",
+				"valor": "POWERSHELL_TELEMETRY_OPTOUT",
+				"tipo": "REG_SZ",
+				"dato": "1"
+			},
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Session Manager\\Environment",
+				"valor": "DOTNET_CLI_TELEMETRY_OPTOUT",
+				"tipo": "REG_SZ",
+				"dato": "1"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "telemetria_office",
+		"grupo": "Privacidad",
+		"nombre": "Office, con la telemetría al mínimo",
+		"que": "Word, Excel y los demás dejan de enviar datos de diagnóstico.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Policies\\Microsoft\\office\\common\\clienttelemetry",
+				"valor": "sendtelemetry",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
 		"id": "chat_barra",
 		"grupo": "Inicio y barra de tareas",
 		"nombre": "Quitar Chat y Reunirse ahora",
@@ -2096,6 +2381,264 @@
 		],
 		"ojo": "",
 		"perfiles": []
+	},
+	{
+		"id": "inicio_categorias",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Todas las aplicaciones, por categorías",
+		"que": "El menú Inicio las reúne por temas: productividad, juegos, utilidades...",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "AllAppsViewMode",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_cuadricula",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Todas las aplicaciones, en cuadrícula",
+		"que": "El menú Inicio las pone por orden alfabético, en varias columnas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "AllAppsViewMode",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_sin_nuevos",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "No destacar los programas recién instalados",
+		"que": "El menú Inicio no los pone aparte.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "ShowRecentList",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_sin_usados",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "No destacar los programas que más usas",
+		"que": "El menú Inicio no los pone aparte.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "ShowFrequentList",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_sin_cuenta",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Sin datos de tu cuenta en el menú Inicio",
+		"que": "No enseña tu nombre ni los avisos de tu cuenta.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+				"valor": "HideUserInformation",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "inicio_vacio",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Menú Inicio sin nada anclado",
+		"que": "Empieza vacío, sin accesos a programas ni a la Tienda. Después anclas lo que quieras.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\PolicyManager\\current\\device\\Start",
+				"valor": "ConfigureStartPins",
+				"tipo": "REG_SZ",
+				"dato": "{\"applyOnce\":true,\"pinnedList\":[]}"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "En un Windows que ya usas, quita lo que tengas anclado en Inicio.",
+		"perfiles": []
+	},
+	{
+		"id": "agrupar_llena",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Agrupar ventanas solo si la barra está llena",
+		"que": "Cada ventana sale por separado mientras quepan.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarGlomLevel",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "MMTaskbarGlomLevel",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "barra_arriba",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Barra de tareas arriba",
+		"que": "La barra pasa al borde superior de la pantalla.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarLocation",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Solo funciona en Windows 11 26H2 y posteriores.",
+		"perfiles": []
+	},
+	{
+		"id": "barra_vertical",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Barra de tareas a la izquierda, en vertical",
+		"que": "La barra ocupa el borde izquierdo de la pantalla.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "TaskbarLocation",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Solo funciona en Windows 11 26H2 y posteriores.",
+		"perfiles": []
+	},
+	{
+		"id": "reloj_avisos",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Reloj con segundos en las notificaciones",
+		"que": "El panel de notificaciones enseña la hora completa encima del calendario.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowClockInNotificationCenter",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_reloj",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Sin fecha ni hora en la barra de tareas",
+		"que": "Quita el reloj del área de notificación.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowSystrayDateTimeValueName",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "busqueda_ligera",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "Búsqueda de Inicio sin componentes web",
+		"que": "La búsqueda deja de abrir procesos de Edge por detrás y gasta menos memoria.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\FeatureManagement\\Overrides\\8\\1694661260",
+				"valor": "EnabledState",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Microsoft no documenta este ajuste y puede dejar de funcionar con una actualización.",
+		"perfiles": []
+	},
+	{
+		"id": "abrir_con_tienda",
+		"grupo": "Inicio y barra de tareas",
+		"nombre": "«Abrir con» no propone la Tienda",
+		"que": "Al abrir un archivo desconocido solo salen tus programas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows\\Explorer",
+				"valor": "NoUseStoreOpenWith",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
 	},
 	{
 		"id": "explorador_inicio",
@@ -2533,6 +3076,309 @@
 		"perfiles": []
 	},
 	{
+		"id": "panel_sigue",
+		"grupo": "Explorador de archivos",
+		"nombre": "El panel del Explorador sigue a la carpeta abierta",
+		"que": "El árbol de la izquierda se despliega hasta la carpeta en la que estás.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "NavPaneExpandToCurrentFolder",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "panel_todas",
+		"grupo": "Explorador de archivos",
+		"nombre": "Todas las carpetas en el panel del Explorador",
+		"que": "El árbol enseña también tu carpeta de usuario, el Panel de control y la Papelera.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "NavPaneShowAllFolders",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "confirmar_borrar",
+		"grupo": "Explorador de archivos",
+		"nombre": "Preguntar antes de borrar",
+		"que": "Al pulsar Suprimir, Windows pide confirmación antes de mandar algo a la Papelera.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+				"valor": "ConfirmFileDelete",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "copia_detalles",
+		"grupo": "Explorador de archivos",
+		"nombre": "Al copiar archivos, enseñar los detalles",
+		"que": "La ventana de copia se abre con la velocidad y lo que falta.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\OperationStatusManager",
+				"valor": "EnthusiastMode",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "avisar_mezcla",
+		"grupo": "Explorador de archivos",
+		"nombre": "Avisar al mezclar carpetas con el mismo nombre",
+		"que": "Pregunta antes de juntar el contenido de dos carpetas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "HideMergeConflicts",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "recordar_carpetas",
+		"grupo": "Explorador de archivos",
+		"nombre": "Volver a abrir las carpetas al iniciar sesión",
+		"que": "Las ventanas del Explorador que tenías abiertas al apagar vuelven a abrirse.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "PersistBrowsers",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "unidades_vacias",
+		"grupo": "Explorador de archivos",
+		"nombre": "Enseñar los lectores vacíos",
+		"que": "Los lectores de tarjetas y de discos salen en Este equipo aunque no tengan nada puesto.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "HideDrivesWithNoMedia",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_globos",
+		"grupo": "Explorador de archivos",
+		"nombre": "Sin globos de información sobre los archivos",
+		"que": "No sale un recuadro al dejar el ratón encima de algo.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "ShowInfoTip",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "iconos_simples",
+		"grupo": "Explorador de archivos",
+		"nombre": "Iconos en lugar de miniaturas",
+		"que": "Las carpetas con muchas fotos o vídeos se abren antes.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+				"valor": "IconsOnly",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_marca_descarga",
+		"grupo": "Explorador de archivos",
+		"nombre": "No marcar los archivos descargados",
+		"que": "Windows deja de preguntar al abrir algo que viene de Internet.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Attachments",
+				"valor": "SaveZoneInformation",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Pierdes un aviso que protege de abrir programas dañinos.",
+		"perfiles": []
+	},
+	{
+		"id": "msi_extraer",
+		"grupo": "Explorador de archivos",
+		"nombre": "Extraer un instalador MSI, en el menú contextual",
+		"que": "Saca los archivos de un .msi sin instalarlo, en una carpeta a su lado.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Msi.Package\\shell\\Extract",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "Extraer todo"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\Msi.Package\\shell\\Extract\\command",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "msiexec.exe /a \"%1\" /qb TARGETDIR=\"%1 extraído\""
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "cab_instalar",
+		"grupo": "Explorador de archivos",
+		"nombre": "Instalar un paquete CAB, en el menú contextual",
+		"que": "Para actualizaciones y componentes de Windows que vienen en un .cab.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\CABFolder\\Shell\\runas",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "Instalar en este Windows"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\CABFolder\\Shell\\runas",
+				"valor": "HasLUAShield",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\CABFolder\\Shell\\runas\\command",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "cmd /c DISM.exe /Online /Add-Package /PackagePath:\"%1\" /NoRestart & pause"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "visor_fotos",
+		"grupo": "Explorador de archivos",
+		"nombre": "Recuperar el Visualizador de fotos clásico",
+		"que": "El de Windows 7. Sale en «Abrir con» para las imágenes corrientes, y ahí puedes dejarlo fijo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".bmp",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".gif",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".jpe",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".jpeg",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".jpg",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+				"valor": ".png",
+				"tipo": "REG_SZ",
+				"dato": "PhotoViewer.FileAssoc.Tiff"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
 		"id": "transparencia",
 		"grupo": "Aspecto y ventanas",
 		"nombre": "Sin transparencias",
@@ -2815,6 +3661,124 @@
 		"perfiles": []
 	},
 	{
+		"id": "esc_equipo",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Este equipo, en el escritorio",
+		"que": "Un acceso directo a los discos.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "esc_usuario",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Tu carpeta, en el escritorio",
+		"que": "Un acceso a tus Documentos, Descargas y demás carpetas.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "esc_panel",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "El Panel de control, en el escritorio",
+		"que": "Un acceso al Panel de control clásico.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "esc_red",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Red, en el escritorio",
+		"que": "Un acceso a los equipos de tu red.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "esc_papelera",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Escritorio sin Papelera",
+		"que": "Quita el icono. La Papelera sigue funcionando.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{645FF040-5081-101B-9F08-00AA002F954E}",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "esc_destacado",
+		"grupo": "Aspecto y ventanas",
+		"nombre": "Escritorio sin el icono de Contenido destacado",
+		"que": "Quita «Más información sobre esta imagen».",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+				"valor": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
 		"id": "barras_visibles",
 		"grupo": "Accesibilidad",
 		"nombre": "Barras de desplazamiento siempre visibles",
@@ -2966,6 +3930,82 @@
 				"valor": "CaretWidth",
 				"tipo": "REG_DWORD",
 				"dato": 5
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "texto_125",
+		"grupo": "Accesibilidad",
+		"nombre": "Texto de Windows al 125 por ciento",
+		"que": "Agranda las letras de menús, ventanas y programas sin cambiar lo demás.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Accessibility",
+				"valor": "TextScaleFactor",
+				"tipo": "REG_DWORD",
+				"dato": 125
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "texto_150",
+		"grupo": "Accesibilidad",
+		"nombre": "Texto de Windows al 150 por ciento",
+		"que": "Agranda las letras de menús, ventanas y programas sin cambiar lo demás.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Accessibility",
+				"valor": "TextScaleFactor",
+				"tipo": "REG_DWORD",
+				"dato": 150
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "cursor_quieto",
+		"grupo": "Accesibilidad",
+		"nombre": "El cursor de texto no parpadea",
+		"que": "Se localiza mejor con un programa de ampliación.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Desktop",
+				"valor": "CursorBlinkRate",
+				"tipo": "REG_SZ",
+				"dato": "-1"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "teclas_filtro",
+		"grupo": "Accesibilidad",
+		"nombre": "No preguntar al mantener Mayúsculas ocho segundos",
+		"que": "Desactiva el atajo de las teclas de filtro, que hace que el teclado parezca no responder.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Accessibility\\Keyboard Response",
+				"valor": "Flags",
+				"tipo": "REG_SZ",
+				"dato": "122"
 			}
 		],
 		"borrar_claves": [],
@@ -3593,6 +4633,343 @@
 		]
 	},
 	{
+		"id": "reproduccion_auto",
+		"grupo": "Sistema",
+		"nombre": "Al conectar un USB, no abrir nada",
+		"que": "Desactiva la reproducción automática.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers",
+				"valor": "DisableAutoplay",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "volumen_llamadas",
+		"grupo": "Sistema",
+		"nombre": "No bajar el volumen durante las llamadas",
+		"que": "Windows baja lo demás al detectar una llamada, incluida la voz de tu lector de pantalla. Así no lo hace.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Multimedia\\Audio",
+				"valor": "UserDuckingPreference",
+				"tipo": "REG_DWORD",
+				"dato": 3
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "impr_pant",
+		"grupo": "Sistema",
+		"nombre": "Impr Pant copia la pantalla, sin abrir Recortes",
+		"que": "La tecla vuelve a copiar la pantalla entera en el portapapeles.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Control Panel\\Keyboard",
+				"valor": "PrintScreenKeyForSnippingEnabled",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "impresora_fija",
+		"grupo": "Sistema",
+		"nombre": "Windows no cambia la impresora predeterminada",
+		"que": "Se queda la que elijas, y no la última que hayas usado.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+				"valor": "LegacyDefaultPrinterMode",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "reabrir_programas",
+		"grupo": "Sistema",
+		"nombre": "Volver a abrir los programas al reiniciar",
+		"que": "Los programas que lo admiten se abren solos al entrar de nuevo.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+				"valor": "RestartApps",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "f1_escritorio",
+		"grupo": "Sistema",
+		"nombre": "F1 en el Explorador no abre Edge",
+		"que": "Windows abre una búsqueda en Internet al pulsar F1 en el escritorio y en las carpetas. Los demás programas siguen usando F1.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"reg add \"HKCU\\Software\\Classes\\Typelib\\{8cec5860-07a1-11d9-b15e-000d56bfe6ee}\\1.0\\0\\win64\" /ve /t REG_SZ /d \"\" /f",
+			"reg add \"HKCU\\Software\\Classes\\Typelib\\{8cec5860-07a1-11d9-b15e-000d56bfe6ee}\\1.0\\0\\win32\" /ve /t REG_SZ /d \"\" /f"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "consola_clasica",
+		"grupo": "Sistema",
+		"nombre": "Las consolas se abren en la ventana clásica",
+		"que": "En lugar de Terminal de Windows. Abre antes, y hay quien la lee mejor con su lector de pantalla.",
+		"registro": [
+			{
+				"colmena": "USUARIO",
+				"clave": "Console\\%%Startup",
+				"valor": "DelegationConsole",
+				"tipo": "REG_SZ",
+				"dato": "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}"
+			},
+			{
+				"colmena": "USUARIO",
+				"clave": "Console\\%%Startup",
+				"valor": "DelegationTerminal",
+				"tipo": "REG_SZ",
+				"dato": "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}"
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "credenciales",
+		"grupo": "Sistema",
+		"nombre": "Proteger las contraseñas que Windows tiene en memoria",
+		"que": "Impide que otros programas lean el proceso que las guarda.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\Lsa",
+				"valor": "RunAsPPL",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Algún lector de tarjetas o programa de inicio de sesión antiguo puede dejar de funcionar.",
+		"perfiles": []
+	},
+	{
+		"id": "no_deseados",
+		"grupo": "Sistema",
+		"nombre": "Bloquear programas no deseados",
+		"que": "El antivirus para también los que traen publicidad o instalan otras cosas por detrás.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows Defender",
+				"valor": "PUAProtection",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": [
+			"limpio",
+			"ligero",
+			"minimo"
+		]
+	},
+	{
+		"id": "proteccion_red",
+		"grupo": "Sistema",
+		"nombre": "Bloquear webs peligrosas en todos los programas",
+		"que": "El antivirus corta las conexiones a direcciones conocidas por estafas o virus, no solo en Edge.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
+				"valor": "EnableNetworkProtection",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "control_inteligente",
+		"grupo": "Sistema",
+		"nombre": "Desactivar el Control inteligente de aplicaciones",
+		"que": "Bloquea sin preguntar los programas poco conocidos o sin firma, y no deja hacer excepciones.",
+		"registro": [
+			{
+				"colmena": "SYSTEM",
+				"clave": "Control\\CI\\Policy",
+				"valor": "VerifiedAndReputablePolicyState",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Pierdes una protección. En versiones antiguas de Windows 11 no se puede volver a activar sin reinstalar.",
+		"perfiles": []
+	},
+	{
+		"id": "enlaces_juegos",
+		"grupo": "Sistema",
+		"nombre": "Sin avisos de «Necesitas una aplicación para ms-gamebar»",
+		"que": "Salen al abrir un juego o conectar un mando si has quitado la barra de Xbox.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebar",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "URL:ms-gamebar"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebar",
+				"valor": "URL Protocol",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebar",
+				"valor": "NoOpenWith",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebar\\shell\\open\\command",
+				"valor": "",
+				"tipo": "REG_EXPAND_SZ",
+				"dato": "\"%SystemRoot%\\System32\\systray.exe\""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebarservices",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "URL:ms-gamebarservices"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebarservices",
+				"valor": "URL Protocol",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebarservices",
+				"valor": "NoOpenWith",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamebarservices\\shell\\open\\command",
+				"valor": "",
+				"tipo": "REG_EXPAND_SZ",
+				"dato": "\"%SystemRoot%\\System32\\systray.exe\""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamingoverlay",
+				"valor": "",
+				"tipo": "REG_SZ",
+				"dato": "URL:ms-gamingoverlay"
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamingoverlay",
+				"valor": "URL Protocol",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamingoverlay",
+				"valor": "NoOpenWith",
+				"tipo": "REG_SZ",
+				"dato": ""
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Classes\\ms-gamingoverlay\\shell\\open\\command",
+				"valor": "",
+				"tipo": "REG_EXPAND_SZ",
+				"dato": "\"%SystemRoot%\\System32\\systray.exe\""
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Si conservas la barra de Xbox, no se abrirá con su atajo.",
+		"perfiles": []
+	},
+	{
+		"id": "carpetas_d",
+		"grupo": "Sistema",
+		"nombre": "Documentos, Descargas, Imágenes, Música y Vídeos en la unidad D",
+		"que": "Si un día reinstalas Windows, tus archivos no se tocan. Va bien con «Tamaño para Windows» en Instalación automática, que crea esa unidad.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -ExecutionPolicy Bypass -Command \"$v=Get-Volume -DriveLetter D -EA Stop;if($v.DriveType -ne 'Fixed' -or (Get-Partition -DriveLetter D|Get-Disk).BusType -eq 'USB'){throw 'D no es un disco interno'};$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders';foreach($p in @('Personal','Documents'),@('{F42EE2D3-909F-4907-8871-4C22FC0BF756}','Documents'),@('{374DE290-123F-4565-9164-39C4925E467B}','Downloads'),@('{7D83EE9B-2244-4E70-B1F5-5393042AF1E4}','Downloads'),@('My Pictures','Pictures'),@('{0DDD015D-B06C-45D5-8C4C-F59713854639}','Pictures'),@('My Music','Music'),@('{A0C69A99-21C8-4671-8703-7934162FCF1D}','Music'),@('My Video','Videos'),@('{35286A68-3C57-41A1-BBB1-0EAE73D76C95}','Videos')){$d=Join-Path (Join-Path 'D:' $env:USERNAME) $p[1];New-Item $d -ItemType Directory -Force|Out-Null;$i=Join-Path (Join-Path $env:USERPROFILE $p[1]) 'desktop.ini';if(Test-Path $i){Copy-Item $i $d -Force;(Get-Item $d).Attributes='ReadOnly,Directory'};Set-ItemProperty $k $p[0] $d -Type ExpandString}\""
+		],
+		"ojo": "Solo se hace si D es un disco interno. Vale para la cuenta con la que se entra la primera vez.",
+		"perfiles": [],
+		"solo_iso": true
+	},
+	{
 		"id": "sin_hibernar",
 		"grupo": "Energía",
 		"nombre": "Desactivar la hibernación",
@@ -3624,7 +5001,8 @@
 			"powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
 		],
 		"ojo": "Gasta más y en un portátil dura menos la batería.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "plan"
 	},
 	{
 		"id": "maximo_rendimiento",
@@ -3638,7 +5016,8 @@
 			"powercfg /setactive 4d454449-4441-4d41-8849-4d4f00000001"
 		],
 		"ojo": "Gasta bastante más. No lo uses en portátiles.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "plan"
 	},
 	{
 		"id": "nunca_suspender",
@@ -3720,6 +5099,69 @@
 		"perfiles": []
 	},
 	{
+		"id": "tapa_nada",
+		"grupo": "Energía",
+		"nombre": "Cerrar la tapa del portátil no lo suspende",
+		"que": "Sigue encendido, enchufado o con batería.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0",
+			"powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0",
+			"powercfg /setactive SCHEME_CURRENT"
+		],
+		"ojo": "Con la tapa cerrada se calienta más y gasta batería.",
+		"perfiles": []
+	},
+	{
+		"id": "boton_apaga",
+		"grupo": "Energía",
+		"nombre": "El botón de encendido apaga el equipo",
+		"que": "En lugar de suspenderlo.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS PBUTTONACTION 3",
+			"powercfg /setdcvalueindex SCHEME_CURRENT SUB_BUTTONS PBUTTONACTION 3",
+			"powercfg /setactive SCHEME_CURRENT"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "menu_hibernar",
+		"grupo": "Energía",
+		"nombre": "Hibernar, en el menú de apagado",
+		"que": "Guarda lo que tienes abierto y apaga del todo.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+				"valor": "ShowHibernateOption",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "wifi_potencia",
+		"grupo": "Energía",
+		"nombre": "La wifi, sin ahorro de energía con el equipo enchufado",
+		"que": "Evita cortes y retrasos en algunos portátiles.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powercfg /setacvalueindex SCHEME_CURRENT 19cbb8fa-5279-450e-9fac-8a3d5fedd0c1 12bbebe6-58d6-4636-95bb-3217ef867c1a 0",
+			"powercfg /setactive SCHEME_CURRENT"
+		],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
 		"id": "ipv4_primero",
 		"grupo": "Red",
 		"nombre": "Preferir IPv4 sin quitar IPv6",
@@ -3749,7 +5191,8 @@
 			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 1.1.1.1,1.0.0.1,2606:4700:4700::1111,2606:4700:4700::1001\""
 		],
 		"ojo": "Elige solo un DNS. En redes de empresa pueden dejar de verse sus equipos.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "dns"
 	},
 	{
 		"id": "dns_familia",
@@ -3762,7 +5205,8 @@
 			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 1.1.1.3,1.0.0.3,2606:4700:4700::1113,2606:4700:4700::1003\""
 		],
 		"ojo": "Elige solo un DNS.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "dns"
 	},
 	{
 		"id": "dns_quad9",
@@ -3775,7 +5219,8 @@
 			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 9.9.9.9,149.112.112.112,2620:fe::fe,2620:fe::9\""
 		],
 		"ojo": "Elige solo un DNS.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "dns"
 	},
 	{
 		"id": "dns_adguard",
@@ -3788,7 +5233,8 @@
 			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 94.140.14.14,94.140.15.15,2a10:50c0::ad1:ff,2a10:50c0::ad2:ff\""
 		],
 		"ojo": "Elige solo un DNS. Alguna página puede fallar.",
-		"perfiles": []
+		"perfiles": [],
+		"excluye": "dns"
 	},
 	{
 		"id": "red_privada",
@@ -3916,6 +5362,86 @@
 		"primer_inicio": [],
 		"ojo": "",
 		"perfiles": []
+	},
+	{
+		"id": "dns_cifrado",
+		"grupo": "Red",
+		"nombre": "Consultas DNS cifradas, si el servidor lo permite",
+		"que": "Tu operador no ve qué webs buscas. Úsalo con uno de los DNS de esta lista, que lo admiten.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows NT\\DNSClient",
+				"valor": "DoHPolicy",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
+	},
+	{
+		"id": "sin_llmnr",
+		"grupo": "Red",
+		"nombre": "No preguntar nombres a los equipos de la red",
+		"que": "Cierra un camino muy usado para robar contraseñas en redes ajenas.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Windows NT\\DNSClient",
+				"valor": "EnableMulticast",
+				"tipo": "REG_DWORD",
+				"dato": 0
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Algún equipo de tu red puede dejar de encontrarse por su nombre.",
+		"perfiles": []
+	},
+	{
+		"id": "dns_google",
+		"grupo": "Red",
+		"nombre": "DNS de Google, 8.8.8.8",
+		"que": "Rápido y muy conocido. Google guarda durante un tiempo datos de las consultas.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4,2606:4700:4700::1111,2606:4700:4700::1001\""
+		],
+		"ojo": "",
+		"perfiles": [],
+		"excluye": "dns"
+	},
+	{
+		"id": "dns_europeo",
+		"grupo": "Red",
+		"nombre": "DNS europeo, DNS4EU, contra webs peligrosas",
+		"que": "El servicio público de la Unión Europea. Corta estafas y virus.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 86.54.11.1,86.54.11.201,2606:4700:4700::1111,2606:4700:4700::1001\""
+		],
+		"ojo": "",
+		"perfiles": [],
+		"excluye": "dns"
+	},
+	{
+		"id": "dns_europeo_familia",
+		"grupo": "Red",
+		"nombre": "DNS europeo, DNS4EU, familiar",
+		"que": "Lo mismo, y además corta el contenido para adultos.",
+		"registro": [],
+		"borrar_claves": [],
+		"primer_inicio": [
+			"powershell -NoProfile -Command \"Get-NetAdapter -Physical | Set-DnsClientServerAddress -ServerAddresses 86.54.11.12,86.54.11.212,2606:4700:4700::1111,2606:4700:4700::1001\""
+		],
+		"ojo": "",
+		"perfiles": [],
+		"excluye": "dns"
 	},
 	{
 		"id": "sin_adelantos",
@@ -4086,6 +5612,25 @@
 			"ligero",
 			"minimo"
 		]
+	},
+	{
+		"id": "aviso_reinicio",
+		"grupo": "Actualizaciones",
+		"nombre": "Avisar cuando haga falta reiniciar",
+		"que": "Windows lo dice con una notificación, para que elijas el momento.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Microsoft\\WindowsUpdate\\UX\\Settings",
+				"valor": "RestartNotificationsAllowed2",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "",
+		"perfiles": []
 	},
 	{
 		"id": "edge_anuncios",
@@ -4415,6 +5960,46 @@
 		"borrar_claves": [],
 		"primer_inicio": [],
 		"ojo": "Firefox dirá en su configuración que lo gestiona una organización.",
+		"perfiles": []
+	},
+	{
+		"id": "avisos_web",
+		"grupo": "Navegadores",
+		"nombre": "Las webs no pueden pedir permiso para mandar avisos",
+		"que": "En Edge, Chrome, Brave y Firefox.",
+		"registro": [
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Microsoft\\Edge",
+				"valor": "DefaultNotificationsSetting",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Google\\Chrome",
+				"valor": "DefaultNotificationsSetting",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\BraveSoftware\\Brave",
+				"valor": "DefaultNotificationsSetting",
+				"tipo": "REG_DWORD",
+				"dato": 2
+			},
+			{
+				"colmena": "SOFTWARE",
+				"clave": "Policies\\Mozilla\\Firefox\\Permissions\\Notifications",
+				"valor": "BlockNewRequests",
+				"tipo": "REG_DWORD",
+				"dato": 1
+			}
+		],
+		"borrar_claves": [],
+		"primer_inicio": [],
+		"ojo": "Correos y chats que uses en el navegador no te avisarán.",
 		"perfiles": []
 	}
 ]

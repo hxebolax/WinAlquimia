@@ -7,7 +7,6 @@ import types
 
 import wx
 
-from app.core.config import Configuracion
 from app.core.version import APP_VERSION, NOMBRE_APLICACION
 from app.ui.acerca_de import texto_acerca_de
 from app.ui import dialogo_texto
@@ -90,3 +89,61 @@ def test_documento_inexistente_avisa_en_espanol(app_wx, monkeypatch):
 	assert dialogo_texto.mostrar_documento(None, "no_existe_nunca", "Manual") is False
 	assert len(vistos) == 1 and vistos[0][0] == "Manual" and vistos[0][2] == "&Aceptar"
 	assert "no_existe_nunca" in vistos[0][1]
+
+
+def test_f1_no_ensena_el_globo_de_wx(app_wx):
+	"""El globo se quedaba con el foco y tapaba el manual, que se abre con la misma tecla."""
+	marco = wx.Frame(None)
+	boton = wx.Button(marco, label="Prueba")
+	boton.SetHelpText("Para qué sirve")
+	antes = len(wx.GetTopLevelWindows())
+	evento = wx.HelpEvent(wx.wxEVT_HELP, boton.GetId(), wx.Point(1, 1))
+	evento.SetEventObject(boton)
+	boton.GetEventHandler().ProcessEvent(evento)
+	assert boton.GetHelpText() == "Para qué sirve"
+	assert len(wx.GetTopLevelWindows()) == antes and not marco.GetChildren()[1:]
+	marco.Destroy()
+
+
+def test_los_mensajes_hablan_de_tu():
+	"""Unos textos venían de otro proyecto y trataban de usted; el resto de la aplicación, no."""
+	import re
+	from pathlib import Path
+
+	usted = re.compile(r"\b(Muévase|Pulse|Inténtelo|Elija|Escriba|Compruebe|Reinicie|Vuelva|Seleccione|Recórralo|Actívelo|Márquela|Ábrala|usted)\b")
+	for ruta in Path(__file__).parents[1].joinpath("app").rglob("*.py"):
+		for texto in re.findall(r'_\(\s*"([^"]*)"', ruta.read_text(encoding="utf-8")):
+			assert not usted.search(texto), f"{ruta.name}: {texto}"
+
+
+def test_intro_acepta_aunque_el_foco_este_en_el_mensaje(app_wx, monkeypatch):
+	from app.ui.accesibilidad import dialogos
+
+	d = dialogos.DialogoMensaje(None, "Una\nDos", "Título", wx.YES | wx.NO, wx.ID_NO)
+	try:
+		pulsados = []
+		monkeypatch.setattr(d, "EndModal", pulsados.append)
+		monkeypatch.setattr(wx.Window, "FindFocus", staticmethod(lambda: d.cuerpo))
+		e = wx.KeyEvent(wx.wxEVT_CHAR_HOOK)
+		e.SetKeyCode(wx.WXK_RETURN)
+		d.ProcessEvent(e)
+		assert pulsados == [wx.ID_NO], "en lo peligroso, Intro es que no"
+	finally:
+		d.Destroy()
+
+
+def test_cerrar_la_aplicacion_con_un_dialogo_abierto(app_wx, monkeypatch):
+	"""La ventana se lleva sus diálogos: no se pueden destruir otra vez."""
+	marco = wx.Frame(None)
+
+	def se_cierra(dialogo):
+		dialogo.Destroy()
+		for _ in range(3):
+			wx.GetApp().ProcessPendingEvents()
+		wx.GetApp().DeletePendingEvents()
+		return wx.ID_CANCEL
+	monkeypatch.setattr(DialogoTexto, "ShowModal", se_cierra)
+	try:
+		dialogo_texto.mostrar_texto(marco, "Título", "&Texto:", "hola")
+	finally:
+		marco.Destroy()

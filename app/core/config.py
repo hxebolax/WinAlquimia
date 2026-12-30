@@ -37,16 +37,47 @@ VALORES_POR_DEFECTO: dict[str, Any] = {
 	"general": {
 		# Voz al arrancar (solo si hay lector de pantalla o SAPI disponibles).
 		"anunciar_arranque": True,
+		# Abrir con el tamaño y en el sitio de la última vez.
+		"recordar_ventana": True,
 		# Dónde se monta la imagen; vacío = junto a la ISO nueva.
 		"carpeta_trabajo": "",
+	},
+	"descargas": {
+		# Dónde se guardan las ISO y actualizaciones de Microsoft; vacío = la carpeta Descargas de Windows.
+		"carpeta": "",
+	},
+	"listas": {
+		# Qué se dice al recorrer las columnas con izquierda, derecha y Control con un número.
+		"numero_fila": False,
+		"cabecera": True,
+		"contenido": True,
+		# Poder consultar también las columnas que no se ven.
+		"ocultas": True,
+		# Decir «marcado» al pulsar Espacio, para los lectores de pantalla que no lo hacen solos.
+		"decir_marcas": False,
+		# Lista → cabeceras que se enseñan, en su orden. Las que no están aquí se ven enteras.
+		"columnas": {},
+	},
+	"actualizaciones": {
+		"al_iniciar": True,
+		"cada_horas": 24,
+		# ambos, servidor, github o personalizada (app/services/actualizador.py).
+		"origen": "ambos",
+		"url": "",
+	},
+	"este_windows": {
+		# Al abrir, mirar si una actualización grande ha devuelto lo que quitó una receta.
+		"avisar_devueltos": True,
 	},
 	"ventana": {
 		# -1 = sin posición guardada: se centra en la pantalla.
 		"x": -1,
 		"y": -1,
-		"ancho": 800,
-		"alto": 600,
+		"ancho": 900,
+		"alto": 650,
 		"maximizada": False,
+		# El último trabajo elegido en «¿Qué quieres hacer hoy?» (app/ui/areas.py); vacío = el primero.
+		"trabajo": "",
 	},
 	"registro": {
 		"nivel": "INFO",

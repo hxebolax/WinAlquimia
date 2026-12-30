@@ -55,7 +55,7 @@ class ListaAccesible(wx.ListCtrl):
 		virtual: bool = False,
 		con_casillas: bool = False,
 		leer_preferencias: Callable[[], PreferenciasLectura] | None = None,
-		preferencias_locales: PreferenciasLectura = PreferenciasLectura(),
+		preferencias_locales: PreferenciasLectura | None = None,
 		columnas_protegidas: Sequence[int] = (),
 		accion_espacio: Callable[[int], None] | None = None,
 		anunciar_casillas: bool = True,
@@ -88,7 +88,7 @@ class ListaAccesible(wx.ListCtrl):
 		self._num_filas = 0
 		self._columna = 0
 		self._leer_preferencias = leer_preferencias or PreferenciasLectura
-		self.preferencias_locales = preferencias_locales
+		self.preferencias_locales = preferencias_locales or PreferenciasLectura()
 		self.columnas_protegidas = set(columnas_protegidas)
 		self._accion_espacio = accion_espacio
 		self._anunciar_casillas = anunciar_casillas

@@ -76,6 +76,52 @@ def instalar_atajos(ventana: wx.Window, atajos: Sequence[tuple[int, int, Callabl
 	return ids
 
 
+def _letra(control: wx.Window) -> str:
+	"""Letra de acceso de un botón o de una etiqueta, en mayúscula; vacía si no tiene."""
+	etiqueta = control.GetLabel().replace("&&", "")
+	n = etiqueta.find("&")
+	return etiqueta[n + 1:n + 2].upper() if n >= 0 else ""
+
+
+def seguir_letra(ventana: wx.Window, evento: wx.KeyEvent) -> bool:
+	"""Alt+letra de un control que está fuera del panel del foco. Devuelve si lo ha hecho.
+
+	Windows solo busca la letra en el panel del foco y en los que tiene dentro.
+	Con paneles uno dentro de otro, desde el de dentro no se llega a lo de fuera:
+	ni a la lista de secciones ni a los botones del diálogo. Lo que está en el
+	mismo panel se deja a Windows.
+	"""
+	foco = wx.Window.FindFocus()
+	if evento.GetModifiers() != wx.MOD_ALT or not foco or not 0x20 < evento.GetKeyCode() < 0x100:
+		return False
+	letra, dentro = chr(evento.GetKeyCode()).upper(), foco.GetParent()
+	while dentro and dentro is not ventana:
+		hijos = [h for h in dentro.GetChildren() if h.IsShown()]
+		if any(_letra(h) == letra for h in hijos if isinstance(h, (wx.StaticText, wx.AnyButton, wx.CheckBox, wx.RadioButton))):
+			return dentro is not foco.GetParent() and _usar(hijos, letra)
+		dentro = dentro.GetParent()
+	return bool(dentro) and dentro is not foco.GetParent() and _usar([h for h in dentro.GetChildren() if h.IsShown()], letra)
+
+
+def _usar(hijos: list[wx.Window], letra: str) -> bool:
+	"""Pulsa el botón de esa letra, o lleva el foco al control que va detrás de la etiqueta."""
+	for n, h in enumerate(hijos):
+		if _letra(h) != letra or not h.IsEnabled():
+			continue
+		if isinstance(h, wx.StaticText):
+			if n + 1 < len(hijos) and hijos[n + 1].IsEnabled():
+				hijos[n + 1].SetFocus()
+				return True
+		elif isinstance(h, wx.Button):
+			h.SetFocus()
+			h.Command(wx.CommandEvent(wx.wxEVT_BUTTON, h.GetId()))
+			return True
+		elif isinstance(h, (wx.CheckBox, wx.RadioButton)):
+			h.SetFocus()                                   # solo ir: marcarla sin oírla antes confunde
+			return True
+	return False
+
+
 def cerrar_con_escape(ventana: wx.TopLevelWindow) -> None:
 	"""Escape cierra una ventana que no es diálogo (los diálogos: ``preparar_dialogo``)."""
 

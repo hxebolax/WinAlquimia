@@ -30,6 +30,18 @@ def datos_temporales(tmp_path, monkeypatch):
 	from app.core import voz
 
 	monkeypatch.setattr(voz, "hablar", lambda texto, interrumpir=False: False)
+	from app.ui.accesibilidad import voz as voz_listas
+
+	monkeypatch.setattr(voz_listas, "hablar", lambda texto, **_k: False)
+	# Al abrir una sección se mira este equipo por detrás: en las pruebas no, que tarda y cada equipo es distinto
+	from app.services import copia, equipo, inicio, mantenimiento, programas, rescate
+
+	monkeypatch.setattr(mantenimiento, "tamanos", lambda *_a: {})
+	monkeypatch.setattr(equipo, "estado", lambda *_a: {})
+	monkeypatch.setattr(copia, "partes", lambda *_a: [("documentos", 5_000_000), ("wifi", 0)])
+	monkeypatch.setattr(inicio, "listar", lambda *_a: [])
+	monkeypatch.setattr(programas, "en_este_equipo", lambda: [])
+	monkeypatch.setattr(rescate, "instalados", lambda: [])
 	return carpeta
 
 
@@ -38,7 +50,9 @@ def app_wx():
 	"""``wx.App`` compartida por todas las pruebas de interfaz."""
 	wx = pytest.importorskip("wx")
 	aplicacion = wx.App.Get() or wx.App(False)
-	wx.HelpProvider.Set(wx.SimpleHelpProvider())
+	from app.ui.accesibilidad.ayuda import ProveedorAyuda
+
+	wx.HelpProvider.Set(ProveedorAyuda())
 	idioma = wx.Locale(wx.LANGUAGE_SPANISH)
 	yield aplicacion
 	del idioma

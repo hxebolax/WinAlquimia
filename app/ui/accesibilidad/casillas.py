@@ -127,7 +127,7 @@ class CheckListBoxAccesible(wx.CheckListBox):
 			self.Bind(wx.EVT_KEY_DOWN, self._al_pulsar)
 		if recordar_posicion:
 			self.Bind(wx.EVT_LISTBOX, self._al_seleccionar)
-		ayuda = _("Lista de casillas. Muévase con las flechas y marque o desmarque con la barra espaciadora.")
+		ayuda = _("Lista de casillas. Muévete con las flechas y marca o desmarca con la barra espaciadora.")
 		if atajos_marcar_todo:
 			ayuda += " " + _("Control+A marca todas; Control+Mayúsculas+A las desmarca.")
 		self.SetHelpText(ayuda)

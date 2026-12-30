@@ -1,15 +1,1334 @@
 [
 	{
-		"id": "NVAccess.NVDA",
+		"id": "CrossPlusA.Balabolka",
 		"grupo": "Accesibilidad",
-		"nombre": "NVDA",
-		"que": "Lector de pantalla libre y gratuito. Si quieres llevar tu configuración, mejor desde la sección Lector de pantalla."
+		"nombre": "Balabolka",
+		"que": "Lee en voz alta textos y libros con las voces de Windows, y los guarda como audio."
+	},
+	{
+		"id": "DolphinComputerAccess.EasyReader",
+		"grupo": "Accesibilidad",
+		"nombre": "EasyReader",
+		"que": "Lector de libros DAISY y EPUB, conectado con bibliotecas para personas ciegas."
+	},
+	{
+		"id": "eSpeak-NG.eSpeak-NG",
+		"grupo": "Accesibilidad",
+		"nombre": "eSpeak NG",
+		"que": "Sintetizador de voz libre y muy rápido, para usarlo en otros programas."
 	},
 	{
 		"id": "FreedomScientific.JAWS.2026",
 		"grupo": "Accesibilidad",
 		"nombre": "JAWS 2026",
 		"que": "Lector de pantalla de pago, con prueba de 40 minutos."
+	},
+	{
+		"id": "NVAccess.NVDA",
+		"grupo": "Accesibilidad",
+		"nombre": "NVDA",
+		"que": "Lector de pantalla libre y gratuito. Si preparas una ISO y quieres llevar tu configuración, mejor desde la sección Lector de pantalla."
+	},
+	{
+		"id": "SpanishGovernment.Autofirma",
+		"grupo": "Administración electrónica",
+		"nombre": "Autofirma",
+		"que": "Firmar documentos y trámites de la Administración española con certificado."
+	},
+	{
+		"id": "FNMT.ConfiguradorFNMT",
+		"grupo": "Administración electrónica",
+		"nombre": "Configurador FNMT",
+		"que": "Para pedir el certificado digital de la Fábrica de Moneda y Timbre."
+	},
+	{
+		"id": "SpanishGovernment.InstaladorDNIe",
+		"grupo": "Administración electrónica",
+		"nombre": "DNI electrónico",
+		"que": "Lo necesario para usar el DNI en un lector de tarjetas."
+	},
+	{
+		"id": "7zip.7zip",
+		"grupo": "Archivos y compresión",
+		"nombre": "7-Zip",
+		"que": "Comprimir y descomprimir casi cualquier formato."
+	},
+	{
+		"id": "AnyTXT.AnyTXTSearcher",
+		"grupo": "Archivos y compresión",
+		"nombre": "AnyTXT Searcher",
+		"que": "Buscar palabras dentro de tus documentos."
+	},
+	{
+		"id": "Bandisoft.Bandizip",
+		"grupo": "Archivos y compresión",
+		"nombre": "Bandizip",
+		"que": "Comprimir y descomprimir."
+	},
+	{
+		"id": "TGRMNSoftware.BulkRenameUtility",
+		"grupo": "Archivos y compresión",
+		"nombre": "Bulk Rename Utility",
+		"que": "Cambiar el nombre a muchos archivos a la vez."
+	},
+	{
+		"id": "qforce.DocFetcher",
+		"grupo": "Archivos y compresión",
+		"nombre": "DocFetcher",
+		"que": "Buscar palabras dentro de tus documentos, libre."
+	},
+	{
+		"id": "alexx2000.DoubleCommander",
+		"grupo": "Archivos y compresión",
+		"nombre": "Double Commander",
+		"que": "Dos paneles, libre y manejable con teclado."
+	},
+	{
+		"id": "voidtools.Everything",
+		"grupo": "Archivos y compresión",
+		"nombre": "Everything",
+		"que": "Encuentra cualquier archivo por su nombre al instante."
+	},
+	{
+		"id": "AdrienAllard.FileConverter",
+		"grupo": "Archivos y compresión",
+		"nombre": "File Converter",
+		"que": "Convertir archivos desde el menú contextual."
+	},
+	{
+		"id": "FilesCommunity.Files",
+		"grupo": "Archivos y compresión",
+		"nombre": "Files",
+		"que": "Explorador de archivos con pestañas y paneles."
+	},
+	{
+		"id": "MHNexus.HxD",
+		"grupo": "Archivos y compresión",
+		"nombre": "HxD",
+		"que": "Ver y cambiar archivos byte a byte."
+	},
+	{
+		"id": "HermannSchinagl.LinkShellExtension",
+		"grupo": "Archivos y compresión",
+		"nombre": "Link Shell Extension",
+		"que": "Crear enlaces de carpetas desde el Explorador."
+	},
+	{
+		"id": "LocalSend.LocalSend",
+		"grupo": "Archivos y compresión",
+		"nombre": "LocalSend",
+		"que": "Pasar archivos entre equipos y móviles de la misma red."
+	},
+	{
+		"id": "M2Team.NanaZip",
+		"grupo": "Archivos y compresión",
+		"nombre": "NanaZip",
+		"que": "7-Zip con el menú contextual de Windows 11."
+	},
+	{
+		"id": "Giorgiotani.Peazip",
+		"grupo": "Archivos y compresión",
+		"nombre": "PeaZip",
+		"que": "Comprimir y descomprimir más de 200 formatos."
+	},
+	{
+		"id": "CodeSector.TeraCopy",
+		"grupo": "Archivos y compresión",
+		"nombre": "TeraCopy",
+		"que": "Copiar archivos con comprobación y pausa."
+	},
+	{
+		"id": "Ghisler.TotalCommander",
+		"grupo": "Archivos y compresión",
+		"nombre": "Total Commander",
+		"que": "Gestor de archivos de dos paneles, muy querido por usuarios de lector de pantalla."
+	},
+	{
+		"id": "JAMSoftware.TreeSize.Free",
+		"grupo": "Archivos y compresión",
+		"nombre": "TreeSize Free",
+		"que": "Qué ocupa cada carpeta."
+	},
+	{
+		"id": "WinDirStat.WinDirStat",
+		"grupo": "Archivos y compresión",
+		"nombre": "WinDirStat",
+		"que": "Ver qué ocupa el disco."
+	},
+	{
+		"id": "WinMerge.WinMerge",
+		"grupo": "Archivos y compresión",
+		"nombre": "WinMerge",
+		"que": "Comparar archivos y carpetas."
+	},
+	{
+		"id": "RARLab.WinRAR",
+		"grupo": "Archivos y compresión",
+		"nombre": "WinRAR",
+		"que": "El clásico para archivos RAR."
+	},
+	{
+		"id": "AntibodySoftware.WizTree",
+		"grupo": "Archivos y compresión",
+		"nombre": "WizTree",
+		"que": "Qué ocupa el disco, en segundos."
+	},
+	{
+		"id": "AnyDesk.AnyDesk",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "AnyDesk",
+		"que": "Manejar otro equipo a distancia."
+	},
+	{
+		"id": "Deskflow.Deskflow",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "Deskflow",
+		"que": "Un teclado y un ratón para varios ordenadores."
+	},
+	{
+		"id": "Mobatek.MobaXterm",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "MobaXterm",
+		"que": "SSH, escritorio remoto y archivos en una ventana."
+	},
+	{
+		"id": "Parsec.Parsec",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "Parsec",
+		"que": "Escritorio remoto con muy poco retardo."
+	},
+	{
+		"id": "PuTTY.PuTTY",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "PuTTY",
+		"que": "Conexiones SSH."
+	},
+	{
+		"id": "Microsoft.Sysinternals.RDCMan",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "RDCMan",
+		"que": "Administrar muchos Escritorios remotos."
+	},
+	{
+		"id": "Genymobile.scrcpy",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "scrcpy",
+		"que": "Ver y manejar un móvil Android desde el ordenador."
+	},
+	{
+		"id": "TeamViewer.TeamViewer",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "TeamViewer",
+		"que": "Manejar otro equipo a distancia."
+	},
+	{
+		"id": "GlavSoft.TightVNC",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "TightVNC",
+		"que": "Escritorio remoto clásico."
+	},
+	{
+		"id": "uvncbvba.UltraVNC",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "UltraVNC",
+		"que": "Escritorio remoto clásico, con envío de archivos."
+	},
+	{
+		"id": "WinSCP.WinSCP",
+		"grupo": "Asistencia y escritorio remoto",
+		"nombre": "WinSCP",
+		"que": "Pasar archivos por SFTP y FTP."
+	},
+	{
+		"id": "Intel.IntelDriverAndSupportAssistant",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Asistente de controladores de Intel",
+		"que": "Busca controladores de Intel."
+	},
+	{
+		"id": "Corsair.iCUE.5",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Corsair iCUE",
+		"que": "Aparatos Corsair."
+	},
+	{
+		"id": "Wagnardsoft.DisplayDriverUninstaller",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "DDU",
+		"que": "Quitar del todo los controladores de la gráfica."
+	},
+	{
+		"id": "Dell.CommandUpdate",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Dell Command Update",
+		"que": "Controladores y BIOS de equipos Dell."
+	},
+	{
+		"id": "Garmin.Express",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Garmin Express",
+		"que": "Relojes y navegadores Garmin."
+	},
+	{
+		"id": "HP.ImageAssistant",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "HP Image Assistant",
+		"que": "Controladores y BIOS de equipos HP."
+	},
+	{
+		"id": "Lenovo.SystemUpdate",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Lenovo System Update",
+		"que": "Controladores y BIOS de equipos Lenovo."
+	},
+	{
+		"id": "Logitech.OptionsPlus",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Logi Options+",
+		"que": "Ratones y teclados Logitech de oficina."
+	},
+	{
+		"id": "Logitech.GHUB",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Logitech G HUB",
+		"que": "Ratones, teclados y auriculares Logitech de juego."
+	},
+	{
+		"id": "Logitech.Options",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Logitech Options",
+		"que": "Ratones y teclados Logitech anteriores."
+	},
+	{
+		"id": "TechPowerUp.NVCleanstall",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "NVCleanstall",
+		"que": "Instalar los controladores de NVIDIA sin añadidos."
+	},
+	{
+		"id": "OpenRGB.OpenRGB",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "OpenRGB",
+		"que": "Luces de muchas marcas, en un solo programa."
+	},
+	{
+		"id": "RazerInc.RazerInstaller.Synapse4",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Razer Synapse",
+		"que": "Aparatos Razer.",
+		"ojo": "Su instalador abre una ventana y puede hacerte alguna pregunta."
+	},
+	{
+		"id": "GlennDelahoy.SnappyDriverInstallerOrigin",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "Snappy Driver Installer Origin",
+		"que": "Buscar e instalar controladores."
+	},
+	{
+		"id": "SteelSeries.GG",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "SteelSeries GG",
+		"que": "Aparatos SteelSeries."
+	},
+	{
+		"id": "TomTom.MyDriveConnect",
+		"grupo": "Controladores y fabricantes",
+		"nombre": "TomTom MyDrive Connect",
+		"que": "Navegadores TomTom."
+	},
+	{
+		"id": "Betterbird.Betterbird",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Betterbird",
+		"que": "Thunderbird con mejoras y arreglos."
+	},
+	{
+		"id": "Discord.Discord",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Discord",
+		"que": "Voz y chat por comunidades."
+	},
+	{
+		"id": "Element.Element",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Element",
+		"que": "Mensajes libres sobre la red Matrix."
+	},
+	{
+		"id": "eMClient.eMClient",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "eM Client",
+		"que": "Correo, calendario y contactos. Gratis con dos cuentas."
+	},
+	{
+		"id": "Ferdium.Ferdium",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Ferdium",
+		"que": "Reúne WhatsApp, Telegram, Slack y otros servicios en una ventana."
+	},
+	{
+		"id": "Jitsi.Meet",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Jitsi Meet",
+		"que": "Videollamadas libres y sin cuenta."
+	},
+	{
+		"id": "Foundry376.Mailspring",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Mailspring",
+		"que": "Correo sencillo con bandeja unificada."
+	},
+	{
+		"id": "Mumble.Mumble.Client",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Mumble",
+		"que": "Charla de voz libre, con muy poco retardo."
+	},
+	{
+		"id": "Microsoft.Outlook",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Outlook clásico",
+		"que": "El Outlook de siempre. Hace falta licencia de Microsoft 365 u Office."
+	},
+	{
+		"id": "Proton.ProtonMail",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Proton Mail",
+		"que": "Correo cifrado, con su propio programa."
+	},
+	{
+		"id": "OpenWhisperSystems.Signal",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Signal",
+		"que": "Mensajes cifrados."
+	},
+	{
+		"id": "SlackTechnologies.Slack",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Slack",
+		"que": "Mensajes de equipo."
+	},
+	{
+		"id": "Microsoft.Teams",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Teams",
+		"que": "Reuniones y chat de trabajo."
+	},
+	{
+		"id": "TeamSpeakSystems.TeamSpeakClient",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "TeamSpeak",
+		"que": "Voz para jugar en grupo."
+	},
+	{
+		"id": "Telegram.TelegramDesktop",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Telegram",
+		"que": "Mensajes y archivos grandes."
+	},
+	{
+		"id": "Mozilla.Thunderbird",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Thunderbird",
+		"que": "Correo, calendario y contactos."
+	},
+	{
+		"id": "Vencord.Vesktop",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Vesktop",
+		"que": "Discord con más opciones y menos consumo."
+	},
+	{
+		"id": "Rakuten.Viber",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Viber",
+		"que": "Mensajes y llamadas."
+	},
+	{
+		"id": "Cisco.Webex",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Webex",
+		"que": "Reuniones por videollamada de Cisco."
+	},
+	{
+		"id": "Zoom.Zoom",
+		"grupo": "Correo, mensajes y llamadas",
+		"nombre": "Zoom",
+		"que": "Videollamadas."
+	},
+	{
+		"id": "amir1376.ABDownloadManager",
+		"grupo": "Descargas",
+		"nombre": "AB Download Manager",
+		"que": "Gestor de descargas libre."
+	},
+	{
+		"id": "BiglySoftware.BiglyBT",
+		"grupo": "Descargas",
+		"nombre": "BiglyBT",
+		"que": "Torrents, con todas las opciones."
+	},
+	{
+		"id": "DelugeTeam.Deluge",
+		"grupo": "Descargas",
+		"nombre": "Deluge",
+		"que": "Torrents, con complementos."
+	},
+	{
+		"id": "SoftDeluxe.FreeDownloadManager",
+		"grupo": "Descargas",
+		"nombre": "Free Download Manager",
+		"que": "Gestor de descargas y torrents."
+	},
+	{
+		"id": "AppWork.JDownloader",
+		"grupo": "Descargas",
+		"nombre": "JDownloader",
+		"que": "Descargar de muchas webs a la vez."
+	},
+	{
+		"id": "Nicotine+.Nicotine+",
+		"grupo": "Descargas",
+		"nombre": "Nicotine+",
+		"que": "Compartir música en la red Soulseek."
+	},
+	{
+		"id": "qBittorrent.qBittorrent",
+		"grupo": "Descargas",
+		"nombre": "qBittorrent",
+		"que": "Descargas por torrent, sin anuncios."
+	},
+	{
+		"id": "Transmission.Transmission",
+		"grupo": "Descargas",
+		"nombre": "Transmission",
+		"que": "Torrents, muy ligero."
+	},
+	{
+		"id": "yt-dlp.yt-dlp",
+		"grupo": "Descargas",
+		"nombre": "yt-dlp",
+		"que": "Bajar vídeo y sonido de Internet desde la consola."
+	},
+	{
+		"id": "dsymbol.yt-dlp-gui",
+		"grupo": "Descargas",
+		"nombre": "yt-dlp con ventana",
+		"que": "Descargar vídeos sin escribir órdenes."
+	},
+	{
+		"id": "Microsoft.Sysinternals.Autoruns",
+		"grupo": "Diagnóstico",
+		"nombre": "Autoruns",
+		"que": "Todo lo que arranca con Windows."
+	},
+	{
+		"id": "NirSoft.BlueScreenView",
+		"grupo": "Diagnóstico",
+		"nombre": "BlueScreenView",
+		"que": "Ver los pantallazos azules guardados."
+	},
+	{
+		"id": "Maxon.CinebenchR23",
+		"grupo": "Diagnóstico",
+		"nombre": "Cinebench R23",
+		"que": "Medir el procesador."
+	},
+	{
+		"id": "CPUID.CPU-Z",
+		"grupo": "Diagnóstico",
+		"nombre": "CPU-Z",
+		"que": "Procesador, placa y memoria."
+	},
+	{
+		"id": "Rem0o.FanControl",
+		"grupo": "Diagnóstico",
+		"nombre": "Fan Control",
+		"que": "Ajustar los ventiladores."
+	},
+	{
+		"id": "Geeks3D.FurMark.2",
+		"grupo": "Diagnóstico",
+		"nombre": "FurMark 2",
+		"que": "Poner a prueba la gráfica."
+	},
+	{
+		"id": "TechPowerUp.GPU-Z",
+		"grupo": "Diagnóstico",
+		"nombre": "GPU-Z",
+		"que": "La tarjeta gráfica."
+	},
+	{
+		"id": "REALiX.HWiNFO",
+		"grupo": "Diagnóstico",
+		"nombre": "HWiNFO",
+		"que": "Temperaturas y datos de cada pieza."
+	},
+	{
+		"id": "CPUID.HWMonitor",
+		"grupo": "Diagnóstico",
+		"nombre": "HWMonitor",
+		"que": "Temperaturas, voltajes y ventiladores."
+	},
+	{
+		"id": "Resplendence.LatencyMon",
+		"grupo": "Diagnóstico",
+		"nombre": "LatencyMon",
+		"que": "Encontrar qué provoca cortes en el sonido."
+	},
+	{
+		"id": "LibreHardwareMonitor.LibreHardwareMonitor",
+		"grupo": "Diagnóstico",
+		"nombre": "Libre Hardware Monitor",
+		"que": "Temperaturas y ventiladores, libre."
+	},
+	{
+		"id": "Guru3D.Afterburner",
+		"grupo": "Diagnóstico",
+		"nombre": "MSI Afterburner",
+		"que": "Ajustar la tarjeta gráfica."
+	},
+	{
+		"id": "OCBase.OCCT.Personal",
+		"grupo": "Diagnóstico",
+		"nombre": "OCCT",
+		"que": "Poner a prueba el equipo para ver si es estable."
+	},
+	{
+		"id": "PassMark.OSFMount",
+		"grupo": "Diagnóstico",
+		"nombre": "OSFMount",
+		"que": "Montar imágenes de disco."
+	},
+	{
+		"id": "Microsoft.Sysinternals.ProcessExplorer",
+		"grupo": "Diagnóstico",
+		"nombre": "Process Explorer",
+		"que": "El administrador de tareas a fondo."
+	},
+	{
+		"id": "Microsoft.Sysinternals.ProcessMonitor",
+		"grupo": "Diagnóstico",
+		"nombre": "Process Monitor",
+		"que": "Qué archivos y claves toca cada programa."
+	},
+	{
+		"id": "Microsoft.Sysinternals.PsTools",
+		"grupo": "Diagnóstico",
+		"nombre": "PsTools",
+		"que": "Administrar equipos por consola."
+	},
+	{
+		"id": "WinsiderSS.SystemInformer",
+		"grupo": "Diagnóstico",
+		"nombre": "System Informer",
+		"que": "Procesos, servicios y red."
+	},
+	{
+		"id": "Resplendence.WhoCrashed",
+		"grupo": "Diagnóstico",
+		"nombre": "WhoCrashed",
+		"que": "Explica los pantallazos azules con palabras."
+	},
+	{
+		"id": "Microsoft.WinDbg",
+		"grupo": "Diagnóstico",
+		"nombre": "WinDbg",
+		"que": "Averiguar el motivo de un pantallazo azul."
+	},
+	{
+		"id": "AOMEI.PartitionAssistant",
+		"grupo": "Discos y USB",
+		"nombre": "AOMEI Partition Assistant",
+		"que": "Cambiar particiones y copiar discos."
+	},
+	{
+		"id": "Balena.Etcher",
+		"grupo": "Discos y USB",
+		"nombre": "balenaEtcher",
+		"que": "Grabar imágenes en USB y tarjetas."
+	},
+	{
+		"id": "CrystalDewWorld.CrystalDiskInfo",
+		"grupo": "Discos y USB",
+		"nombre": "CrystalDiskInfo",
+		"que": "La salud de tus discos."
+	},
+	{
+		"id": "CrystalDewWorld.CrystalDiskMark",
+		"grupo": "Discos y USB",
+		"nombre": "CrystalDiskMark",
+		"que": "Medir la velocidad de un disco."
+	},
+	{
+		"id": "LIGHTNINGUK.ImgBurn",
+		"grupo": "Discos y USB",
+		"nombre": "ImgBurn",
+		"que": "Grabar discos."
+	},
+	{
+		"id": "ChristianKindahl.InfraRecorder",
+		"grupo": "Discos y USB",
+		"nombre": "InfraRecorder",
+		"que": "Grabar discos, libre."
+	},
+	{
+		"id": "MiniTool.PartitionWizard.Free",
+		"grupo": "Discos y USB",
+		"nombre": "MiniTool Partition Wizard",
+		"que": "Cambiar particiones sin perder datos."
+	},
+	{
+		"id": "RaspberryPiFoundation.RaspberryPiImager",
+		"grupo": "Discos y USB",
+		"nombre": "Raspberry Pi Imager",
+		"que": "Preparar tarjetas para Raspberry Pi."
+	},
+	{
+		"id": "Piriform.Recuva",
+		"grupo": "Discos y USB",
+		"nombre": "Recuva",
+		"que": "Recuperar archivos borrados, con ventana."
+	},
+	{
+		"id": "Rufus.Rufus",
+		"grupo": "Discos y USB",
+		"nombre": "Rufus",
+		"que": "Grabar imágenes en USB."
+	},
+	{
+		"id": "Piriform.Speccy",
+		"grupo": "Discos y USB",
+		"nombre": "Speccy",
+		"que": "Qué piezas lleva el equipo."
+	},
+	{
+		"id": "CGSecurity.TestDisk",
+		"grupo": "Discos y USB",
+		"nombre": "TestDisk y PhotoRec",
+		"que": "Recuperar archivos borrados y particiones perdidas, por consola."
+	},
+	{
+		"id": "Ventoy.Ventoy",
+		"grupo": "Discos y USB",
+		"nombre": "Ventoy",
+		"que": "Un USB que arranca muchas ISO distintas."
+	},
+	{
+		"id": "Anki.Anki",
+		"grupo": "Educación y ciencia",
+		"nombre": "Anki",
+		"que": "Tarjetas para memorizar, con repaso espaciado."
+	},
+	{
+		"id": "audiveris.org.Audiveris",
+		"grupo": "Educación y ciencia",
+		"nombre": "Audiveris",
+		"que": "Reconocer partituras escaneadas."
+	},
+	{
+		"id": "GeoGebra.Classic",
+		"grupo": "Educación y ciencia",
+		"nombre": "GeoGebra Clásico",
+		"que": "Matemáticas: geometría, álgebra y gráficas."
+	},
+	{
+		"id": "Google.EarthPro",
+		"grupo": "Educación y ciencia",
+		"nombre": "Google Earth Pro",
+		"que": "El mundo en imágenes de satélite."
+	},
+	{
+		"id": "JASP.JASP",
+		"grupo": "Educación y ciencia",
+		"nombre": "JASP",
+		"que": "Estadística con ventanas, sin programar."
+	},
+	{
+		"id": "MiKTeX.MiKTeX",
+		"grupo": "Educación y ciencia",
+		"nombre": "MiKTeX",
+		"que": "Escribir documentos con LaTeX."
+	},
+	{
+		"id": "GNU.Octave",
+		"grupo": "Educación y ciencia",
+		"nombre": "Octave",
+		"que": "Cálculo numérico, parecido a MATLAB."
+	},
+	{
+		"id": "OSGeo.QGIS",
+		"grupo": "Educación y ciencia",
+		"nombre": "QGIS",
+		"que": "Mapas y datos geográficos."
+	},
+	{
+		"id": "RProject.R",
+		"grupo": "Educación y ciencia",
+		"nombre": "R",
+		"que": "Estadística."
+	},
+	{
+		"id": "Posit.RStudio",
+		"grupo": "Educación y ciencia",
+		"nombre": "RStudio",
+		"que": "Trabajar con R."
+	},
+	{
+		"id": "MITMediaLab.Scratch.3",
+		"grupo": "Educación y ciencia",
+		"nombre": "Scratch",
+		"que": "Aprender a programar con bloques."
+	},
+	{
+		"id": "Stellarium.Stellarium",
+		"grupo": "Educación y ciencia",
+		"nombre": "Stellarium",
+		"que": "El cielo en tu ordenador."
+	},
+	{
+		"id": "TeXstudio.TeXstudio",
+		"grupo": "Educación y ciencia",
+		"nombre": "TeXstudio",
+		"que": "Editor para LaTeX."
+	},
+	{
+		"id": "DigitalScholar.Zotero",
+		"grupo": "Educación y ciencia",
+		"nombre": "Zotero",
+		"que": "Bibliografías y citas."
+	},
+	{
+		"id": "BlueStack.BlueStacks",
+		"grupo": "Emuladores",
+		"nombre": "BlueStacks",
+		"que": "Aplicaciones de Android en Windows."
+	},
+	{
+		"id": "Cemu.Cemu",
+		"grupo": "Emuladores",
+		"nombre": "Cemu",
+		"que": "Wii U."
+	},
+	{
+		"id": "DolphinEmulator.Dolphin",
+		"grupo": "Emuladores",
+		"nombre": "Dolphin",
+		"que": "GameCube y Wii."
+	},
+	{
+		"id": "DOSBox.DOSBox",
+		"grupo": "Emuladores",
+		"nombre": "DOSBox",
+		"que": "Programas y juegos de MS-DOS."
+	},
+	{
+		"id": "DOSBoxStaging.DOSBoxStaging",
+		"grupo": "Emuladores",
+		"nombre": "DOSBox Staging",
+		"que": "Programas y juegos de MS-DOS, versión más actual."
+	},
+	{
+		"id": "Stenzek.DuckStation",
+		"grupo": "Emuladores",
+		"nombre": "DuckStation",
+		"que": "PlayStation."
+	},
+	{
+		"id": "ES-DE.EmulationStation-DE",
+		"grupo": "Emuladores",
+		"nombre": "ES-DE",
+		"que": "Reunir los juegos de todos tus emuladores."
+	},
+	{
+		"id": "PCSX2Team.PCSX2",
+		"grupo": "Emuladores",
+		"nombre": "PCSX2",
+		"que": "PlayStation 2."
+	},
+	{
+		"id": "PPSSPPTeam.PPSSPP",
+		"grupo": "Emuladores",
+		"nombre": "PPSSPP",
+		"que": "PlayStation Portátil."
+	},
+	{
+		"id": "Libretro.RetroArch",
+		"grupo": "Emuladores",
+		"nombre": "RetroArch",
+		"que": "Muchas consolas antiguas en un programa."
+	},
+	{
+		"id": "ScummVM.ScummVM",
+		"grupo": "Emuladores",
+		"nombre": "ScummVM",
+		"que": "Aventuras gráficas clásicas."
+	},
+	{
+		"id": "BlenderFoundation.Blender",
+		"grupo": "Imagen y diseño",
+		"nombre": "Blender",
+		"que": "Modelado y animación en 3D."
+	},
+	{
+		"id": "Ultimaker.Cura",
+		"grupo": "Imagen y diseño",
+		"nombre": "Cura",
+		"que": "Preparar piezas para impresoras 3D."
+	},
+	{
+		"id": "darktable.darktable",
+		"grupo": "Imagen y diseño",
+		"nombre": "darktable",
+		"que": "Revelar y organizar fotos en RAW."
+	},
+	{
+		"id": "KDE.digiKam",
+		"grupo": "Imagen y diseño",
+		"nombre": "digiKam",
+		"que": "Organizar colecciones de fotos grandes."
+	},
+	{
+		"id": "FastStone.Viewer",
+		"grupo": "Imagen y diseño",
+		"nombre": "FastStone Image Viewer",
+		"que": "Ver, comparar y retocar fotos."
+	},
+	{
+		"id": "Figma.Figma",
+		"grupo": "Imagen y diseño",
+		"nombre": "Figma",
+		"que": "Diseño de interfaces en equipo."
+	},
+	{
+		"id": "Flameshot.Flameshot",
+		"grupo": "Imagen y diseño",
+		"nombre": "Flameshot",
+		"que": "Capturas de pantalla con anotaciones."
+	},
+	{
+		"id": "FreeCAD.FreeCAD",
+		"grupo": "Imagen y diseño",
+		"nombre": "FreeCAD",
+		"que": "Diseño de piezas en tres dimensiones."
+	},
+	{
+		"id": "GIMP.GIMP.3",
+		"grupo": "Imagen y diseño",
+		"nombre": "GIMP",
+		"que": "Retoque de imágenes."
+	},
+	{
+		"id": "Greenshot.Greenshot",
+		"grupo": "Imagen y diseño",
+		"nombre": "Greenshot",
+		"que": "Capturas de pantalla."
+	},
+	{
+		"id": "DuongDieuPhap.ImageGlass",
+		"grupo": "Imagen y diseño",
+		"nombre": "ImageGlass",
+		"que": "Visor de imágenes ligero."
+	},
+	{
+		"id": "Inkscape.Inkscape",
+		"grupo": "Imagen y diseño",
+		"nombre": "Inkscape",
+		"que": "Dibujo vectorial libre."
+	},
+	{
+		"id": "IrfanSkiljan.IrfanView",
+		"grupo": "Imagen y diseño",
+		"nombre": "IrfanView",
+		"que": "Ver y convertir imágenes, ligero."
+	},
+	{
+		"id": "KiCad.KiCad",
+		"grupo": "Imagen y diseño",
+		"nombre": "KiCad",
+		"que": "Diseño de circuitos."
+	},
+	{
+		"id": "KDE.Krita",
+		"grupo": "Imagen y diseño",
+		"nombre": "Krita",
+		"que": "Dibujo y pintura."
+	},
+	{
+		"id": "nomacs.nomacs",
+		"grupo": "Imagen y diseño",
+		"nombre": "nomacs",
+		"que": "Visor de imágenes libre."
+	},
+	{
+		"id": "OpenSCAD.OpenSCAD",
+		"grupo": "Imagen y diseño",
+		"nombre": "OpenSCAD",
+		"que": "Diseño en tres dimensiones escribiendo código, útil sin ver la pantalla."
+	},
+	{
+		"id": "dotPDN.PaintDotNet",
+		"grupo": "Imagen y diseño",
+		"nombre": "Paint.NET",
+		"que": "Retoque de imágenes sencillo."
+	},
+	{
+		"id": "Prusa3D.PrusaSlicer",
+		"grupo": "Imagen y diseño",
+		"nombre": "PrusaSlicer",
+		"que": "Preparar piezas para impresoras 3D."
+	},
+	{
+		"id": "RawTherapee.RawTherapee",
+		"grupo": "Imagen y diseño",
+		"nombre": "RawTherapee",
+		"que": "Revelar fotos en RAW."
+	},
+	{
+		"id": "ShareX.ShareX",
+		"grupo": "Imagen y diseño",
+		"nombre": "ShareX",
+		"que": "Capturas de pantalla."
+	},
+	{
+		"id": "Upscayl.Upscayl",
+		"grupo": "Imagen y diseño",
+		"nombre": "Upscayl",
+		"que": "Agrandar imágenes con inteligencia artificial, sin conexión."
+	},
+	{
+		"id": "XnSoft.XnViewMP",
+		"grupo": "Imagen y diseño",
+		"nombre": "XnView MP",
+		"que": "Ver y convertir más de 500 formatos."
+	},
+	{
+		"id": "OpenAI.ChatGPT",
+		"grupo": "Inteligencia artificial",
+		"nombre": "ChatGPT",
+		"que": "El asistente de OpenAI."
+	},
+	{
+		"id": "Anthropic.Claude",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Claude",
+		"que": "El asistente de Anthropic."
+	},
+	{
+		"id": "Anthropic.ClaudeCode",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Claude Code",
+		"que": "Programar con Claude desde la consola."
+	},
+	{
+		"id": "OpenAI.Codex",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Codex",
+		"que": "El asistente de programación de OpenAI, en la consola."
+	},
+	{
+		"id": "Jan.Jan",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Jan",
+		"que": "Asistente que funciona sin conexión."
+	},
+	{
+		"id": "ElementLabs.LMStudio",
+		"grupo": "Inteligencia artificial",
+		"nombre": "LM Studio",
+		"que": "Lo mismo, con ventana para elegir y descargar modelos."
+	},
+	{
+		"id": "Ollama.Ollama",
+		"grupo": "Inteligencia artificial",
+		"nombre": "Ollama",
+		"que": "Modelos de inteligencia artificial en tu propio equipo."
+	},
+	{
+		"id": "Amazon.Games",
+		"grupo": "Juegos",
+		"nombre": "Amazon Games",
+		"que": "Los juegos incluidos con Prime."
+	},
+	{
+		"id": "Blizzard.BattleNet",
+		"grupo": "Juegos",
+		"nombre": "Battle.net",
+		"que": "Los juegos de Blizzard.",
+		"ojo": "Su instalador abre una ventana y puede hacerte alguna pregunta."
+	},
+	{
+		"id": "Overwolf.CurseForge",
+		"grupo": "Juegos",
+		"nombre": "CurseForge",
+		"que": "Modificaciones para muchos juegos."
+	},
+	{
+		"id": "ElectronicArts.EADesktop",
+		"grupo": "Juegos",
+		"nombre": "EA",
+		"que": "Los juegos de Electronic Arts."
+	},
+	{
+		"id": "EpicGames.EpicGamesLauncher",
+		"grupo": "Juegos",
+		"nombre": "Epic Games",
+		"que": "La tienda de Epic, con un juego gratis cada semana."
+	},
+	{
+		"id": "Nvidia.GeForceNow",
+		"grupo": "Juegos",
+		"nombre": "GeForce NOW",
+		"que": "Jugar en la nube."
+	},
+	{
+		"id": "GOG.Galaxy",
+		"grupo": "Juegos",
+		"nombre": "GOG Galaxy",
+		"que": "Juegos sin protección contra copia."
+	},
+	{
+		"id": "HeroicGamesLauncher.HeroicGamesLauncher",
+		"grupo": "Juegos",
+		"nombre": "Heroic",
+		"que": "Epic, GOG y Amazon en un programa libre."
+	},
+	{
+		"id": "Nefarius.HidHide",
+		"grupo": "Juegos",
+		"nombre": "HidHide",
+		"que": "Evita que un juego vea dos veces el mismo mando."
+	},
+	{
+		"id": "ItchIo.Itch",
+		"grupo": "Juegos",
+		"nombre": "itch",
+		"que": "Juegos independientes, muchos de sonido."
+	},
+	{
+		"id": "RiotGames.LeagueOfLegends.EUW",
+		"grupo": "Juegos",
+		"nombre": "League of Legends",
+		"que": "El juego, servidor de Europa occidental."
+	},
+	{
+		"id": "Mojang.MinecraftLauncher",
+		"grupo": "Juegos",
+		"nombre": "Minecraft",
+		"que": "El lanzador oficial. Hace falta haberlo comprado."
+	},
+	{
+		"id": "Modrinth.ModrinthApp",
+		"grupo": "Juegos",
+		"nombre": "Modrinth",
+		"que": "Buscar e instalar modificaciones de Minecraft."
+	},
+	{
+		"id": "MoonlightGameStreamingProject.Moonlight",
+		"grupo": "Juegos",
+		"nombre": "Moonlight",
+		"que": "Jugar en este equipo a lo que se ejecuta en otro."
+	},
+	{
+		"id": "Playnite.Playnite",
+		"grupo": "Juegos",
+		"nombre": "Playnite",
+		"que": "Todos tus juegos de todas las tiendas en una lista."
+	},
+	{
+		"id": "PrismLauncher.PrismLauncher",
+		"grupo": "Juegos",
+		"nombre": "Prism Launcher",
+		"que": "Varias copias de Minecraft con sus modificaciones."
+	},
+	{
+		"id": "Roblox.Roblox",
+		"grupo": "Juegos",
+		"nombre": "Roblox",
+		"que": "El juego."
+	},
+	{
+		"id": "Valve.Steam",
+		"grupo": "Juegos",
+		"nombre": "Steam",
+		"que": "La tienda de Valve."
+	},
+	{
+		"id": "LizardByte.Sunshine",
+		"grupo": "Juegos",
+		"nombre": "Sunshine",
+		"que": "La otra parte de Moonlight: compartir los juegos de este equipo."
+	},
+	{
+		"id": "Ubisoft.Connect",
+		"grupo": "Juegos",
+		"nombre": "Ubisoft Connect",
+		"que": "Los juegos de Ubisoft."
+	},
+	{
+		"id": "ViGEm.ViGEmBus",
+		"grupo": "Juegos",
+		"nombre": "ViGEmBus",
+		"que": "Lo piden otros programas para simular mandos."
+	},
+	{
+		"id": "VirtualDesktop.Streamer",
+		"grupo": "Juegos",
+		"nombre": "Virtual Desktop Streamer",
+		"que": "Usar el ordenador con unas gafas de realidad virtual."
+	},
+	{
+		"id": "AIMP.AIMP",
+		"grupo": "Música y sonido",
+		"nombre": "AIMP",
+		"que": "Reproductor de música con radio."
+	},
+	{
+		"id": "Amazon.Music",
+		"grupo": "Música y sonido",
+		"nombre": "Amazon Music",
+		"que": "Música en línea de Amazon.",
+		"ojo": "Su instalador abre una ventana y puede hacerte alguna pregunta."
+	},
+	{
+		"id": "Audacity.Audacity",
+		"grupo": "Música y sonido",
+		"nombre": "Audacity",
+		"que": "Grabar y editar sonido."
+	},
+	{
+		"id": "Deezer.Deezer",
+		"grupo": "Música y sonido",
+		"nombre": "Deezer",
+		"que": "Música en línea."
+	},
+	{
+		"id": "File-New-Project.EarTrumpet",
+		"grupo": "Música y sonido",
+		"nombre": "EarTrumpet",
+		"que": "El volumen de cada programa por separado."
+	},
+	{
+		"id": "AndreWiethoff.ExactAudioCopy",
+		"grupo": "Música y sonido",
+		"nombre": "Exact Audio Copy",
+		"que": "Pasar discos de música al ordenador sin errores."
+	},
+	{
+		"id": "PeterPawlowski.foobar2000",
+		"grupo": "Música y sonido",
+		"nombre": "foobar2000",
+		"que": "Reproductor de música ligero y manejable con teclado."
+	},
+	{
+		"id": "gPodder.gPodder",
+		"grupo": "Música y sonido",
+		"nombre": "gPodder",
+		"que": "Suscribirse a pódcast y descargarlos."
+	},
+	{
+		"id": "Apple.iTunes",
+		"grupo": "Música y sonido",
+		"nombre": "iTunes",
+		"que": "Música y copias del iPhone."
+	},
+	{
+		"id": "LMMS.LMMS",
+		"grupo": "Música y sonido",
+		"nombre": "LMMS",
+		"que": "Hacer música con instrumentos virtuales."
+	},
+	{
+		"id": "Mixxx.Mixxx",
+		"grupo": "Música y sonido",
+		"nombre": "Mixxx",
+		"que": "Mezclar música en directo."
+	},
+	{
+		"id": "FlorianHeidenreich.Mp3tag",
+		"grupo": "Música y sonido",
+		"nombre": "Mp3tag",
+		"que": "Corregir los datos de los archivos de música."
+	},
+	{
+		"id": "Musescore.Musescore",
+		"grupo": "Música y sonido",
+		"nombre": "MuseScore Studio",
+		"que": "Escribir partituras, con trabajo dedicado a la accesibilidad."
+	},
+	{
+		"id": "MusicBrainz.Picard",
+		"grupo": "Música y sonido",
+		"nombre": "MusicBrainz Picard",
+		"que": "Reconoce tus canciones y pone sus datos."
+	},
+	{
+		"id": "Ocenaudio.Ocenaudio",
+		"grupo": "Música y sonido",
+		"nombre": "ocenaudio",
+		"que": "Editor de audio sencillo."
+	},
+	{
+		"id": "Cockos.REAPER",
+		"grupo": "Música y sonido",
+		"nombre": "REAPER",
+		"que": "Estudio de grabación, el más accesible con el complemento OSARA."
+	},
+	{
+		"id": "Spotify.Spotify",
+		"grupo": "Música y sonido",
+		"nombre": "Spotify",
+		"que": "Música por Internet.",
+		"sin_admin": true,
+		"ojo": "No admite instalarse como administrador: se instala solo la siguiente vez que inicies sesión."
+	},
+	{
+		"id": "TIDALMusicAS.TIDAL",
+		"grupo": "Música y sonido",
+		"nombre": "TIDAL",
+		"que": "Música en línea, en alta calidad."
+	},
+	{
+		"id": "VB-Audio.Voicemeeter.Banana",
+		"grupo": "Música y sonido",
+		"nombre": "Voicemeeter Banana",
+		"que": "Mezclador de sonido virtual, para emitir o grabar varias fuentes."
+	},
+	{
+		"id": "Winamp.Winamp",
+		"grupo": "Música y sonido",
+		"nombre": "Winamp",
+		"que": "El reproductor clásico."
+	},
+	{
+		"id": "Brave.Brave",
+		"grupo": "Navegadores",
+		"nombre": "Brave",
+		"que": "Como Chrome, con bloqueo de anuncios de serie."
+	},
+	{
+		"id": "Google.Chrome",
+		"grupo": "Navegadores",
+		"nombre": "Chrome",
+		"que": "El navegador de Google."
+	},
+	{
+		"id": "Hibbiki.Chromium",
+		"grupo": "Navegadores",
+		"nombre": "Chromium",
+		"que": "La base libre de Chrome."
+	},
+	{
+		"id": "DuckDuckGo.DesktopBrowser",
+		"grupo": "Navegadores",
+		"nombre": "DuckDuckGo",
+		"que": "Navegador que bloquea rastreadores sin configurar nada."
+	},
+	{
+		"id": "Microsoft.Edge",
+		"grupo": "Navegadores",
+		"nombre": "Edge",
+		"que": "El de Microsoft, por si lo quitaste y lo necesitas."
 	},
 	{
 		"id": "Mozilla.Firefox",
@@ -24,22 +1343,10 @@
 		"que": "El mismo, con menos cambios a lo largo del año."
 	},
 	{
-		"id": "Google.Chrome",
+		"id": "Ablaze.Floorp",
 		"grupo": "Navegadores",
-		"nombre": "Chrome",
-		"que": "El navegador de Google."
-	},
-	{
-		"id": "Brave.Brave",
-		"grupo": "Navegadores",
-		"nombre": "Brave",
-		"que": "Como Chrome, con bloqueo de anuncios de serie."
-	},
-	{
-		"id": "Vivaldi.Vivaldi",
-		"grupo": "Navegadores",
-		"nombre": "Vivaldi",
-		"que": "Muy configurable, con correo incluido."
+		"nombre": "Floorp",
+		"que": "Basado en Firefox, muy configurable."
 	},
 	{
 		"id": "LibreWolf.LibreWolf",
@@ -48,10 +1355,34 @@
 		"que": "Firefox preparado para la privacidad."
 	},
 	{
-		"id": "Waterfox.Waterfox",
+		"id": "MullvadVPN.MullvadBrowser",
 		"grupo": "Navegadores",
-		"nombre": "Waterfox",
-		"que": "Firefox sin telemetría."
+		"nombre": "Mullvad Browser",
+		"que": "El de Tor, sin la red Tor, para dejar menos rastro."
+	},
+	{
+		"id": "Opera.Opera",
+		"grupo": "Navegadores",
+		"nombre": "Opera",
+		"que": "Navegador con VPN y bloqueo de anuncios incluidos."
+	},
+	{
+		"id": "Opera.OperaGX",
+		"grupo": "Navegadores",
+		"nombre": "Opera GX",
+		"que": "El mismo, pensado para jugadores."
+	},
+	{
+		"id": "MoonchildProductions.PaleMoon",
+		"grupo": "Navegadores",
+		"nombre": "Pale Moon",
+		"que": "Conserva el aspecto y los menús del Firefox antiguo."
+	},
+	{
+		"id": "Mozilla.SeaMonkey",
+		"grupo": "Navegadores",
+		"nombre": "SeaMonkey",
+		"que": "Navegador, correo y editor web en un solo programa."
 	},
 	{
 		"id": "TorProject.TorBrowser",
@@ -60,676 +1391,329 @@
 		"que": "Para navegar sin que se sepa quién eres."
 	},
 	{
-		"id": "Mozilla.Thunderbird",
-		"grupo": "Correo y mensajes",
-		"nombre": "Thunderbird",
-		"que": "Correo, calendario y contactos."
+		"id": "eloston.ungoogled-chromium",
+		"grupo": "Navegadores",
+		"nombre": "Ungoogled Chromium",
+		"que": "Como Chrome, sin nada de Google."
 	},
 	{
-		"id": "Betterbird.Betterbird",
-		"grupo": "Correo y mensajes",
-		"nombre": "Betterbird",
-		"que": "Thunderbird con mejoras y arreglos."
+		"id": "Vivaldi.Vivaldi",
+		"grupo": "Navegadores",
+		"nombre": "Vivaldi",
+		"que": "Muy configurable, con correo incluido."
 	},
 	{
-		"id": "Telegram.TelegramDesktop",
-		"grupo": "Correo y mensajes",
-		"nombre": "Telegram",
-		"que": "Mensajes y archivos grandes."
+		"id": "Waterfox.Waterfox",
+		"grupo": "Navegadores",
+		"nombre": "Waterfox",
+		"que": "Firefox sin telemetría."
 	},
 	{
-		"id": "OpenWhisperSystems.Signal",
-		"grupo": "Correo y mensajes",
-		"nombre": "Signal",
-		"que": "Mensajes cifrados."
+		"id": "Zen-Team.Zen-Browser",
+		"grupo": "Navegadores",
+		"nombre": "Zen",
+		"que": "Basado en Firefox, con las pestañas en vertical."
 	},
 	{
-		"id": "Discord.Discord",
-		"grupo": "Correo y mensajes",
-		"nombre": "Discord",
-		"que": "Voz y chat por comunidades."
-	},
-	{
-		"id": "Zoom.Zoom",
-		"grupo": "Correo y mensajes",
-		"nombre": "Zoom",
-		"que": "Videollamadas."
-	},
-	{
-		"id": "Microsoft.Teams",
-		"grupo": "Correo y mensajes",
-		"nombre": "Teams",
-		"que": "Reuniones y chat de trabajo."
-	},
-	{
-		"id": "SlackTechnologies.Slack",
-		"grupo": "Correo y mensajes",
-		"nombre": "Slack",
-		"que": "Mensajes de equipo."
-	},
-	{
-		"id": "TeamSpeakSystems.TeamSpeakClient",
-		"grupo": "Correo y mensajes",
-		"nombre": "TeamSpeak",
-		"que": "Voz para jugar en grupo."
-	},
-	{
-		"id": "Rakuten.Viber",
-		"grupo": "Correo y mensajes",
-		"nombre": "Viber",
-		"que": "Mensajes y llamadas."
-	},
-	{
-		"id": "Element.Element",
-		"grupo": "Correo y mensajes",
-		"nombre": "Element",
-		"que": "Mensajes libres sobre la red Matrix."
-	},
-	{
-		"id": "TheDocumentFoundation.LibreOffice",
-		"grupo": "Oficina y lectura",
-		"nombre": "LibreOffice",
-		"que": "Textos, hojas de cálculo y presentaciones, libre y gratis."
-	},
-	{
-		"id": "ONLYOFFICE.DesktopEditors",
-		"grupo": "Oficina y lectura",
-		"nombre": "ONLYOFFICE",
-		"que": "Oficina parecida a la de Microsoft."
-	},
-	{
-		"id": "Adobe.Acrobat.Reader.64-bit",
-		"grupo": "Oficina y lectura",
-		"nombre": "Acrobat Reader",
-		"que": "Lector de PDF de Adobe, con lectura accesible."
-	},
-	{
-		"id": "SumatraPDF.SumatraPDF",
-		"grupo": "Oficina y lectura",
-		"nombre": "SumatraPDF",
-		"que": "Lector de PDF y libros, muy ligero."
-	},
-	{
-		"id": "geeksoftwareGmbH.PDF24Creator",
-		"grupo": "Oficina y lectura",
-		"nombre": "PDF24",
-		"que": "Unir, partir, firmar y convertir PDF."
-	},
-	{
-		"id": "Cyanfish.NAPS2",
-		"grupo": "Oficina y lectura",
-		"nombre": "NAPS2",
-		"que": "Escanear y reconocer texto."
-	},
-	{
-		"id": "calibre.calibre",
-		"grupo": "Oficina y lectura",
-		"nombre": "Calibre",
-		"que": "Biblioteca y conversor de libros electrónicos."
-	},
-	{
-		"id": "Obsidian.Obsidian",
-		"grupo": "Oficina y lectura",
-		"nombre": "Obsidian",
-		"que": "Notas enlazadas en archivos de texto."
+		"id": "Evernote.Evernote",
+		"grupo": "Notas y organización",
+		"nombre": "Evernote",
+		"que": "Notas en la nube, con límites en la versión gratuita."
 	},
 	{
 		"id": "Joplin.Joplin",
-		"grupo": "Oficina y lectura",
+		"grupo": "Notas y organización",
 		"nombre": "Joplin",
 		"que": "Notas y tareas, sincronizadas y cifradas."
 	},
 	{
-		"id": "DigitalScholar.Zotero",
-		"grupo": "Oficina y lectura",
-		"nombre": "Zotero",
-		"que": "Bibliografías y citas."
+		"id": "Logseq.Logseq",
+		"grupo": "Notas y organización",
+		"nombre": "Logseq",
+		"que": "Notas enlazadas entre sí, en archivos de texto."
 	},
 	{
-		"id": "Notepad++.Notepad++",
-		"grupo": "Oficina y lectura",
-		"nombre": "Notepad++",
-		"que": "Editor de texto para todo."
+		"id": "Notion.Notion",
+		"grupo": "Notas y organización",
+		"nombre": "Notion",
+		"que": "Notas, tablas y proyectos en la nube."
 	},
 	{
-		"id": "VideoLAN.VLC",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "VLC",
-		"que": "Reproduce cualquier vídeo o sonido."
+		"id": "Obsidian.Obsidian",
+		"grupo": "Notas y organización",
+		"nombre": "Obsidian",
+		"que": "Notas enlazadas en archivos de texto."
 	},
 	{
-		"id": "PeterPawlowski.foobar2000",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "foobar2000",
-		"que": "Reproductor de música ligero y manejable con teclado."
+		"id": "pbek.QOwnNotes",
+		"grupo": "Notas y organización",
+		"nombre": "QOwnNotes",
+		"que": "Notas en Markdown, se sincroniza con Nextcloud."
 	},
 	{
-		"id": "AIMP.AIMP",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "AIMP",
-		"que": "Reproductor de música con radio."
+		"id": "Automattic.Simplenote",
+		"grupo": "Notas y organización",
+		"nombre": "Simplenote",
+		"que": "Notas de texto que se sincronizan, sin complicaciones."
 	},
 	{
-		"id": "clsid2.mpc-hc",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "MPC-HC",
-		"que": "Reproductor de vídeo sencillo."
+		"id": "Doist.Todoist",
+		"grupo": "Notas y organización",
+		"nombre": "Todoist",
+		"que": "Lista de tareas con avisos."
 	},
 	{
-		"id": "shinchiro.mpv",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "mpv",
-		"que": "Reproductor de vídeo que se maneja entero con el teclado."
+		"id": "Xournal++.Xournal++",
+		"grupo": "Notas y organización",
+		"nombre": "Xournal++",
+		"que": "Notas a mano y anotaciones en PDF."
 	},
 	{
-		"id": "CodecGuide.K-LiteCodecPack.Standard",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "K-Lite Codec Pack",
-		"que": "Códecs para que los demás programas abran más formatos."
+		"id": "Zettlr.Zettlr",
+		"grupo": "Notas y organización",
+		"nombre": "Zettlr",
+		"que": "Escribir en Markdown trabajos largos con citas."
 	},
 	{
-		"id": "Audacity.Audacity",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Audacity",
-		"que": "Grabar y editar sonido."
-	},
-	{
-		"id": "Cockos.REAPER",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "REAPER",
-		"que": "Estudio de grabación, el más accesible con el complemento OSARA."
-	},
-	{
-		"id": "Gyan.FFmpeg",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "FFmpeg",
-		"que": "Convertir sonido y vídeo desde la consola."
-	},
-	{
-		"id": "yt-dlp.yt-dlp",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "yt-dlp",
-		"que": "Bajar vídeo y sonido de Internet desde la consola."
-	},
-	{
-		"id": "HandBrake.HandBrake",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "HandBrake",
-		"que": "Convertir vídeos."
-	},
-	{
-		"id": "OBSProject.OBSStudio",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "OBS Studio",
-		"que": "Grabar la pantalla y emitir en directo."
-	},
-	{
-		"id": "Spotify.Spotify",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Spotify",
-		"que": "Música por Internet."
-	},
-	{
-		"id": "Apple.iTunes",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "iTunes",
-		"que": "Música y copias del iPhone."
-	},
-	{
-		"id": "XBMCFoundation.Kodi",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Kodi",
-		"que": "Centro multimedia para el salón."
-	},
-	{
-		"id": "GIMP.GIMP.3",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "GIMP",
-		"que": "Retoque de imágenes."
-	},
-	{
-		"id": "dotPDN.PaintDotNet",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Paint.NET",
-		"que": "Retoque de imágenes sencillo."
-	},
-	{
-		"id": "IrfanSkiljan.IrfanView",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "IrfanView",
-		"que": "Ver y convertir imágenes, ligero."
-	},
-	{
-		"id": "KDE.Krita",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Krita",
-		"que": "Dibujo y pintura."
-	},
-	{
-		"id": "BlenderFoundation.Blender",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "Blender",
-		"que": "Modelado y animación en 3D."
-	},
-	{
-		"id": "ShareX.ShareX",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "ShareX",
-		"que": "Capturas de pantalla."
-	},
-	{
-		"id": "File-New-Project.EarTrumpet",
-		"grupo": "Sonido, vídeo e imagen",
-		"nombre": "EarTrumpet",
-		"que": "El volumen de cada programa por separado."
-	},
-	{
-		"id": "7zip.7zip",
-		"grupo": "Utilidades",
-		"nombre": "7-Zip",
-		"que": "Comprimir y descomprimir casi cualquier formato."
-	},
-	{
-		"id": "M2Team.NanaZip",
-		"grupo": "Utilidades",
-		"nombre": "NanaZip",
-		"que": "7-Zip con el menú contextual de Windows 11."
-	},
-	{
-		"id": "RARLab.WinRAR",
-		"grupo": "Utilidades",
-		"nombre": "WinRAR",
-		"que": "El clásico para archivos RAR."
-	},
-	{
-		"id": "voidtools.Everything",
-		"grupo": "Utilidades",
-		"nombre": "Everything",
-		"que": "Encuentra cualquier archivo por su nombre al instante."
-	},
-	{
-		"id": "Microsoft.PowerToys",
-		"grupo": "Utilidades",
-		"nombre": "PowerToys",
-		"que": "Herramientas de Microsoft: lanzador, renombrar en grupo, cambiar teclas."
-	},
-	{
-		"id": "AntibodySoftware.WizTree",
-		"grupo": "Utilidades",
-		"nombre": "WizTree",
-		"que": "Qué ocupa el disco, en segundos."
-	},
-	{
-		"id": "JAMSoftware.TreeSize.Free",
-		"grupo": "Utilidades",
-		"nombre": "TreeSize Free",
-		"que": "Qué ocupa cada carpeta."
-	},
-	{
-		"id": "Klocman.BulkCrapUninstaller",
-		"grupo": "Utilidades",
-		"nombre": "BCUninstaller",
-		"que": "Desinstalar muchos programas de una vez y limpiar sus restos."
-	},
-	{
-		"id": "RevoUninstaller.RevoUninstaller",
-		"grupo": "Utilidades",
-		"nombre": "Revo Uninstaller",
-		"que": "Desinstalar sin dejar restos."
-	},
-	{
-		"id": "AutoHotkey.AutoHotkey",
-		"grupo": "Utilidades",
-		"nombre": "AutoHotkey",
-		"que": "Atajos y automatismos propios."
-	},
-	{
-		"id": "Ghisler.TotalCommander",
-		"grupo": "Utilidades",
-		"nombre": "Total Commander",
-		"que": "Gestor de archivos de dos paneles, muy querido por usuarios de lector de pantalla."
-	},
-	{
-		"id": "qBittorrent.qBittorrent",
-		"grupo": "Utilidades",
-		"nombre": "qBittorrent",
-		"que": "Descargas por torrent, sin anuncios."
-	},
-	{
-		"id": "LocalSend.LocalSend",
-		"grupo": "Utilidades",
-		"nombre": "LocalSend",
-		"que": "Pasar archivos entre equipos y móviles de la misma red."
-	},
-	{
-		"id": "Rufus.Rufus",
-		"grupo": "Utilidades",
-		"nombre": "Rufus",
-		"que": "Grabar imágenes en USB."
+		"id": "Synology.ActiveBackupForBusinessAgent",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Active Backup de Synology",
+		"que": "Copia del equipo entero en un NAS de Synology."
 	},
 	{
 		"id": "AOMEI.Backupper.Standard",
-		"grupo": "Utilidades",
+		"grupo": "Nube y copias de seguridad",
 		"nombre": "AOMEI Backupper",
 		"que": "Copias completas de discos y de Windows."
 	},
 	{
-		"id": "Ventoy.Ventoy",
-		"grupo": "Utilidades",
-		"nombre": "Ventoy",
-		"que": "Un USB que arranca muchas ISO distintas."
-	},
-	{
-		"id": "CrystalDewWorld.CrystalDiskInfo",
-		"grupo": "Utilidades",
-		"nombre": "CrystalDiskInfo",
-		"que": "La salud de tus discos."
-	},
-	{
-		"id": "Devolutions.UniGetUI",
-		"grupo": "Utilidades",
-		"nombre": "UniGetUI",
-		"que": "Instalar y actualizar programas con ventanas, sobre winget y otros."
-	},
-	{
-		"id": "StartIsBack.StartAllBack",
-		"grupo": "Utilidades",
-		"nombre": "StartAllBack",
-		"que": "La barra y el menú Inicio de antes, de pago con prueba."
-	},
-	{
-		"id": "Open-Shell.Open-Shell-Menu",
-		"grupo": "Utilidades",
-		"nombre": "Open-Shell",
-		"que": "El menú Inicio clásico, libre."
-	},
-	{
-		"id": "KeePassXCTeam.KeePassXC",
-		"grupo": "Nube y seguridad",
-		"nombre": "KeePassXC",
-		"que": "Contraseñas guardadas en un archivo tuyo."
-	},
-	{
-		"id": "Bitwarden.Bitwarden",
-		"grupo": "Nube y seguridad",
-		"nombre": "Bitwarden",
-		"que": "Contraseñas sincronizadas entre equipos."
-	},
-	{
-		"id": "AgileBits.1Password",
-		"grupo": "Nube y seguridad",
-		"nombre": "1Password",
-		"que": "Contraseñas, de pago."
-	},
-	{
-		"id": "Google.GoogleDrive",
-		"grupo": "Nube y seguridad",
-		"nombre": "Google Drive",
-		"que": "Los archivos de Google en el Explorador."
+		"id": "Iterate.Cyberduck",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Cyberduck",
+		"que": "Llevar archivos a servidores y nubes."
 	},
 	{
 		"id": "Dropbox.Dropbox",
-		"grupo": "Nube y seguridad",
+		"grupo": "Nube y copias de seguridad",
 		"nombre": "Dropbox",
 		"que": "Archivos sincronizados."
 	},
 	{
+		"id": "Duplicati.Duplicati",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Duplicati",
+		"que": "Copias de seguridad cifradas a la nube o a otro disco."
+	},
+	{
+		"id": "Google.GoogleDrive",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Google Drive",
+		"que": "Los archivos de Google en el Explorador."
+	},
+	{
+		"id": "Kopia.KopiaUI",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Kopia",
+		"que": "Copias de seguridad cifradas y rápidas."
+	},
+	{
+		"id": "Mega.MEGASync",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "MEGA",
+		"que": "Archivos en la nube, con 20 GB gratis."
+	},
+	{
 		"id": "Nextcloud.NextcloudDesktop",
-		"grupo": "Nube y seguridad",
+		"grupo": "Nube y copias de seguridad",
 		"nombre": "Nextcloud",
 		"que": "Tu propia nube."
 	},
 	{
+		"id": "pCloudAG.pCloudDrive",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "pCloud",
+		"que": "Archivos en la nube como si fueran un disco."
+	},
+	{
+		"id": "Proton.ProtonDrive",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Proton Drive",
+		"que": "Archivos cifrados en la nube."
+	},
+	{
+		"id": "QNAP.Qsync",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Qsync",
+		"que": "Sincronizar con un NAS de QNAP."
+	},
+	{
+		"id": "Rclone.Rclone",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "rclone",
+		"que": "Copiar y montar más de 70 nubes, por consola."
+	},
+	{
+		"id": "restic.restic",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "restic",
+		"que": "Copias de seguridad por consola."
+	},
+	{
 		"id": "Syncthing.Syncthing",
-		"grupo": "Nube y seguridad",
+		"grupo": "Nube y copias de seguridad",
 		"nombre": "Syncthing",
 		"que": "Sincronizar carpetas entre tus equipos sin pasar por nadie."
 	},
 	{
-		"id": "Malwarebytes.Malwarebytes",
-		"grupo": "Nube y seguridad",
-		"nombre": "Malwarebytes",
-		"que": "Buscar y quitar programas dañinos."
+		"id": "Synology.DriveClient",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Synology Drive",
+		"que": "Sincronizar con un NAS de Synology."
 	},
 	{
-		"id": "Proton.ProtonVPN",
-		"grupo": "Nube y seguridad",
-		"nombre": "Proton VPN",
-		"que": "Conexión privada, con versión gratuita."
+		"id": "Veeam.VeeamAgent",
+		"grupo": "Nube y copias de seguridad",
+		"nombre": "Veeam Agent",
+		"que": "Copia del equipo entero, gratis para uso personal."
 	},
 	{
-		"id": "MullvadVPN.MullvadVPN",
-		"grupo": "Nube y seguridad",
-		"nombre": "Mullvad VPN",
-		"que": "Conexión privada sin cuenta."
+		"id": "JGraph.Draw",
+		"grupo": "Oficina",
+		"nombre": "draw.io",
+		"que": "Diagramas y esquemas, sin conexión."
 	},
 	{
-		"id": "WireGuard.WireGuard",
-		"grupo": "Nube y seguridad",
-		"nombre": "WireGuard",
-		"que": "Conexión privada con tu servidor."
+		"id": "SoftMaker.FreeOffice.2024",
+		"grupo": "Oficina",
+		"nombre": "FreeOffice 2024",
+		"que": "Ligera y muy compatible con los archivos de Microsoft Office."
 	},
 	{
-		"id": "Tailscale.Tailscale",
-		"grupo": "Nube y seguridad",
-		"nombre": "Tailscale",
-		"que": "Tus equipos en una red privada, estén donde estén."
+		"id": "GnuCash.GnuCash",
+		"grupo": "Oficina",
+		"nombre": "GnuCash",
+		"que": "Cuentas personales y de pequeños negocios."
 	},
 	{
-		"id": "IDRIX.VeraCrypt",
-		"grupo": "Nube y seguridad",
-		"nombre": "VeraCrypt",
-		"que": "Discos y carpetas cifrados."
+		"id": "HomeBank.HomeBank",
+		"grupo": "Oficina",
+		"nombre": "HomeBank",
+		"que": "Cuentas de casa, más sencillo."
 	},
 	{
-		"id": "Henry++.simplewall",
-		"grupo": "Nube y seguridad",
-		"nombre": "simplewall",
-		"que": "Decidir qué programas salen a Internet."
+		"id": "TheDocumentFoundation.LibreOffice",
+		"grupo": "Oficina",
+		"nombre": "LibreOffice",
+		"que": "Textos, hojas de cálculo y presentaciones, libre y gratis."
 	},
 	{
-		"id": "AnyDesk.AnyDesk",
-		"grupo": "Asistencia remota",
-		"nombre": "AnyDesk",
-		"que": "Manejar otro equipo a distancia."
+		"id": "Microsoft.Office",
+		"grupo": "Oficina",
+		"nombre": "Microsoft 365",
+		"que": "Word, Excel, PowerPoint y los demás. Hace falta licencia."
 	},
 	{
-		"id": "TeamViewer.TeamViewer",
-		"grupo": "Asistencia remota",
-		"nombre": "TeamViewer",
-		"que": "Manejar otro equipo a distancia."
+		"id": "ONLYOFFICE.DesktopEditors",
+		"grupo": "Oficina",
+		"nombre": "ONLYOFFICE",
+		"que": "Oficina parecida a la de Microsoft."
 	},
 	{
-		"id": "Git.Git",
-		"grupo": "Programación",
-		"nombre": "Git",
-		"que": "Control de versiones."
+		"id": "Apache.OpenOffice",
+		"grupo": "Oficina",
+		"nombre": "OpenOffice",
+		"que": "Textos, hojas de cálculo y presentaciones. LibreOffice se actualiza más."
 	},
 	{
-		"id": "GitHub.cli",
-		"grupo": "Programación",
-		"nombre": "GitHub CLI",
-		"que": "GitHub desde la consola."
+		"id": "Scribus.Scribus",
+		"grupo": "Oficina",
+		"nombre": "Scribus",
+		"que": "Maquetar revistas, carteles y folletos."
 	},
 	{
-		"id": "GitHub.GitHubDesktop",
-		"grupo": "Programación",
-		"nombre": "GitHub Desktop",
-		"que": "GitHub con ventanas."
+		"id": "Kingsoft.WPSOffice",
+		"grupo": "Oficina",
+		"nombre": "WPS Office",
+		"que": "Parecida a la de Microsoft. Gratis, con anuncios."
 	},
 	{
-		"id": "Microsoft.VisualStudioCode",
-		"grupo": "Programación",
-		"nombre": "Visual Studio Code",
-		"que": "Editor de código, muy trabajado para lectores de pantalla."
+		"id": "Adobe.Acrobat.Reader.64-bit",
+		"grupo": "PDF y lectura",
+		"nombre": "Acrobat Reader",
+		"que": "Lector de PDF de Adobe, con lectura accesible."
 	},
 	{
-		"id": "VSCodium.VSCodium",
-		"grupo": "Programación",
-		"nombre": "VSCodium",
-		"que": "Visual Studio Code sin telemetría."
+		"id": "calibre.calibre",
+		"grupo": "PDF y lectura",
+		"nombre": "Calibre",
+		"que": "Biblioteca y conversor de libros electrónicos."
 	},
 	{
-		"id": "Microsoft.VisualStudio.Community",
-		"grupo": "Programación",
-		"nombre": "Visual Studio Community",
-		"que": "El entorno completo de Microsoft."
+		"id": "Foxit.FoxitReader",
+		"grupo": "PDF y lectura",
+		"nombre": "Foxit Reader",
+		"que": "Lee, comenta y firma PDF."
 	},
 	{
-		"id": "Python.Python.3.14",
-		"grupo": "Programación",
-		"nombre": "Python 3.14",
-		"que": "El lenguaje, con su instalador de paquetes."
+		"id": "Amazon.Kindle",
+		"grupo": "PDF y lectura",
+		"nombre": "Kindle",
+		"que": "Leer los libros comprados en Amazon."
 	},
 	{
-		"id": "astral-sh.uv",
-		"grupo": "Programación",
-		"nombre": "uv",
-		"que": "Entornos y paquetes de Python, muy rápido."
+		"id": "Cyanfish.NAPS2",
+		"grupo": "PDF y lectura",
+		"nombre": "NAPS2",
+		"que": "Escanear y reconocer texto."
 	},
 	{
-		"id": "OpenJS.NodeJS.LTS",
-		"grupo": "Programación",
-		"nombre": "Node.js LTS",
-		"que": "JavaScript fuera del navegador."
+		"id": "KDE.Okular",
+		"grupo": "PDF y lectura",
+		"nombre": "Okular",
+		"que": "Lector libre de PDF, EPUB y muchos otros formatos."
 	},
 	{
-		"id": "Rustlang.Rust.MSVC",
-		"grupo": "Programación",
-		"nombre": "Rust",
-		"que": "El lenguaje y su compilador."
+		"id": "TrackerSoftware.PDF-XChangeEditor",
+		"grupo": "PDF y lectura",
+		"nombre": "PDF-XChange Editor",
+		"que": "Lee, corrige y reconoce el texto de PDF escaneados."
 	},
 	{
-		"id": "GoLang.Go",
-		"grupo": "Programación",
-		"nombre": "Go",
-		"que": "El lenguaje y sus herramientas."
+		"id": "geeksoftwareGmbH.PDF24Creator",
+		"grupo": "PDF y lectura",
+		"nombre": "PDF24",
+		"que": "Unir, partir, firmar y convertir PDF."
 	},
 	{
-		"id": "Google.AndroidStudio",
-		"grupo": "Programación",
-		"nombre": "Android Studio",
-		"que": "Programar para Android."
+		"id": "PDFgear.PDFgear",
+		"grupo": "PDF y lectura",
+		"nombre": "PDFgear",
+		"que": "Editar, convertir y firmar PDF, gratis."
 	},
 	{
-		"id": "Docker.DockerDesktop",
-		"grupo": "Programación",
-		"nombre": "Docker Desktop",
-		"que": "Contenedores."
+		"id": "PDFsam.PDFsam",
+		"grupo": "PDF y lectura",
+		"nombre": "PDFsam Basic",
+		"que": "Unir, partir y girar PDF."
 	},
 	{
-		"id": "Oracle.VirtualBox",
-		"grupo": "Programación",
-		"nombre": "VirtualBox",
-		"que": "Máquinas virtuales."
+		"id": "SumatraPDF.SumatraPDF",
+		"grupo": "PDF y lectura",
+		"nombre": "SumatraPDF",
+		"que": "Lector de PDF y libros, muy ligero."
 	},
 	{
-		"id": "Microsoft.PowerShell",
-		"grupo": "Programación",
-		"nombre": "PowerShell 7",
-		"que": "La consola moderna de Microsoft."
-	},
-	{
-		"id": "Microsoft.WindowsTerminal",
-		"grupo": "Programación",
-		"nombre": "Terminal de Windows",
-		"que": "Consolas en pestañas."
-	},
-	{
-		"id": "PuTTY.PuTTY",
-		"grupo": "Programación",
-		"nombre": "PuTTY",
-		"que": "Conexiones SSH."
-	},
-	{
-		"id": "WinSCP.WinSCP",
-		"grupo": "Programación",
-		"nombre": "WinSCP",
-		"que": "Pasar archivos por SFTP y FTP."
-	},
-	{
-		"id": "Anthropic.ClaudeCode",
-		"grupo": "Programación",
-		"nombre": "Claude Code",
-		"que": "Programar con Claude desde la consola."
-	},
-	{
-		"id": "Valve.Steam",
-		"grupo": "Juegos",
-		"nombre": "Steam",
-		"que": "La tienda de Valve."
-	},
-	{
-		"id": "EpicGames.EpicGamesLauncher",
-		"grupo": "Juegos",
-		"nombre": "Epic Games",
-		"que": "La tienda de Epic, con un juego gratis cada semana."
-	},
-	{
-		"id": "GOG.Galaxy",
-		"grupo": "Juegos",
-		"nombre": "GOG Galaxy",
-		"que": "Juegos sin protección contra copia."
-	},
-	{
-		"id": "Ubisoft.Connect",
-		"grupo": "Juegos",
-		"nombre": "Ubisoft Connect",
-		"que": "Los juegos de Ubisoft."
-	},
-	{
-		"id": "ElectronicArts.EADesktop",
-		"grupo": "Juegos",
-		"nombre": "EA",
-		"que": "Los juegos de Electronic Arts."
-	},
-	{
-		"id": "Blizzard.BattleNet",
-		"grupo": "Juegos",
-		"nombre": "Battle.net",
-		"que": "Los juegos de Blizzard."
-	},
-	{
-		"id": "ItchIo.Itch",
-		"grupo": "Juegos",
-		"nombre": "itch",
-		"que": "Juegos independientes, muchos de sonido."
-	},
-	{
-		"id": "Playnite.Playnite",
-		"grupo": "Juegos",
-		"nombre": "Playnite",
-		"que": "Todos tus juegos de todas las tiendas en una lista."
-	},
-	{
-		"id": "HeroicGamesLauncher.HeroicGamesLauncher",
-		"grupo": "Juegos",
-		"nombre": "Heroic",
-		"que": "Epic, GOG y Amazon en un programa libre."
-	},
-	{
-		"id": "Microsoft.VCRedist.2015+.x64",
+		"id": "Microsoft.DotNet.DesktopRuntime.10",
 		"grupo": "Piezas que piden otros programas",
-		"nombre": "Visual C++ 2015 a 2026, 64 bits",
-		"que": "Lo necesitan casi todos los programas."
+		"nombre": ".NET 10",
+		"que": "El más nuevo con soporte largo."
 	},
 	{
-		"id": "Microsoft.VCRedist.2015+.x86",
+		"id": "Microsoft.DotNet.DesktopRuntime.6",
 		"grupo": "Piezas que piden otros programas",
-		"nombre": "Visual C++ 2015 a 2026, 32 bits",
-		"que": "Para programas de 32 bits."
-	},
-	{
-		"id": "Microsoft.VCRedist.2013.x64",
-		"grupo": "Piezas que piden otros programas",
-		"nombre": "Visual C++ 2013, 64 bits",
-		"que": "Para programas y juegos de esos años."
-	},
-	{
-		"id": "Microsoft.VCRedist.2010.x86",
-		"grupo": "Piezas que piden otros programas",
-		"nombre": "Visual C++ 2010, 32 bits",
-		"que": "Para programas y juegos antiguos."
+		"nombre": ".NET 6 de escritorio",
+		"que": "Lo piden algunos programas.",
+		"ojo": "Microsoft ya no lo corrige."
 	},
 	{
 		"id": "Microsoft.DotNet.DesktopRuntime.8",
@@ -738,10 +1722,10 @@
 		"que": "Lo piden muchos programas de Windows."
 	},
 	{
-		"id": "Microsoft.DotNet.DesktopRuntime.10",
+		"id": "Microsoft.DotNet.DesktopRuntime.9",
 		"grupo": "Piezas que piden otros programas",
-		"nombre": ".NET 10",
-		"que": "El más nuevo con soporte largo."
+		"nombre": ".NET 9 de escritorio",
+		"que": "Lo piden muchos programas actuales."
 	},
 	{
 		"id": "Microsoft.DirectX",
@@ -756,75 +1740,1116 @@
 		"que": "Para programas escritos en Java."
 	},
 	{
-		"id": "Microsoft.Sysinternals.ProcessExplorer",
-		"grupo": "Diagnóstico",
-		"nombre": "Process Explorer",
-		"que": "El administrador de tareas a fondo."
+		"id": "CreativeTechnology.OpenAL",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "OpenAL",
+		"que": "Sonido en tres dimensiones de juegos antiguos."
 	},
 	{
-		"id": "Microsoft.Sysinternals.Autoruns",
-		"grupo": "Diagnóstico",
-		"nombre": "Autoruns",
-		"que": "Todo lo que arranca con Windows."
+		"id": "Microsoft.VCRedist.2005.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2005, 32 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "Microsoft.Sysinternals.ProcessMonitor",
-		"grupo": "Diagnóstico",
-		"nombre": "Process Monitor",
-		"que": "Qué archivos y claves toca cada programa."
+		"id": "Microsoft.VCRedist.2008.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2008, 32 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "WinsiderSS.SystemInformer",
-		"grupo": "Diagnóstico",
-		"nombre": "System Informer",
-		"que": "Procesos, servicios y red."
+		"id": "Microsoft.VCRedist.2008.x64",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2008, 64 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "REALiX.HWiNFO",
-		"grupo": "Diagnóstico",
-		"nombre": "HWiNFO",
-		"que": "Temperaturas y datos de cada pieza."
+		"id": "Microsoft.VCRedist.2010.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2010, 32 bits",
+		"que": "Para programas y juegos antiguos."
 	},
 	{
-		"id": "CPUID.CPU-Z",
-		"grupo": "Diagnóstico",
-		"nombre": "CPU-Z",
-		"que": "Procesador, placa y memoria."
+		"id": "Microsoft.VCRedist.2010.x64",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2010, 64 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "TechPowerUp.GPU-Z",
-		"grupo": "Diagnóstico",
-		"nombre": "GPU-Z",
-		"que": "La tarjeta gráfica."
+		"id": "Microsoft.VCRedist.2012.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2012, 32 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "Guru3D.Afterburner",
-		"grupo": "Diagnóstico",
-		"nombre": "MSI Afterburner",
-		"que": "Ajustar la tarjeta gráfica."
+		"id": "Microsoft.VCRedist.2012.x64",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2012, 64 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "Wagnardsoft.DisplayDriverUninstaller",
-		"grupo": "Diagnóstico",
-		"nombre": "DDU",
-		"que": "Quitar del todo los controladores de la gráfica."
+		"id": "Microsoft.VCRedist.2013.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2013, 32 bits",
+		"que": "Lo piden programas y juegos de esos años."
 	},
 	{
-		"id": "GlennDelahoy.SnappyDriverInstallerOrigin",
-		"grupo": "Diagnóstico",
-		"nombre": "Snappy Driver Installer Origin",
-		"que": "Buscar e instalar controladores."
+		"id": "Microsoft.VCRedist.2013.x64",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2013, 64 bits",
+		"que": "Para programas y juegos de esos años."
+	},
+	{
+		"id": "Microsoft.VCRedist.2015+.x86",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2015 a 2026, 32 bits",
+		"que": "Para programas de 32 bits."
+	},
+	{
+		"id": "Microsoft.VCRedist.2015+.x64",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "Visual C++ 2015 a 2026, 64 bits",
+		"que": "Lo necesitan casi todos los programas."
+	},
+	{
+		"id": "Microsoft.EdgeWebView2Runtime",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "WebView2",
+		"que": "La pieza web que usan muchos programas. Windows 11 ya la trae."
+	},
+	{
+		"id": "Microsoft.XNARedist",
+		"grupo": "Piezas que piden otros programas",
+		"nombre": "XNA 4",
+		"que": "Lo piden juegos independientes de hace unos años."
+	},
+	{
+		"id": "Google.AndroidStudio",
+		"grupo": "Programación",
+		"nombre": "Android Studio",
+		"que": "Programar para Android."
+	},
+	{
+		"id": "ArduinoSA.IDE.stable",
+		"grupo": "Programación",
+		"nombre": "Arduino IDE",
+		"que": "Programar placas Arduino."
+	},
+	{
+		"id": "Amazon.AWSCLI",
+		"grupo": "Programación",
+		"nombre": "AWS CLI",
+		"que": "Manejar los servicios de Amazon por consola."
+	},
+	{
+		"id": "Microsoft.AzureCLI",
+		"grupo": "Programación",
+		"nombre": "Azure CLI",
+		"que": "Manejar los servicios de Azure por consola."
+	},
+	{
+		"id": "Bruno.Bruno",
+		"grupo": "Programación",
+		"nombre": "Bruno",
+		"que": "Probar servicios web, sin nube."
+	},
+	{
+		"id": "Oven-sh.Bun",
+		"grupo": "Programación",
+		"nombre": "Bun",
+		"que": "JavaScript y TypeScript, muy rápido."
+	},
+	{
+		"id": "Kitware.CMake",
+		"grupo": "Programación",
+		"nombre": "CMake",
+		"que": "Preparar la compilación de proyectos en C y C++."
+	},
+	{
+		"id": "cURL.cURL",
+		"grupo": "Programación",
+		"nombre": "cURL",
+		"que": "Descargar y enviar datos por consola."
+	},
+	{
+		"id": "Anysphere.Cursor",
+		"grupo": "Programación",
+		"nombre": "Cursor",
+		"que": "Editor basado en Visual Studio Code, con inteligencia artificial."
+	},
+	{
+		"id": "DBBrowserForSQLite.DBBrowserForSQLite",
+		"grupo": "Programación",
+		"nombre": "DB Browser for SQLite",
+		"que": "Ver y cambiar bases de datos SQLite."
+	},
+	{
+		"id": "DBeaver.DBeaver.Community",
+		"grupo": "Programación",
+		"nombre": "DBeaver",
+		"que": "Consultar casi cualquier base de datos."
+	},
+	{
+		"id": "DenoLand.Deno",
+		"grupo": "Programación",
+		"nombre": "Deno",
+		"que": "JavaScript y TypeScript, seguro de serie."
+	},
+	{
+		"id": "Docker.DockerDesktop",
+		"grupo": "Programación",
+		"nombre": "Docker Desktop",
+		"que": "Contenedores."
+	},
+	{
+		"id": "GNU.Emacs",
+		"grupo": "Programación",
+		"nombre": "Emacs",
+		"que": "Editor muy ampliable. Con Emacspeak, también hablado."
+	},
+	{
+		"id": "sharkdp.fd",
+		"grupo": "Programación",
+		"nombre": "fd",
+		"que": "Buscar archivos por consola."
+	},
+	{
+		"id": "junegunn.fzf",
+		"grupo": "Programación",
+		"nombre": "fzf",
+		"que": "Elegir de una lista escribiendo."
+	},
+	{
+		"id": "Git.Git",
+		"grupo": "Programación",
+		"nombre": "Git",
+		"que": "Control de versiones."
+	},
+	{
+		"id": "GitExtensionsTeam.GitExtensions",
+		"grupo": "Programación",
+		"nombre": "Git Extensions",
+		"que": "Git con ventanas, integrado en el Explorador."
+	},
+	{
+		"id": "GitHub.cli",
+		"grupo": "Programación",
+		"nombre": "GitHub CLI",
+		"que": "GitHub desde la consola."
+	},
+	{
+		"id": "GitHub.GitHubDesktop",
+		"grupo": "Programación",
+		"nombre": "GitHub Desktop",
+		"que": "GitHub con ventanas."
+	},
+	{
+		"id": "Axosoft.GitKraken",
+		"grupo": "Programación",
+		"nombre": "GitKraken",
+		"que": "Git con ventanas, de pago para uso profesional."
+	},
+	{
+		"id": "GoLang.Go",
+		"grupo": "Programación",
+		"nombre": "Go",
+		"que": "El lenguaje y sus herramientas."
+	},
+	{
+		"id": "GodotEngine.GodotEngine",
+		"grupo": "Programación",
+		"nombre": "Godot",
+		"que": "Motor de juegos libre."
+	},
+	{
+		"id": "Google.CloudSDK",
+		"grupo": "Programación",
+		"nombre": "Google Cloud CLI",
+		"que": "Manejar los servicios de Google por consola."
+	},
+	{
+		"id": "HeidiSQL.HeidiSQL",
+		"grupo": "Programación",
+		"nombre": "HeidiSQL",
+		"que": "Administrar MariaDB, MySQL y otras."
+	},
+	{
+		"id": "JRSoftware.InnoSetup",
+		"grupo": "Programación",
+		"nombre": "Inno Setup",
+		"que": "Crear instaladores."
+	},
+	{
+		"id": "Insomnia.Insomnia",
+		"grupo": "Programación",
+		"nombre": "Insomnia",
+		"que": "Probar servicios web."
+	},
+	{
+		"id": "JetBrains.IntelliJIDEA.Community",
+		"grupo": "Programación",
+		"nombre": "IntelliJ IDEA",
+		"que": "Entorno para Java y Kotlin."
+	},
+	{
+		"id": "EclipseAdoptium.Temurin.21.JDK",
+		"grupo": "Programación",
+		"nombre": "Java 21 para programar",
+		"que": "El Java libre de Eclipse, versión con soporte largo."
+	},
+	{
+		"id": "EclipseAdoptium.Temurin.25.JDK",
+		"grupo": "Programación",
+		"nombre": "Java 25 para programar",
+		"que": "El Java libre de Eclipse, versión con soporte largo."
+	},
+	{
+		"id": "JetBrains.Toolbox",
+		"grupo": "Programación",
+		"nombre": "JetBrains Toolbox",
+		"que": "Instala y actualiza los entornos de JetBrains."
+	},
+	{
+		"id": "jqlang.jq",
+		"grupo": "Programación",
+		"nombre": "jq",
+		"que": "Trabajar con JSON en la consola."
+	},
+	{
+		"id": "KDE.Kate",
+		"grupo": "Programación",
+		"nombre": "Kate",
+		"que": "Editor de texto con resaltado de código."
+	},
+	{
+		"id": "Kubernetes.kubectl",
+		"grupo": "Programación",
+		"nombre": "kubectl",
+		"que": "Manejar clústeres de Kubernetes."
+	},
+	{
+		"id": "JesseDuffield.lazygit",
+		"grupo": "Programación",
+		"nombre": "lazygit",
+		"que": "Git en la consola, con menús."
+	},
+	{
+		"id": "LLVM.LLVM",
+		"grupo": "Programación",
+		"nombre": "LLVM y Clang",
+		"que": "Compiladores de C y C++."
+	},
+	{
+		"id": "DEVCOM.Lua",
+		"grupo": "Programación",
+		"nombre": "Lua",
+		"que": "Lenguaje pequeño para ampliar otros programas."
+	},
+	{
+		"id": "MariaDB.Server",
+		"grupo": "Programación",
+		"nombre": "MariaDB",
+		"que": "Servidor de bases de datos."
+	},
+	{
+		"id": "Anaconda.Miniconda3",
+		"grupo": "Programación",
+		"nombre": "Miniconda",
+		"que": "Python con entornos para ciencia de datos."
+	},
+	{
+		"id": "MongoDB.Compass.Full",
+		"grupo": "Programación",
+		"nombre": "MongoDB Compass",
+		"que": "Administrar MongoDB."
+	},
+	{
+		"id": "MSYS2.MSYS2",
+		"grupo": "Programación",
+		"nombre": "MSYS2",
+		"que": "Herramientas de Unix y compilador GCC."
+	},
+	{
+		"id": "GNU.Nano",
+		"grupo": "Programación",
+		"nombre": "nano",
+		"que": "Editor en consola muy sencillo."
+	},
+	{
+		"id": "Neovim.Neovim",
+		"grupo": "Programación",
+		"nombre": "Neovim",
+		"que": "Editor en consola."
+	},
+	{
+		"id": "OpenJS.NodeJS.LTS",
+		"grupo": "Programación",
+		"nombre": "Node.js LTS",
+		"que": "JavaScript fuera del navegador."
+	},
+	{
+		"id": "OpenJS.NodeJS",
+		"grupo": "Programación",
+		"nombre": "Node.js, última versión",
+		"que": "La más nueva, con menos tiempo de soporte."
+	},
+	{
+		"id": "Notepad++.Notepad++",
+		"grupo": "Programación",
+		"nombre": "Notepad++",
+		"que": "Editor de texto para todo."
+	},
+	{
+		"id": "Rizonesoft.Notepad3",
+		"grupo": "Programación",
+		"nombre": "Notepad3",
+		"que": "Un Bloc de notas con resaltado de código."
+	},
+	{
+		"id": "NSIS.NSIS",
+		"grupo": "Programación",
+		"nombre": "NSIS",
+		"que": "Crear instaladores."
+	},
+	{
+		"id": "Microsoft.NuGet",
+		"grupo": "Programación",
+		"nombre": "NuGet",
+		"que": "Paquetes de .NET."
+	},
+	{
+		"id": "CoreyButler.NVMforWindows",
+		"grupo": "Programación",
+		"nombre": "NVM para Windows",
+		"que": "Tener varias versiones de Node.js."
+	},
+	{
+		"id": "JanDeDobbeleer.OhMyPosh",
+		"grupo": "Programación",
+		"nombre": "Oh My Posh",
+		"que": "Personalizar la línea de la consola."
+	},
+	{
+		"id": "PostgreSQL.pgAdmin",
+		"grupo": "Programación",
+		"nombre": "pgAdmin",
+		"que": "Administrar PostgreSQL."
+	},
+	{
+		"id": "PHP.PHP.8.4",
+		"grupo": "Programación",
+		"nombre": "PHP 8.4",
+		"que": "El lenguaje, sin servidor."
+	},
+	{
+		"id": "pnpm.pnpm",
+		"grupo": "Programación",
+		"nombre": "pnpm",
+		"que": "Paquetes de JavaScript, más rápido que npm."
+	},
+	{
+		"id": "RedHat.Podman",
+		"grupo": "Programación",
+		"nombre": "Podman",
+		"que": "Contenedores sin Docker."
+	},
+	{
+		"id": "RedHat.Podman-Desktop",
+		"grupo": "Programación",
+		"nombre": "Podman Desktop",
+		"que": "Contenedores sin Docker, con ventana."
+	},
+	{
+		"id": "PostgreSQL.PostgreSQL.18",
+		"grupo": "Programación",
+		"nombre": "PostgreSQL 18",
+		"que": "Servidor de bases de datos."
+	},
+	{
+		"id": "Postman.Postman",
+		"grupo": "Programación",
+		"nombre": "Postman",
+		"que": "Probar servicios web."
+	},
+	{
+		"id": "Microsoft.PowerShell",
+		"grupo": "Programación",
+		"nombre": "PowerShell 7",
+		"que": "La consola moderna de Microsoft."
+	},
+	{
+		"id": "JetBrains.PyCharm.Community",
+		"grupo": "Programación",
+		"nombre": "PyCharm",
+		"que": "Entorno para Python."
+	},
+	{
+		"id": "Python.Python.3.13",
+		"grupo": "Programación",
+		"nombre": "Python 3.13",
+		"que": "La versión anterior, por si un programa la pide."
+	},
+	{
+		"id": "Python.Python.3.14",
+		"grupo": "Programación",
+		"nombre": "Python 3.14",
+		"que": "El lenguaje, con su instalador de paquetes."
+	},
+	{
+		"id": "Python.Python.3.15",
+		"grupo": "Programación",
+		"nombre": "Python 3.15",
+		"que": "La versión más nueva."
+	},
+	{
+		"id": "SoftwareFreedomConservancy.QEMU",
+		"grupo": "Programación",
+		"nombre": "QEMU",
+		"que": "Emular equipos completos."
+	},
+	{
+		"id": "BurntSushi.ripgrep.MSVC",
+		"grupo": "Programación",
+		"nombre": "ripgrep",
+		"que": "Buscar texto en miles de archivos."
+	},
+	{
+		"id": "RubyInstallerTeam.RubyWithDevKit.3.4",
+		"grupo": "Programación",
+		"nombre": "Ruby 3.4",
+		"que": "Con lo necesario para compilar sus extensiones."
+	},
+	{
+		"id": "Rustlang.Rust.MSVC",
+		"grupo": "Programación",
+		"nombre": "Rust",
+		"que": "El lenguaje y su compilador."
+	},
+	{
+		"id": "Microsoft.DotNet.SDK.10",
+		"grupo": "Programación",
+		"nombre": "SDK de .NET 10",
+		"que": "Para programar en C# y otros lenguajes."
+	},
+	{
+		"id": "Atlassian.Sourcetree",
+		"grupo": "Programación",
+		"nombre": "Sourcetree",
+		"que": "Git con ventanas."
+	},
+	{
+		"id": "Starship.Starship",
+		"grupo": "Programación",
+		"nombre": "Starship",
+		"que": "Personalizar la línea de la consola."
+	},
+	{
+		"id": "SublimeHQ.SublimeText.4",
+		"grupo": "Programación",
+		"nombre": "Sublime Text 4",
+		"que": "Editor de texto rápido, de pago con prueba sin límite."
+	},
+	{
+		"id": "Microsoft.Sysinternals.Suite",
+		"grupo": "Programación",
+		"nombre": "Sysinternals Suite",
+		"que": "Todas las herramientas de diagnóstico de Sysinternals."
+	},
+	{
+		"id": "Microsoft.WindowsTerminal",
+		"grupo": "Programación",
+		"nombre": "Terminal de Windows",
+		"que": "Consolas en pestañas."
+	},
+	{
+		"id": "Hashicorp.Terraform",
+		"grupo": "Programación",
+		"nombre": "Terraform",
+		"que": "Describir servidores en archivos."
+	},
+	{
+		"id": "TortoiseGit.TortoiseGit",
+		"grupo": "Programación",
+		"nombre": "TortoiseGit",
+		"que": "Git desde el menú contextual, cómodo con lector de pantalla."
+	},
+	{
+		"id": "TortoiseSVN.TortoiseSVN",
+		"grupo": "Programación",
+		"nombre": "TortoiseSVN",
+		"que": "Subversion desde el menú contextual."
+	},
+	{
+		"id": "Unity.UnityHub",
+		"grupo": "Programación",
+		"nombre": "Unity Hub",
+		"que": "Instalar el motor de juegos Unity."
+	},
+	{
+		"id": "astral-sh.uv",
+		"grupo": "Programación",
+		"nombre": "uv",
+		"que": "Entornos y paquetes de Python, muy rápido."
+	},
+	{
+		"id": "vim.vim",
+		"grupo": "Programación",
+		"nombre": "Vim",
+		"que": "Editor en consola."
+	},
+	{
+		"id": "Oracle.VirtualBox",
+		"grupo": "Programación",
+		"nombre": "VirtualBox",
+		"que": "Máquinas virtuales."
+	},
+	{
+		"id": "Microsoft.VisualStudioCode",
+		"grupo": "Programación",
+		"nombre": "Visual Studio Code",
+		"que": "Editor de código, muy trabajado para lectores de pantalla."
+	},
+	{
+		"id": "Microsoft.VisualStudio.Community",
+		"grupo": "Programación",
+		"nombre": "Visual Studio Community",
+		"que": "El entorno completo de Microsoft."
+	},
+	{
+		"id": "VSCodium.VSCodium",
+		"grupo": "Programación",
+		"nombre": "VSCodium",
+		"que": "Visual Studio Code sin telemetría."
+	},
+	{
+		"id": "JernejSimoncic.Wget",
+		"grupo": "Programación",
+		"nombre": "Wget",
+		"que": "Descargar webs por consola."
+	},
+	{
+		"id": "ApacheFriends.Xampp.8.2",
+		"grupo": "Programación",
+		"nombre": "XAMPP",
+		"que": "Apache, MariaDB y PHP para hacer webs en tu equipo."
+	},
+	{
+		"id": "ZedIndustries.Zed",
+		"grupo": "Programación",
+		"nombre": "Zed",
+		"que": "Editor rápido, con inteligencia artificial."
+	},
+	{
+		"id": "Famatech.AdvancedIPScanner",
+		"grupo": "Redes y VPN",
+		"nombre": "Advanced IP Scanner",
+		"que": "Ver qué hay conectado a tu red."
+	},
+	{
+		"id": "angryziber.AngryIPScanner",
+		"grupo": "Redes y VPN",
+		"nombre": "Angry IP Scanner",
+		"que": "Qué equipos hay en la red."
+	},
+	{
+		"id": "Cloudflare.Warp",
+		"grupo": "Redes y VPN",
+		"nombre": "Cloudflare WARP",
+		"que": "Cifra tu conexión, gratis."
+	},
+	{
+		"id": "ExpressVPN.ExpressVPN",
+		"grupo": "Redes y VPN",
+		"nombre": "ExpressVPN",
+		"que": "VPN de pago.",
+		"ojo": "Su instalador abre una ventana y puede hacerte alguna pregunta."
+	},
+	{
+		"id": "MullvadVPN.MullvadVPN",
+		"grupo": "Redes y VPN",
+		"nombre": "Mullvad VPN",
+		"que": "Conexión privada sin cuenta."
+	},
+	{
+		"id": "Netbird.Netbird",
+		"grupo": "Redes y VPN",
+		"nombre": "NetBird",
+		"que": "Unir equipos lejanos, libre."
+	},
+	{
+		"id": "Insecure.Nmap",
+		"grupo": "Redes y VPN",
+		"nombre": "Nmap",
+		"que": "Explorar los equipos y puertos de tu red."
+	},
+	{
+		"id": "NordSecurity.NordVPN",
+		"grupo": "Redes y VPN",
+		"nombre": "NordVPN",
+		"que": "VPN de pago."
+	},
+	{
+		"id": "OpenVPNTechnologies.OpenVPN",
+		"grupo": "Redes y VPN",
+		"nombre": "OpenVPN",
+		"que": "Conectarse a una VPN propia o de empresa."
+	},
+	{
+		"id": "OpenVPNTechnologies.OpenVPNConnect",
+		"grupo": "Redes y VPN",
+		"nombre": "OpenVPN Connect",
+		"que": "Lo mismo, con una ventana más sencilla."
+	},
+	{
+		"id": "Proton.ProtonVPN",
+		"grupo": "Redes y VPN",
+		"nombre": "Proton VPN",
+		"que": "Conexión privada, con versión gratuita."
+	},
+	{
+		"id": "Ookla.Speedtest.Desktop",
+		"grupo": "Redes y VPN",
+		"nombre": "Speedtest",
+		"que": "Medir la velocidad de Internet."
+	},
+	{
+		"id": "Ookla.Speedtest.CLI",
+		"grupo": "Redes y VPN",
+		"nombre": "Speedtest por consola",
+		"que": "Medir la velocidad de Internet, con el resultado en texto."
+	},
+	{
+		"id": "Surfshark.Surfshark",
+		"grupo": "Redes y VPN",
+		"nombre": "Surfshark",
+		"que": "VPN de pago."
+	},
+	{
+		"id": "Tailscale.Tailscale",
+		"grupo": "Redes y VPN",
+		"nombre": "Tailscale",
+		"que": "Tus equipos en una red privada, estén donde estén."
+	},
+	{
+		"id": "Microsoft.Sysinternals.TCPView",
+		"grupo": "Redes y VPN",
+		"nombre": "TCPView",
+		"que": "Qué conexiones tiene abiertas cada programa."
+	},
+	{
+		"id": "Windscribe.Windscribe",
+		"grupo": "Redes y VPN",
+		"nombre": "Windscribe",
+		"que": "VPN con versión gratuita."
+	},
+	{
+		"id": "WireGuard.WireGuard",
+		"grupo": "Redes y VPN",
+		"nombre": "WireGuard",
+		"que": "Conexión privada con tu servidor."
 	},
 	{
 		"id": "WiresharkFoundation.Wireshark",
-		"grupo": "Diagnóstico",
+		"grupo": "Redes y VPN",
 		"nombre": "Wireshark",
 		"que": "Ver lo que pasa por la red."
 	},
 	{
-		"id": "angryziber.AngryIPScanner",
-		"grupo": "Diagnóstico",
-		"nombre": "Angry IP Scanner",
-		"que": "Qué equipos hay en la red."
+		"id": "ZeroTier.ZeroTierOne",
+		"grupo": "Redes y VPN",
+		"nombre": "ZeroTier",
+		"que": "Unir equipos lejanos como si estuvieran en la misma red."
+	},
+	{
+		"id": "AgileBits.1Password",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "1Password",
+		"que": "Contraseñas, de pago."
+	},
+	{
+		"id": "Malwarebytes.AdwCleaner",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "AdwCleaner",
+		"que": "Quitar publicidad y barras que se han colado."
+	},
+	{
+		"id": "Bitdefender.Bitdefender",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Bitdefender",
+		"que": "Antivirus, con versión gratuita.",
+		"ojo": "Su instalador abre una ventana y puede hacerte alguna pregunta."
+	},
+	{
+		"id": "Bitwarden.Bitwarden",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Bitwarden",
+		"que": "Contraseñas sincronizadas entre equipos."
+	},
+	{
+		"id": "BleachBit.BleachBit",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "BleachBit",
+		"que": "Borrar rastros y archivos temporales."
+	},
+	{
+		"id": "Cryptomator.Cryptomator",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Cryptomator",
+		"que": "Cifrar lo que guardas en la nube."
+	},
+	{
+		"id": "ente-io.auth-desktop",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Ente Auth",
+		"que": "Códigos de verificación en dos pasos, libre."
+	},
+	{
+		"id": "ESET.Nod32",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "ESET NOD32",
+		"que": "Antivirus de pago."
+	},
+	{
+		"id": "GnuPG.Gpg4win",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Gpg4win",
+		"que": "Cifrar y firmar correos y archivos."
+	},
+	{
+		"id": "DominikReichl.KeePass",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "KeePass",
+		"que": "Contraseñas en un archivo tuyo, muy usado con lector de pantalla."
+	},
+	{
+		"id": "KeePassXCTeam.KeePassXC",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "KeePassXC",
+		"que": "Contraseñas guardadas en un archivo tuyo."
+	},
+	{
+		"id": "Malwarebytes.Malwarebytes",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Malwarebytes",
+		"que": "Buscar y quitar programas dañinos."
+	},
+	{
+		"id": "OO-Software.ShutUp10",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "O&O ShutUp10++",
+		"que": "Ajustes de privacidad de Windows."
+	},
+	{
+		"id": "Safing.Portmaster",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Portmaster",
+		"que": "Ver y cortar las conexiones de cada programa."
+	},
+	{
+		"id": "Proton.ProtonAuthenticator",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Proton Authenticator",
+		"que": "Códigos de verificación en dos pasos."
+	},
+	{
+		"id": "Proton.ProtonPass",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "Proton Pass",
+		"que": "Contraseñas cifradas en la nube."
+	},
+	{
+		"id": "Henry++.simplewall",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "simplewall",
+		"que": "Decidir qué programas salen a Internet."
+	},
+	{
+		"id": "IDRIX.VeraCrypt",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "VeraCrypt",
+		"que": "Discos y carpetas cifrados."
+	},
+	{
+		"id": "Yubico.YubikeyManager",
+		"grupo": "Seguridad y contraseñas",
+		"nombre": "YubiKey Manager",
+		"que": "Configurar llaves de seguridad YubiKey."
+	},
+	{
+		"id": "AutoHotkey.AutoHotkey",
+		"grupo": "Utilidades",
+		"nombre": "AutoHotkey",
+		"que": "Atajos y automatismos propios."
+	},
+	{
+		"id": "Klocman.BulkCrapUninstaller",
+		"grupo": "Utilidades",
+		"nombre": "BCUninstaller",
+		"que": "Desinstalar muchos programas de una vez y limpiar sus restos."
+	},
+	{
+		"id": "Ditto.Ditto",
+		"grupo": "Utilidades",
+		"nombre": "Ditto",
+		"que": "Historial del portapapeles con búsqueda."
+	},
+	{
+		"id": "SomePythonThings.ElevenClock",
+		"grupo": "Utilidades",
+		"nombre": "ElevenClock",
+		"que": "Reloj en las barras de todos los monitores."
+	},
+	{
+		"id": "Espanso.Espanso",
+		"grupo": "Utilidades",
+		"nombre": "Espanso",
+		"que": "Escribe textos largos a partir de abreviaturas."
+	},
+	{
+		"id": "valinet.ExplorerPatcher",
+		"grupo": "Utilidades",
+		"nombre": "ExplorerPatcher",
+		"que": "Barra de tareas y menú Inicio como los de Windows 10.",
+		"ojo": "Una actualización de Windows puede dejar la barra de tareas sin funcionar hasta que se actualice."
+	},
+	{
+		"id": "flux.flux",
+		"grupo": "Utilidades",
+		"nombre": "f.lux",
+		"que": "Colores más cálidos por la noche."
+	},
+	{
+		"id": "Flow-Launcher.Flow-Launcher",
+		"grupo": "Utilidades",
+		"nombre": "Flow Launcher",
+		"que": "Abrir programas y archivos escribiendo su nombre."
+	},
+	{
+		"id": "gerardog.gsudo",
+		"grupo": "Utilidades",
+		"nombre": "gsudo",
+		"que": "Pedir permisos de administrador desde la consola."
+	},
+	{
+		"id": "rcmaehl.MSEdgeRedirect",
+		"grupo": "Utilidades",
+		"nombre": "MSEdgeRedirect",
+		"que": "Los enlaces de Windows se abren en tu navegador y no en Edge."
+	},
+	{
+		"id": "Nilesoft.Shell",
+		"grupo": "Utilidades",
+		"nombre": "Nilesoft Shell",
+		"que": "Cambiar a tu gusto el menú contextual."
+	},
+	{
+		"id": "Microsoft.OneDrive",
+		"grupo": "Utilidades",
+		"nombre": "OneDrive",
+		"que": "La nube de Microsoft, por si la quitaste y la necesitas."
+	},
+	{
+		"id": "Open-Shell.Open-Shell-Menu",
+		"grupo": "Utilidades",
+		"nombre": "Open-Shell",
+		"que": "El menú Inicio clásico, libre."
+	},
+	{
+		"id": "Fleex255.PolicyPlus",
+		"grupo": "Utilidades",
+		"nombre": "Policy Plus",
+		"que": "El editor de directivas, también en Windows Home."
+	},
+	{
+		"id": "Microsoft.PowerToys",
+		"grupo": "Utilidades",
+		"nombre": "PowerToys",
+		"que": "Herramientas de Microsoft: lanzador, renombrar en grupo, cambiar teclas."
+	},
+	{
+		"id": "BitSum.ProcessLasso",
+		"grupo": "Utilidades",
+		"nombre": "Process Lasso",
+		"que": "Repartir el procesador entre programas."
+	},
+	{
+		"id": "QL-Win.QuickLook",
+		"grupo": "Utilidades",
+		"nombre": "QuickLook",
+		"que": "Ver un archivo pulsando Espacio, sin abrirlo."
+	},
+	{
+		"id": "Rainmeter.Rainmeter",
+		"grupo": "Utilidades",
+		"nombre": "Rainmeter",
+		"que": "Paneles con información en el escritorio."
+	},
+	{
+		"id": "RevoUninstaller.RevoUninstaller",
+		"grupo": "Utilidades",
+		"nombre": "Revo Uninstaller",
+		"que": "Desinstalar sin dejar restos."
+	},
+	{
+		"id": "StartIsBack.StartAllBack",
+		"grupo": "Utilidades",
+		"nombre": "StartAllBack",
+		"que": "La barra y el menú Inicio de antes, de pago con prueba."
+	},
+	{
+		"id": "CharlesMilette.TranslucentTB",
+		"grupo": "Utilidades",
+		"nombre": "TranslucentTB",
+		"que": "Barra de tareas transparente."
+	},
+	{
+		"id": "Devolutions.UniGetUI",
+		"grupo": "Utilidades",
+		"nombre": "UniGetUI",
+		"que": "Instalar y actualizar programas con ventanas, sobre winget y otros."
+	},
+	{
+		"id": "RamenSoftware.Windhawk",
+		"grupo": "Utilidades",
+		"nombre": "Windhawk",
+		"que": "Pequeños cambios para Windows y sus programas."
+	},
+	{
+		"id": "Microsoft.WindowsApp",
+		"grupo": "Utilidades",
+		"nombre": "Windows App",
+		"que": "El Escritorio remoto nuevo de Microsoft."
+	},
+	{
+		"id": "Gyan.FFmpeg",
+		"grupo": "Vídeo",
+		"nombre": "FFmpeg",
+		"que": "Convertir sonido y vídeo desde la consola."
+	},
+	{
+		"id": "HandBrake.HandBrake",
+		"grupo": "Vídeo",
+		"nombre": "HandBrake",
+		"que": "Convertir vídeos."
+	},
+	{
+		"id": "Jellyfin.JellyfinMediaPlayer",
+		"grupo": "Vídeo",
+		"nombre": "Jellyfin Media Player",
+		"que": "Ver lo que tengas en tu servidor Jellyfin."
+	},
+	{
+		"id": "CodecGuide.K-LiteCodecPack.Standard",
+		"grupo": "Vídeo",
+		"nombre": "K-Lite Codec Pack",
+		"que": "Códecs para que los demás programas abran más formatos."
+	},
+	{
+		"id": "KDE.Kdenlive",
+		"grupo": "Vídeo",
+		"nombre": "Kdenlive",
+		"que": "Editor de vídeo libre, más completo."
+	},
+	{
+		"id": "XBMCFoundation.Kodi",
+		"grupo": "Vídeo",
+		"nombre": "Kodi",
+		"que": "Centro multimedia para el salón."
+	},
+	{
+		"id": "GuinpinSoft.MakeMKV",
+		"grupo": "Vídeo",
+		"nombre": "MakeMKV",
+		"que": "Pasar discos DVD y Blu-ray a un archivo."
+	},
+	{
+		"id": "MediaArea.MediaInfo.GUI",
+		"grupo": "Vídeo",
+		"nombre": "MediaInfo",
+		"que": "Todos los datos técnicos de un vídeo o un audio."
+	},
+	{
+		"id": "MoritzBunkus.MKVToolNix",
+		"grupo": "Vídeo",
+		"nombre": "MKVToolNix",
+		"que": "Quitar, añadir y unir pistas de vídeo, audio y subtítulos."
+	},
+	{
+		"id": "clsid2.mpc-hc",
+		"grupo": "Vídeo",
+		"nombre": "MPC-HC",
+		"que": "Reproductor de vídeo sencillo."
+	},
+	{
+		"id": "shinchiro.mpv",
+		"grupo": "Vídeo",
+		"nombre": "mpv",
+		"que": "Reproductor de vídeo que se maneja entero con el teclado."
+	},
+	{
+		"id": "OBSProject.OBSStudio",
+		"grupo": "Vídeo",
+		"nombre": "OBS Studio",
+		"que": "Grabar la pantalla y emitir en directo."
+	},
+	{
+		"id": "OpenShot.OpenShot",
+		"grupo": "Vídeo",
+		"nombre": "OpenShot",
+		"que": "Editor de vídeo libre y sencillo."
+	},
+	{
+		"id": "Plex.Plex",
+		"grupo": "Vídeo",
+		"nombre": "Plex",
+		"que": "Ver lo que tengas en tu servidor Plex."
+	},
+	{
+		"id": "Jellyfin.Server",
+		"grupo": "Vídeo",
+		"nombre": "Servidor Jellyfin",
+		"que": "Lo mismo que Plex, libre y sin cuenta."
+	},
+	{
+		"id": "Plex.PlexMediaServer",
+		"grupo": "Vídeo",
+		"nombre": "Servidor Plex",
+		"que": "Compartir tus películas y tu música con los aparatos de casa."
+	},
+	{
+		"id": "Meltytech.Shotcut",
+		"grupo": "Vídeo",
+		"nombre": "Shotcut",
+		"que": "Editor de vídeo libre."
+	},
+	{
+		"id": "Elgato.StreamDeck",
+		"grupo": "Vídeo",
+		"nombre": "Stream Deck",
+		"que": "El programa del teclado de botones de Elgato."
+	},
+	{
+		"id": "Streamlabs.Streamlabs",
+		"grupo": "Vídeo",
+		"nombre": "Streamlabs",
+		"que": "Emitir en directo, basado en OBS."
+	},
+	{
+		"id": "Stremio.Stremio",
+		"grupo": "Vídeo",
+		"nombre": "Stremio",
+		"que": "Reunir series y películas de varios servicios."
+	},
+	{
+		"id": "Nikse.SubtitleEdit",
+		"grupo": "Vídeo",
+		"nombre": "Subtitle Edit",
+		"que": "Crear, traducir y ajustar subtítulos."
+	},
+	{
+		"id": "VideoLAN.VLC",
+		"grupo": "Vídeo",
+		"nombre": "VLC",
+		"que": "Reproduce cualquier vídeo o sonido."
 	}
 ]

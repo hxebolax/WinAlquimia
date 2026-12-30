@@ -27,6 +27,7 @@ import wx
 
 from app.ui.accesibilidad.ayuda import asegurar_ayudas, describir_control_enfocado
 from app.ui.accesibilidad.nombres import crear_campo
+from app.ui.accesibilidad.teclado import seguir_letra
 
 
 def _(texto: str) -> str:
@@ -88,6 +89,11 @@ def preparar_dialogo(
 			else:
 				dialogo.Close()
 			return
+		if tecla in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and modificadores == wx.MOD_NONE and (boton := _boton_de_intro(dialogo)):
+			boton.Command(wx.CommandEvent(wx.wxEVT_BUTTON, boton.GetId()))
+			return
+		if seguir_letra(dialogo, evento):
+			return
 		evento.Skip()
 
 	def al_iniciar(evento: wx.InitDialogEvent) -> None:
@@ -99,6 +105,14 @@ def preparar_dialogo(
 
 	dialogo.Bind(wx.EVT_CHAR_HOOK, al_pulsar)
 	dialogo.Bind(wx.EVT_INIT_DIALOG, al_iniciar)
+
+
+def _boton_de_intro(dialogo: wx.Dialog) -> wx.Button | None:
+	"""El botón por defecto, si el foco está en un texto de solo lectura: Windows le da el Intro al texto, que no hace nada con él."""
+	foco, boton = wx.Window.FindFocus(), dialogo.GetDefaultItem()
+	if isinstance(foco, wx.TextCtrl) and foco.IsMultiLine() and not foco.IsEditable() and isinstance(boton, wx.Button) and boton.IsEnabled():
+		return boton
+	return None
 
 
 def enfocar(control: wx.Window) -> None:
@@ -153,7 +167,7 @@ def _cuerpo_mensaje(padre: wx.Window, mensaje: str, nombre: str) -> tuple[wx.Win
 			padre, value=mensaje, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_WORDWRAP,
 			size=(460, 180), name=nombre,
 		)
-		campo.SetHelpText(_("Texto del mensaje. Recórralo con las flechas; puede copiarlo."))
+		campo.SetHelpText(_("Texto del mensaje. Recórrelo con las flechas; puedes copiarlo."))
 		columna = wx.BoxSizer(wx.VERTICAL)
 		columna.Add(etiqueta, 0, wx.BOTTOM, 4)
 		columna.Add(campo, 1, wx.EXPAND)
@@ -208,7 +222,7 @@ class DialogoMensaje(wx.Dialog):
 				identificador = wx.ID_CANCEL if indice == cancelar_propio else wx.ID_ANY
 				boton = wx.Button(panel, identificador, etiqueta)
 				self.ids_opciones.append(boton.GetId())
-				boton.Bind(wx.EVT_BUTTON, lambda _e, i=boton.GetId(): self.EndModal(i))
+				boton.Bind(wx.EVT_BUTTON, lambda e: self.EndModal(e.GetId()))
 				if indice == 0:
 					boton.SetDefault()
 				botonera.Add(boton, 0, wx.ALL, 5)
@@ -239,7 +253,8 @@ def _mostrar(dialogo: wx.Dialog) -> int:
 	try:
 		return dialogo.ShowModal()
 	finally:
-		dialogo.Destroy()
+		if dialogo:                                          # si se ha cerrado la aplicación, ya no existe
+			dialogo.Destroy()
 		if foco_previo:
 			foco_previo.SetFocus()
 
@@ -325,7 +340,8 @@ def pedir_texto(padre: wx.Window | None, etiqueta: str, titulo: str, valor: str 
 	try:
 		return dialogo.GetValue() if dialogo.ShowModal() == wx.ID_OK else None
 	finally:
-		dialogo.Destroy()
+		if dialogo:                                          # si se ha cerrado la aplicación, ya no existe
+			dialogo.Destroy()
 		if foco_previo:
 			foco_previo.SetFocus()
 

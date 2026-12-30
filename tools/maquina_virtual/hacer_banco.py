@@ -30,6 +30,9 @@ def principal() -> int:
 		shutil.copytree(RAIZ / "app", banco / "src" / "app", ignore=FUERA)
 		for x in ("catalogo", "bin"):
 			shutil.copytree(RAIZ / "data" / x, banco / "src" / "data" / x)
+		import comtypes
+
+		shutil.copytree(Path(comtypes.__file__).parent, banco / "src" / "comtypes", ignore=FUERA)
 		for x in ("Lib", "DLLs"):
 			shutil.copytree(python / x, banco / "py" / x, ignore=FUERA)
 		for x in [*python.glob("*.dll"), python / "python.exe"]:

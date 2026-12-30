@@ -22,7 +22,7 @@ import uuid
 from collections.abc import Callable
 from pathlib import Path
 
-from app.services import catalogo, discos, grabar, imagen, iso, nvda, permisos, red, registro_windows, respuesta, tareas
+from app.services import catalogo, descargas, discos, grabar, imagen, iso, nvda, permisos, red, registro_windows, respuesta, tareas, tareas_programadas, wim
 from app.services.imagen import SIN_VENTANA
 from app.services.receta import Receta
 from app.services.tareas import Fallo
@@ -55,6 +55,8 @@ class Obrero:
 		self.colmenas = False
 		self.paso_n, self.pasos = 0, 1
 		self._ultimo = 0.0
+		self._instalador_listo = False
+		self._cual = ""                        # delante de lo que se cuenta, si se cambian varias ediciones
 
 	# ── Contar lo que pasa ───────────────────────────────────────────────────
 	def contar(self, **datos) -> None:
@@ -82,11 +84,11 @@ class Obrero:
 
 	def hecho(self, texto: str) -> None:
 		log.info("%s", texto)
-		self.informe.append(texto)
+		self.informe.append(self._cual + texto)
 
 	def fallo(self, texto: str, error: object = "") -> None:
 		log.warning("%s: %s", texto, error)
-		self.fallidos.append(texto)
+		self.fallidos.append(self._cual + texto)
 
 	# ── DISM ─────────────────────────────────────────────────────────────────
 	def _dism(self, *argumentos: str) -> str:
@@ -143,7 +145,7 @@ class Obrero:
 		except iso.Cancelado:
 			log.info("Cancelado")
 			self.contar(fin="cancelado")
-		except (Fallo, imagen.ImagenNoValida, discos.DiscoCambiado) as e:
+		except (Fallo, imagen.ImagenNoValida, discos.DiscoCambiado, descargas.ErrorDescarga) as e:
 			log.error("%s", e)
 			self.contar(fin="error", texto=str(e))
 		except Exception as e:
@@ -191,7 +193,7 @@ class Obrero:
 		with imagen.abierta(Path(self.receta.origen)) as raiz:
 			wim = imagen.archivo_de_instalacion(raiz)
 			self.paso("Sacando la edición elegida")
-			self._exportar(wim)
+			self._exportar(wim, self.receta.indice)
 		self.paso("Abriendo la imagen")
 		self.montar(self.wim, 1, self.montaje, solo_leer=True)
 		self.paso("Leyendo aplicaciones, componentes y características")
@@ -199,6 +201,7 @@ class Obrero:
 			"aplicaciones": sorted({p.split("_")[0] for p in self._paquetes()}),
 			"componentes": [c for c, instalada in self._capacidades() if instalada],
 			"caracteristicas": self._caracteristicas(),
+			"tareas": tareas_programadas.de_una_imagen(self.montaje),
 		}
 		self.paso("Cerrando la imagen")
 		self.desmontar(self.montaje, False)
@@ -212,29 +215,37 @@ class Obrero:
 			raise Fallo("\n".join(problemas))
 		if r.toca_imagen and self.dism == self._dism and not es_administrador():
 			raise Fallo("Para modificar la imagen hacen falta permisos de administrador.")
-		self._espacio()
-		self.pasos = 3 + (r.toca_imagen and 7 + bool(r.controladores and r.controladores_instalador) + bool(r.limpiar) + bool(r.comprimir))
 		with imagen.abierta(Path(r.origen)) as raiz:
-			wim = imagen.archivo_de_instalacion(raiz)
-			edicion = next((e for e in imagen.ediciones(wim) if e.indice == r.indice), None)
-			if edicion is None:
+			archivo = imagen.archivo_de_instalacion(raiz)
+			hay = imagen.ediciones(archivo)
+			ediciones = [e for e in hay if e.nombre in r.ediciones] or [e for e in hay if e.indice == r.indice]
+			if not ediciones:
 				raise Fallo("La edición elegida no está en esa imagen. Vuelve a elegirla.")
+			varias = len(ediciones) > 1
+			self._espacio(len(ediciones))
+			instalador = bool(r.controladores and r.controladores_instalador)
+			escoger = bool(r.ediciones) and len(ediciones) < len(hay)       # sin cambios dentro, pero quedándose solo con algunas
+			self.pasos = 3 + (len(ediciones) * (7 + bool(r.limpiar) + bool(r.comprimir)) + instalador if r.toca_imagen else int(escoger))
 			self.paso("Copiando los archivos de Windows")
-			self._copiar_disco(raiz, incluir_imagen=not r.toca_imagen)
-			if r.toca_imagen:
-				self.paso("Sacando la edición elegida")
-				self._exportar(wim)
+			self._copiar_disco(raiz, incluir_imagen=not (r.toca_imagen or escoger))
+			for e in ediciones if r.toca_imagen else ():
+				self.paso(f"Sacando {e.nombre}" if varias else "Sacando la edición elegida")
+				self._exportar(archivo, e.indice)
+			if escoger and not r.toca_imagen:
+				self.paso("Sacando las ediciones elegidas")
+				self._escoger(archivo, ediciones)
 		if r.toca_imagen:
-			self._modificar()
+			self._modificar([e.nombre for e in ediciones])
 		self.paso("Preparando la instalación")
-		self._preparar_instalacion(edicion, 1 if r.toca_imagen else r.indice)
+		suyo = 1 if r.toca_imagen or escoger else ediciones[0].indice
+		self._preparar_instalacion(ediciones[0], suyo, varias)
 		self.paso("Creando la ISO")
 		etiqueta = re.sub(r"[^A-Z0-9_]", "_", r.nombre.upper())[:32] or "WINDOWS"
 		bytes_ = iso.crear_iso(self.disco, self.destino, etiqueta, self.avance, self.cancelado)
 		self.hecho(f"ISO creada: {self.destino.name}, {f'{bytes_ / GB:.1f}'.replace('.', ',')} GB")
 
-	def _espacio(self) -> None:
-		necesita = 40 if self.receta.toca_imagen else 10
+	def _espacio(self, ediciones: int = 1) -> None:
+		necesita = 40 + 8 * (ediciones - 1) if self.receta.toca_imagen else 10
 		libre = shutil.disk_usage(self.trabajo).free / GB
 		if libre < necesita:
 			raise Fallo(f"Hacen falta unos {necesita} GB libres en la carpeta de trabajo y solo quedan {libre:.0f}.")
@@ -252,21 +263,34 @@ class Obrero:
 					hecho += len(trozo)
 					self.avance(hecho / total)
 
-	def _exportar(self, wim: Path) -> None:
-		partes = [f"/SWMFile:{wim.with_name('install*.swm')}"] if wim.suffix.lower() == ".swm" else []
-		self.dism("/Export-Image", f"/SourceImageFile:{wim}", *partes, f"/SourceIndex:{self.receta.indice}", f"/DestinationImageFile:{self.wim}", "/Compress:fast")
+	def _exportar(self, origen: Path, indice: int) -> None:
+		"""Añade una edición a la imagen de trabajo; las que comparten no ocupan dos veces."""
+		partes = [f"/SWMFile:{origen.with_name('install*.swm')}"] if origen.suffix.lower() == ".swm" else []
+		self.dism("/Export-Image", f"/SourceImageFile:{origen}", *partes, f"/SourceIndex:{indice}", f"/DestinationImageFile:{self.wim}", "/Compress:fast")
 
-	def _modificar(self) -> None:
+	def _escoger(self, origen: Path, ediciones: list[imagen.Edicion]) -> None:
+		"""Una imagen con solo algunas ediciones, sin tocarlas por dentro: para esto basta wimlib, sin permisos."""
+		final = self.disco / "sources" / "install.wim"
+		final.parent.mkdir(parents=True, exist_ok=True)
+		for n, e in enumerate(ediciones):
+			wim.exportar(origen, e.indice, final, avance=lambda f, n=n: self.avance((n + f) / len(ediciones)), cancelar=self.cancelado)
+		self.hecho("La ISO lleva solo: " + ", ".join(e.nombre for e in ediciones))
+
+	def _modificar(self, nombres: list[str]) -> None:
 		r = self.receta
-		self.paso("Abriendo la imagen")
-		self.montar(self.wim, 1, self.montaje)
-		self._cambiar_windows()
-		self.paso("Guardando la imagen. Este paso es largo")
-		self.desmontar(self.montaje, True)
+		for n, nombre in enumerate(nombres, 1):
+			self._cual = f"{nombre}: " if len(nombres) > 1 else ""
+			self.paso(f"Abriendo {nombre}" if self._cual else "Abriendo la imagen")
+			self.montar(self.wim, n, self.montaje)
+			self._cambiar_windows()
+			self.paso("Guardando la imagen. Este paso es largo")
+			self.desmontar(self.montaje, True)
+		self._cual = ""
 		final = self.disco / "sources" / "install.wim"
 		if r.comprimir:
-			self.paso("Comprimiendo la imagen. Este paso es largo")
-			self.dism("/Export-Image", f"/SourceImageFile:{self.wim}", "/SourceIndex:1", f"/DestinationImageFile:{final}", "/Compress:max")
+			for n in range(1, len(nombres) + 1):
+				self.paso("Comprimiendo la imagen. Este paso es largo")
+				self.dism("/Export-Image", f"/SourceImageFile:{self.wim}", f"/SourceIndex:{n}", f"/DestinationImageFile:{final}", "/Compress:max")
 			self.wim.unlink()
 		else:
 			os.replace(self.wim, final)
@@ -281,7 +305,8 @@ class Obrero:
 			self._intentar(f"Controladores de {ruta}", lambda x=ruta: self._en_imagen("/Add-Driver", f"/Driver:{x}", "/Recurse"))
 		for ruta in r.actualizaciones:
 			self._intentar(f"Actualización {Path(ruta).name}", lambda x=ruta: self._en_imagen("/Add-Package", f"/PackagePath:{x}"))
-		if r.controladores and r.controladores_instalador and (self.disco / "sources" / "boot.wim").exists():
+		if r.controladores and r.controladores_instalador and (self.disco / "sources" / "boot.wim").exists() and not self._instalador_listo:
+			self._instalador_listo = True                      # con varias ediciones el instalador es el mismo
 			self.paso("Añadiendo los controladores al instalador")
 			self._intentar("Controladores en el instalador", self._controladores_instalador)
 		if r.limpiar:                                # antes de los componentes: Windows no limpia una imagen con cambios a medias
@@ -305,7 +330,7 @@ class Obrero:
 		self.comprobar_cancelar()
 		try:
 			funcion()
-		except (OSError, ValueError, subprocess.SubprocessError) as e:
+		except (OSError, ValueError, subprocess.SubprocessError, descargas.ErrorDescarga) as e:
 			self.fallo(que, e)
 			return False
 		self.hecho(que)
@@ -328,7 +353,7 @@ class Obrero:
 			return
 		paquetes = self._paquetes()
 		for n, (nombre, patrones) in enumerate(quitar):
-			suyos = [p for p in paquetes if p.split("_")[0].lower() in {x.lower() for x in patrones}]
+			suyos = [p for p in paquetes if catalogo.encaja(p.split("_")[0], patrones)]
 			if not suyos:
 				self.informe.append(f"{nombre}: esta edición no lo traía")
 			for p in suyos:
@@ -406,16 +431,19 @@ class Obrero:
 			if ruta.exists():
 				raise OSError(f"No se ha podido borrar {relativa}")
 
-	def _preparar_instalacion(self, edicion: imagen.Edicion, indice: int) -> None:
+	def _preparar_instalacion(self, edicion: imagen.Edicion, indice: int, varias: bool = False) -> None:
 		"""El archivo de respuestas y lo que viaja con la ISO: el instalador copia ``$OEM$\\$1`` a la raíz de C."""
 		r = self.receta
 		self._lo_de_c(self.disco / "sources" / "$OEM$" / "$1")
 		if r.instalacion.nvda and r.instalacion.nvda_instalador and Path(r.instalacion.nvda).is_dir():
 			self._intentar("NVDA habla durante la instalación, con tu configuración", lambda: self._nvda_en_el_instalador(edicion, indice))
 		if respuesta.hace_falta(r):
-			xml = respuesta.generar(r, edicion.idioma, edicion.arquitectura, self.contrasena, indice)
+			xml = respuesta.generar(r, edicion.idioma, edicion.arquitectura, self.contrasena, 0 if varias else indice)
 			(self.disco / "autounattend.xml").write_text(xml, encoding="utf-8")
 			self.hecho("Archivo de respuestas añadido")
+		if varias and r.instalacion.activa and r.instalacion.sin_clave and not r.instalacion.clave:
+			# Así el instalador enseña la lista de ediciones en vez de pedir una clave para saber cuál poner
+			(self.disco / "sources" / "ei.cfg").write_text("[Channel]\r\nRetail\r\n[VL]\r\n0\r\n", encoding="ascii", newline="")
 		if r.firma2023:
 			if grabar.poner_firma_2023(self.disco, self.trabajo):
 				self.hecho("Arranque firmado con el certificado de 2023")
