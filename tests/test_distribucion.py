@@ -99,6 +99,17 @@ def test_la_comprobacion_exige_las_dll(tmp_path):
 	assert {dll for dll in ("python3.dll", "python3t.dll") if any(dll in p for p in verificar(tmp_path, "WinAlquimia.exe"))} == {"python3.dll", "python3t.dll"}
 
 
+def test_la_comprobacion_exige_wimlib(tmp_path):
+	from verificar_build import WIMLIB, verificar
+	carpeta = tmp_path / "data" / "bin" / "wimlib"
+	carpeta.mkdir(parents=True)
+	for nombre in WIMLIB[1:]:
+		(carpeta / nombre).write_bytes(b"x")
+	assert [p for p in verificar(tmp_path, "WinAlquimia.exe") if "wimlib-imagex.exe" in p and "libwim" not in p]
+	(carpeta / WIMLIB[0]).write_bytes(b"x")
+	assert not [p for p in verificar(tmp_path, "WinAlquimia.exe") if "wimlib" in p]
+
+
 def test_firma_de_windows(tmp_path, monkeypatch):
 	import firmar_ejecutable as f
 	ordenes = []

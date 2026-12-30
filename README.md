@@ -134,6 +134,37 @@ entorno.bat ejecutar
 - `publicable`: todo lo anterior seguido. No publica nada.
 - `limpiar`, `datos`: borrar lo compilado; abrir la carpeta de datos.
 
+### wimlib, en `data\bin\wimlib`
+
+Es el programa que abre y crea las imágenes de Windows. Sin él, WinAlquimia arranca, pero no puede crear una ISO, un Windows PE ni un Windows portátil.
+
+Ya viene en el repositorio: si lo has clonado con Git o has bajado el ZIP del código, no tienes que hacer nada. Si te falta, o quieres ponerlo tú desde su página oficial:
+
+1. Descarga [wimlib-1.14.5-windows-x86_64-bin.zip](https://wimlib.net/downloads/wimlib-1.14.5-windows-x86_64-bin.zip). Está en [wimlib.net](https://wimlib.net), con el nombre «Windows binaries (64-bit)». Tiene que ser la de `x86_64`, no la de `i686` ni la de `aarch64`.
+2. Comprueba que es la buena. En PowerShell, en la carpeta donde la hayas bajado:
+
+   ```
+   Get-FileHash wimlib-1.14.5-windows-x86_64-bin.zip
+   ```
+
+   Tiene que salir `2F446D6FA3866582175F1A22A7BE198EEEE0AEC7ABA5B4E04AD25C99EAE2D265`.
+3. Crea la carpeta `data\bin\wimlib` dentro del proyecto, si no existe.
+4. Del ZIP, copia ahí estos seis archivos, sueltos, sin ninguna carpeta en medio:
+   - `wimlib-imagex.exe`
+   - `libwim-15.dll`
+   - `COPYING.txt`
+   - `COPYING.GPLv3.txt`
+   - `COPYING.LGPL.txt`
+   - `COPYING.libdivsufsort-lite.txt`
+
+Lo demás del ZIP no hace falta. Las licencias, los cuatro `COPYING`, tienen que ir siempre con el programa. Para ver que funciona, desde la carpeta del proyecto:
+
+```
+data\bin\wimlib\wimlib-imagex.exe --version
+```
+
+Tiene que decir `wimlib-imagex 1.14.5`. Si falta algo, la compilación se para y lo avisa.
+
 ### Compilar
 
 ```
@@ -151,7 +182,7 @@ python setup_cx.py build_exe
 python setup_cx.py bdist_msi
 ```
 
-Se compila con cx_Freeze. `setup_cx.py` hace cuatro cosas que conviene conocer:
+Se compila con cx_Freeze. `setup_cx.py` hace varias cosas que conviene conocer:
 
 - Copia una carpeta `data` limpia, sin la configuración ni los registros de quien compila.
 - Pone junto al ejecutable `python3.dll` y la `python3t.dll` de `abi3t-compat`. Sin ellas no carga `cryptography` y la aplicación compilada no puede comprobar la firma de las actualizaciones. La `python3t.dll` de la carpeta raíz de Python no vale: es la del intérprete sin GIL.

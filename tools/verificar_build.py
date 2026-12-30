@@ -35,6 +35,8 @@ EXTENSIONES_SOSPECHOSAS = {".log", ".jsonl", ".db", ".db-wal", ".db-shm", ".sqli
 RUNTIMES_VC = ("vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll")
 # Sin ellas no carga cryptography, y la aplicación compilada no puede comprobar ni instalar actualizaciones
 INTERFAZ_ESTABLE = ("python3.dll", "python3t.dll")
+# El programa que trabaja con las imágenes de Windows, y su licencia, que tiene que ir con él.
+WIMLIB = ("wimlib-imagex.exe", "libwim-15.dll", "COPYING.txt", "COPYING.GPLv3.txt", "COPYING.LGPL.txt", "COPYING.libdivsufsort-lite.txt")
 # Recursos que deben viajar si el paquete correspondiente está en la compilación
 # (ruta del paquete dentro de lib/ → archivo que tiene que existir).
 RECURSOS_DE_PAQUETES = {
@@ -76,6 +78,9 @@ def verificar(destino: Path, ejecutable: str) -> list[str]:
 		problemas.append("python3t.dll es la del Python sin GIL, no la de este: las actualizaciones no funcionarían.")
 
 	data = destino / "data"
+	# Sin wimlib la aplicación arranca igual, y el fallo saldría al crear la primera ISO.
+	if sin := [n for n in WIMLIB if not (data / "bin" / "wimlib" / n).is_file()]:
+		problemas.append("Falta wimlib en data/bin/wimlib: " + ", ".join(sin) + ". El README explica de dónde se descarga.")
 	catalogo = data / "catalogo"
 	if not list(catalogo.glob("*.dat")):
 		problemas.append("Falta el catálogo cifrado, en data/catalogo.")

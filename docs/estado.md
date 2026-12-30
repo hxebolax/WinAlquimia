@@ -54,7 +54,7 @@ El 30-12-2026, con Windows 11 25H2 en español, sin red y sin sonido, mirando fo
 - Los trabajos de «¿Qué quieres hacer hoy?», con el programa compilado, dentro de un Windows PE y solo con el teclado: el foco al abrir, Alt+Y, cambiar de trabajo, Intro, F6, Control y H, abrir desde el rescate y recordar el último trabajo. En un Windows PE salen tres de los cinco; «Cambiar este Windows» y «Reparar y cuidar» se han visto solo en foto, sin teclado de verdad, y en las pruebas automáticas.
 - Ventanas: las secciones con su ayuda, las categorías con recuento, la licencia de un Windows sin activar, Opciones, el manual, «Acerca de» y el menú Ayuda. Alt+S desde dentro de una sección.
 
-En el equipo de desarrollo, sin cambiar nada: reconocer los programas instalados, leer la licencia, el informe del equipo, el estado de los ajustes, lo que arranca y los marcadores. Las pruebas automáticas son 296.
+En el equipo de desarrollo, sin cambiar nada: reconocer los programas instalados, leer la licencia, el informe del equipo, el estado de los ajustes, lo que arranca y los marcadores. Las pruebas automáticas son 297.
 
 ## Probado con la 2.0.0 y no repetido
 
